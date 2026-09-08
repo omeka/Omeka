@@ -43,8 +43,9 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $this->_element = $element;
         $this->_record = $record;
 
-        $inputNameStem = "Elements[" . $this->_element->id . "][$index]";
-        $inputNameStemId = "Elements-" . $this->_element->id . "-" . $index;
+        $elementId = $this->_element->id;
+        $inputNameStem = "Elements[" . $elementId . "][$index]";
+        $inputNameStemId = "Elements-" . $elementId . "-" . $index;
         $displayIndex = $index + 1;
 
         $components = [
@@ -76,9 +77,9 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $html = '<div '
               . 'class="input-block" '
               . 'id="' . $inputNameStemId .'" '
-              . 'aria-label="' . $displayIndex . '" '
-              . 'role="group" '
-              . 'aria-labelledby="label_element_' . $this->_element->id . ' ' . $inputNameStemId . '">'
+              . 'aria-label="' . __('Input block %s', $displayIndex) . '" '
+              . 'aria-describedby="label_element_' . $elementId . '" '
+              . 'role="group">'
               . '<div class="input">'
               . $components['input']
               . '</div>'
@@ -103,8 +104,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $html = $this->view->formTextarea($inputNameStem . '[text]',
                                           $value,
                                           ['rows' => 3,
-                                                'cols' => 50,
-                                                'aria-labelledby' => join(' ', [$elementLabelId, $inputNameStemId])]);
+                                            'cols' => 50]);
         return $html;
     }
 
@@ -124,8 +124,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
                                        __('Remove'),
                                        [
                                          'class' => 'remove-element red button',
-                                         'id' => $thisId,
-                                         'aria-labelledby' => join(' ', [$elementLabelId, $inputNameStemId, $thisId])
+                                         'id' => $thisId
                                        ])
               . '</div>';
 
@@ -147,8 +146,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $html = '<label id = "' . $thisId . '" class="use-html">'
               . __('Use HTML')
               . $this->view->formCheckbox($inputNameStem . '[html]', 1, [
-                'checked' => $isHtml, 'class' => 'use-html-checkbox',
-                'aria-labelledby' => join(' ', [$elementLabelId, $inputNameStemId, $thisId])])
+                'checked' => $isHtml, 'class' => 'use-html-checkbox'])
               . '</label>';
 
         return $html;
