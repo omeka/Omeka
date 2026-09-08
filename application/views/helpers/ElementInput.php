@@ -43,8 +43,9 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $this->_element = $element;
         $this->_record = $record;
 
-        $inputNameStem = "Elements[" . $this->_element->id . "][$index]";
-        $inputNameStemId = "Elements-" . $this->_element->id . "-" . $index;
+        $elementId = $this->_element->id;
+        $inputNameStem = "Elements[" . $elementId . "][$index]";
+        $inputNameStemId = "Elements-" . $elementId . "-" . $index;
         $displayIndex = $index + 1;
 
         $components = [
@@ -76,9 +77,9 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $html = '<div '
               . 'class="input-block" '
               . 'id="' . $inputNameStemId .'" '
-              . 'aria-label="' . __('Input group: %s', $displayIndex) . '" '
-              . 'role="group" '
-              . 'aria-labelledby="label_element_' . $this->_element->id . ' ' . $inputNameStemId . '">'
+              . 'aria-label="' . __('Input block %s', $displayIndex) . '" '
+              . 'aria-describedby="label_element_' . $elementId . '" '
+              . 'role="group">'
               . '<div class="input">'
               . $components['input']
               . '</div>'

@@ -83,6 +83,15 @@ Omeka.Search = {};
             var countSpan = $(alertId).find('.count');
             var countValue = field.find(rowClass).length;
             countSpan.text(countValue);
+
+            var inputBlockCount = 1;
+            field.find('.search-entry').each(function () {
+                var currentInputBlock = $(this);
+                var currentInputBlockLabel = currentInputBlock.attr('aria-label');
+                var newInputBlockLabel = currentInputBlockLabel.replace(/\d+$/, inputBlockCount);
+                currentInputBlock.attr('aria-label', newInputBlockLabel);
+                inputBlockCount++;
+            });
         }
 
         /**
@@ -91,10 +100,18 @@ Omeka.Search = {};
          * @param {Element} button The clicked delete button.
          */
         function removeAdvancedSearch(button) {
-            $(button).parent().remove();
+            var removeButton = $(button);
+            var currentInputBlock = removeButton.parent();
+            var nextFocus;
+            if (currentInputBlock.is(':first-child')) {
+                nextFocus = currentInputBlock.next('.search-entry');
+            } else {
+                nextFocus = currentInputBlock.prev('.search-entry');
+            }
+            currentInputBlock.remove();
+            nextFocus.find(':focusable').first().focus();
             handleRemoveButtons();
             updateAdvancedSearchCount('#search-narrow-by-fields', '#search-narrow-by-field-alerts', '.search-entry');
-            addButton.focus();
         }
 
         /**

@@ -22,15 +22,10 @@ $formAttributes['method'] = 'GET';
         </div>
     </div>
     <div id="search-narrow-by-field-alerts" class="sr-only alerts" aria-atomic="true" aria-live="polite">
-        <p><?php echo __('Number of rows in "%s":', __('Narrow by Specific Fields')); ?> <span class="count">1</span></p>
+        <p><?php echo __('Number of input blocks in "%s":', __('Narrow by Specific Fields')); ?> <span class="count">1</span></p>
     </div>
-    <div id="search-narrow-by-fields" class="field">
+    <div id="search-narrow-by-fields" class="field" role="group" aria-labelledby="search-narrow-by-fields-label">
         <div id="search-narrow-by-fields-label" class="label"><?php echo __('Narrow by Specific Fields'); ?></div>
-        <div id="search-narrow-by-fields-property" class="label sr-only" aria-hidden="true"><?php echo __('Search Field'); ?></div>
-        <div id="search-narrow-by-fields-type" class="label sr-only" aria-hidden="true"><?php echo __('Search Type'); ?></div>
-        <div id="search-narrow-by-fields-terms" class="label sr-only" aria-hidden="true"><?php echo __('Search Terms'); ?></div>
-        <div id="search-narrow-by-fields-joiner" class="label sr-only" aria-hidden="true"><?php echo __('Search Joiner'); ?></div>
-        <div id="search-narrow-by-fields-remove-field" class="label" aria-hidden="true"><?php echo __('Remove field'); ?></div>
         <div class="inputs">
         <?php
         // If the form has been submitted, retain the number of search
@@ -56,16 +51,15 @@ $formAttributes['method'] = 'GET';
             $type = $row['type'] ?? '';
             $terms = $row['terms'] ?? '';
         ?>
-            <div class="search-entry" id="search-row-<?php echo $i; ?>" aria-label="<?php echo __('Row %s', $i+1); ?>">
+            <div class="search-entry" id="search-row-<?php echo $i; ?>" aria-label="<?php echo __('Input block %s', $i+1); ?>" aria-describedby="search-narrow-by-fields-label">
                 <div class="input advanced-search-joiner"> 
-                    <span aria-hidden="true" class="visible-label"><?php echo __('Joiner'); ?></span>
+                    <label><?php echo __('Joiner'); ?>
                     <?php 
                     echo $this->formSelect(
                         "advanced[$i][joiner]",
                         $joiner,
                         [
                             'id' => null,
-                            'aria-labelledby' => 'search-narrow-by-fields-label search-row-' . $i . ' search-narrow-by-fields-joiner',
                         ],
                         [
                             'and' => __('AND'),
@@ -73,15 +67,15 @@ $formAttributes['method'] = 'GET';
                         ]
                     );
                     ?>
+                    </label>
                 </div>
                 <div class="input advanced-search-element"> 
-                    <span aria-hidden="true" class="visible-label"><?php echo __('Field'); ?></span>
+                    <label><?php echo __('Field'); ?>
                     <?php 
                     echo $this->formSelect(
                         "advanced[$i][element_id]",
                         $element_id,
                         [
-                            'aria-labelledby' => 'search-narrow-by-fields-label search-row-' . $i . ' search-narrow-by-fields-property',
                             'id' => null,
                         ],
                         get_table_options('Element', null, [
@@ -90,15 +84,15 @@ $formAttributes['method'] = 'GET';
                         )
                     );
                     ?>
+                    </label>
                 </div>
                 <div class="input advanced-search-type"> 
-                    <span aria-hidden="true" class="visible-label"><?php echo __('Type'); ?></span>
+                    <label><?php echo __('Type'); ?>
                     <?php 
                     echo $this->formSelect(
                         "advanced[$i][type]",
                         $type,
                         [
-                            'aria-labelledby' => 'search-narrow-by-fields-label search-row-' . $i . ' search-narrow-by-fields-type',
                             'id' => null,
                         ],
                         label_table_options([
@@ -112,22 +106,23 @@ $formAttributes['method'] = 'GET';
                         )
                     );
                     ?>
+                    </label>
                 </div>
                 <div class="input advanced-search-terms">
-                    <span aria-hidden="true" class="visible-label"><?php echo __('Terms'); ?></span>
+                    <label><?php echo __('Terms'); ?>
                     <?php 
                     echo $this->formText(
                         "advanced[$i][terms]",
                         $terms,
                         [
                             'size' => '20',
-                            'aria-labelledby' => 'search-narrow-by-fields-label search-row-' . $i . ' search-narrow-by-fields-terms',
                             'id' => null,
                         ]
                     );
                     ?>
+                    </label>
                 </div>
-                <button type="button" class="remove_search" disabled="disabled" style="display: none;" aria-labelledby="search-narrow-by-fields-label search-row-<?php echo $i; ?> search-narrow-by-fields-remove-field" title="<?php echo __('Remove field'); ?>"><?php echo __('Remove field'); ?></button>
+                <button type="button" class="remove_search" disabled="disabled" style="display: none;" title="<?php echo __('Remove field'); ?>"><?php echo __('Remove field'); ?></button>
             </div>
         <?php endforeach; ?>
         </div>

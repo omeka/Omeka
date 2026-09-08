@@ -111,11 +111,11 @@ Omeka.Elements = {};
         context.find(removeSelector).click(function (event) {
             event.preventDefault();
             var removeButton = $(this);
-            var fieldDiv = $(this).parents(fieldSelector);
+            var fieldDiv = removeButton.parents(fieldSelector);
             var elementId = fieldDiv.attr('id');
 
             // Don't delete the last input block for an element.
-            if (removeButton.parents(fieldSelector).find(inputBlockSelector).length === 1) {
+            if (fieldDiv.find(inputBlockSelector).length === 1) {
                 return;
             }
 
@@ -124,12 +124,34 @@ Omeka.Elements = {};
             }
 
             var inputBlock = removeButton.parents(inputBlockSelector);
+            var nextFocusableBlock;
+            if (inputBlock.is(':first-of-type')) {
+                nextFocusableBlock = inputBlock.next(inputBlockSelector);
+            } else {
+                nextFocusableBlock = inputBlock.prev(inputBlockSelector);
+            }
+
             inputBlock.find('textarea').each(function () {
                 tinyMCE.EditorManager.execCommand('mceRemoveEditor', false, this.id);
             });
             inputBlock.remove();
 
-            fieldDiv.find('textarea').last().focus();
+            var inputBlockCount = 1;
+            fieldDiv.find('.input-block').each(function() {
+                var currentInputBlock = $(this);
+                var currentInputBlockLabel = currentInputBlock.attr('aria-label');
+                var newInputBlockLabel = currentInputBlockLabel.replace(/\d+$/, inputBlockCount);
+                currentInputBlock.attr('aria-label', newInputBlockLabel);
+                inputBlockCount++;
+            });
+
+            var nextFocusableElement = nextFocusableBlock.find(':focusable').first();
+            if (nextFocusableBlock.find('.tox-tinymce').length > 0) {
+                var nextTextarea = nextFocusableBlock.find('textarea').first();
+                nextFocusableElement = tinyMCE.get(nextTextarea.attr('id'));
+            } 
+            nextFocusableElement.focus();
+
             setTimeout(() => {
                 Omeka.Elements.alertElementChange(elementId, fieldDiv);
              }, 2000);
