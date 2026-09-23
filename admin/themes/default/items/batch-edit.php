@@ -15,6 +15,7 @@ endif;
     <section class="seven columns alpha">
         <fieldset id="item-list" class="panel">
             <h2><?php echo __('Items'); ?></h2>
+            <p id="item-list-explanation" class="explanation"><?php echo __('Changes will be applied to checked items.'); ?></p>
             <ul>
             <?php 
             $itemCheckboxes = [];
@@ -30,10 +31,9 @@ endif;
                 $itemCheckboxes[$id] = metadata($item, 'display_title', ['no_escape' => true]);
                 release_object($item);
             }
-            echo '<li>' . $this->formMultiCheckbox('items[]', null, ['checked' => 'checked'], $itemCheckboxes, '</li><li>') . '</li>';
+            echo '<li>' . $this->formMultiCheckbox('items[]', null, ['checked' => 'checked', 'aria-describedby' => 'item-list-explanation'], $itemCheckboxes, '</li><li>') . '</li>';
             ?>
             </ul>
-            <p class="explanation"><?php echo __('Changes will be applied to checked items.'); ?></p>
         </fieldset>
 
         <?php echo common('batch-edit-common', [], 'items'); ?>
@@ -43,11 +43,11 @@ endif;
         <?php if ($showItemFields): ?>
         <fieldset>
             <h2><?php echo __('Delete Items'); ?></h2>
-            <p class="explanation"><?php echo __('Check if you wish to delete selected items.'); ?></p>
+            <p class="explanation" id="delete-items-description"><?php echo __('Check if you wish to delete selected items.'); ?></p>
             <div class="field">
                 <label class="two columns alpha" for="delete"><?php echo __('Delete'); ?></label>
                 <div class="inputs five columns omega">
-                   <?php echo $this->formCheckbox('delete'); ?>
+                   <?php echo $this->formCheckbox('delete', null, ['aria-describedby' => 'delete-items-description']); ?>
                 </div>
             </div>
         </fieldset>

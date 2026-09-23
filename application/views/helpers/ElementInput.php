@@ -76,7 +76,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $html = '<div '
               . 'class="input-block" '
               . 'id="' . $inputNameStemId .'" '
-              . 'aria-label="' . $displayIndex . '" '
+              . 'aria-label="' . __('Input group: %s', $displayIndex) . '" '
               . 'role="group" '
               . 'aria-labelledby="label_element_' . $this->_element->id . ' ' . $inputNameStemId . '">'
               . '<div class="input">'
@@ -98,13 +98,14 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
      */
     protected function _getInputComponent($inputNameStem, $inputNameStemId, $value)
     {
-        $elementLabelId = 'label_element_' . $this->_element->id;
+        $elementId = $this->_element->id;
+        $elementLabelId = 'label_element_' . $elementId;
         $thisId = $inputNameStemId . '-text';
         $html = $this->view->formTextarea($inputNameStem . '[text]',
                                           $value,
                                           ['rows' => 3,
                                                 'cols' => 50,
-                                                'aria-labelledby' => join(' ', [$elementLabelId, $inputNameStemId])]);
+                                                'aria-describedby' => 'input-description-' . $elementId]);
         return $html;
     }
 
@@ -124,8 +125,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
                                        __('Remove'),
                                        [
                                          'class' => 'remove-element red button',
-                                         'id' => $thisId,
-                                         'aria-labelledby' => join(' ', [$elementLabelId, $inputNameStemId, $thisId])
+                                         'id' => $thisId
                                        ])
               . '</div>';
 
@@ -147,8 +147,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
         $html = '<label id = "' . $thisId . '" class="use-html">'
               . __('Use HTML')
               . $this->view->formCheckbox($inputNameStem . '[html]', 1, [
-                'checked' => $isHtml, 'class' => 'use-html-checkbox',
-                'aria-labelledby' => join(' ', [$elementLabelId, $inputNameStemId, $thisId])])
+                'checked' => $isHtml, 'class' => 'use-html-checkbox'])
               . '</label>';
 
         return $html;
