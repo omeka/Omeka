@@ -1253,6 +1253,13 @@ label input[type=text] {
     margin-bottom: 0;
   }
 }
+.inputs label.inline-checkbox-label {
+  display: inline-block;
+  width: auto;
+}
+.inputs label.inline-checkbox-label ~ [type=checkbox] {
+  vertical-align: bottom;
+}
 
 .required-label {
   background-color: #eee;
@@ -2581,20 +2588,6 @@ button.details-link[aria-expanded=true]:after {
   float: left;
 }
 
-#type-metadata-form .offset-by-two {
-  margin-left: 28%;
-}
-@media (min-width: 768px) and (max-width: 991px) {
-  #type-metadata-form .offset-by-two {
-    margin-left: 0;
-  }
-}
-@media (max-width: 767px) {
-  #type-metadata-form .offset-by-two {
-    margin-left: 0;
-  }
-}
-
 .items.browse #advanced-search-link {
   float: left;
   margin-bottom: 20px;
@@ -2898,11 +2891,6 @@ button.details-link[aria-expanded=true]:after {
   float: left;
 }
 
-.element-set-description {
-  display: inline-block;
-  margin: 0 0 40px 0;
-}
-
 #public-featured {
   margin: 0 0 10px 0;
   padding: 0;
@@ -2963,6 +2951,29 @@ button.details-link[aria-expanded=true]:after {
   box-shadow: none;
   border: 1px solid #8f8f8f;
   font-weight: bold;
+}
+
+#type-select #item-type {
+  margin-bottom: 0;
+}
+
+#type-metadata-form .offset-by-two {
+  margin-left: 28%;
+}
+@media (max-width: 767px) {
+  #type-metadata-form .offset-by-two {
+    margin-left: 0;
+  }
+}
+
+#type-select #item-type {
+  margin-bottom: 0;
+}
+
+#type-metadata-form h2 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
 }
 
 /* Edit Item Types

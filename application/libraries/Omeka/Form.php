@@ -82,6 +82,8 @@ class Omeka_Form extends Zend_Form
 
         $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label">%s</span>', __('required field'))];
         $defaultLabel = new Omeka_Form_Decorator_RawAffixLabel($defaultLabelOptions);
+        $defaultFieldTagOptions = ['tag' => 'div', 'class' => 'field'];
+        $defaultFieldTag = new Omeka_Form_Decorator_HtmlTagAria($defaultFieldTagOptions);
 
         return [
                         ['Description', ['tag' => 'p', 'class' => 'explanation', 'escape' => false]],
@@ -89,7 +91,7 @@ class Omeka_Form extends Zend_Form
                         ['Errors', ['class' => 'error']],
                         [['InputsTag' => 'HtmlTag'], ['tag' => 'div', 'class' => 'inputs five columns omega']],
                         'Label' => $defaultLabel,
-                        [['FieldTag' => 'HtmlTag'], ['tag' => 'div', 'class' => 'field']]
+                        [['FieldTag' => $defaultFieldTag]]
                     ];
     }
 
@@ -123,6 +125,14 @@ class Omeka_Form extends Zend_Form
             } elseif ($element instanceof Zend_Form_Element_Hidden
                     || $element instanceof Zend_Form_Element_Hash) {
                 $element->setDecorators(['ViewHelper']);
+            }
+            if ($element->getDescription()) {
+                $element->setAttrib('aria-describedby', $element->getName() . '-description');
+            }
+        }
+        foreach ($this->getDisplayGroups() as $group) {
+            if ($group->getDescription()) {
+                $group->setAttrib('aria-describedby', $group->getName() . '-description');
             }
         }
     }
