@@ -38,7 +38,7 @@ echo head(['title'=>$pageTitle, 'bodyclass'=>'settings', 'sectionNav'=>$sectionN
         <?php echo $this->form->getDisplayGroup(Omeka_Form_Navigation::HOMEPAGE_SELECT_DISPLAY_ELEMENT_ID); ?>
     </div>
     <div id="reset" class="panel">
-        <a class='delete-confirm full-width red button' href='<?php echo url('appearance/reset-navigation-confirm'); ?>'><?php echo __('Reset Navigation'); ?></a>
+        <button type="button" class="full-width red button' data-action-url='<?php echo url('appearance/reset-navigation-confirm'); ?>'><?php echo __('Reset Navigation'); ?></button>
     </div>
 </section>
 <?php echo $this->form->getElement('navigation_csrf'); ?>

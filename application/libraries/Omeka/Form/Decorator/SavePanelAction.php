@@ -73,7 +73,7 @@ class Omeka_Form_Decorator_SavePanelAction extends Zend_Form_Decorator_Abstract
             }
             if (is_allowed($record, 'delete')) {
                 $recordDeleteConfirm = record_url($record, 'delete-confirm');
-                $html .= "<a href='$recordDeleteConfirm' class='big red button delete-confirm'>" . __('Delete') . "</a>";
+                $html .= "<button type='button' data-action-url='$recordDeleteConfirm' class='big red button delete-confirm'>" . __('Delete') . "</button>";
             }
         }
         //used by SavePanelHook to locate where to insert hook content
