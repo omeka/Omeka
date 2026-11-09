@@ -83,7 +83,7 @@ if (!Omeka) {
     Omeka.pageLoadScreenReaderAlerts = function() {
         var flashContents = $('#flash').text();
         var srAlerts = $('#page-sr-alerts');
-        if (flash !== '') {
+        if (flashContents !== '') {
             setTimeout(() => {
                 srAlerts.text(flashContents);
             }, 2000);
