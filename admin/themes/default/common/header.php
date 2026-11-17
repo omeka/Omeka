@@ -19,7 +19,6 @@
     queue_js_file('vendor/selectivizr', 'javascripts', ['conditional' => '(gte IE 6)&(lte IE 8)']);
     queue_js_file('globals');
 ?>
-
 <!-- Plugin Stuff -->
 <?php fire_plugin_hook('admin_head', ['view'=>$this]); ?>
 
@@ -28,6 +27,14 @@
 
 <!-- JavaScripts -->
 <?php echo head_js(); ?>
+<script type="module">
+    if (!("anchorName" in document.documentElement.style)) {
+        import("https://unpkg.com/@oddbird/css-anchor-positioning");
+        console.log("anchor positioning polyfill applied");
+    } else {
+        console.log("anchor positioning polyfill unnecessary");
+    }
+</script>
 
 </head>
 
@@ -39,7 +46,10 @@
     <div id="site-title" class="two columns">
         <?php echo link_to_home_page(option('site_title') . '<span class="sr-only">' . __('(external link)') . '</span>', ['target' => '_blank']); ?>
     </div>
-	<button id="mobile-navbar-toggle" class="mobile-menu" data-target="#global-nav" title="<?php echo __('Admin'); ?>" aria-label="<?php echo __('Admin'); ?>" aria-expanded="false"><span class="admin-icon" aria-role="hidden"></span></button>
+	<button id="mobile-navbar-toggle" class="mobile-menu has-tooltip" data-target="#global-nav" aria-labelledby="mobile-navbar-toggle-tooltip" aria-expanded="false">
+        <span class="admin-icon icon" aria-hidden="true"></span>
+        <div id="mobile-navbar-toggle-tooltip" class="tooltip" popover="auto"><?php echo __('Admin'); ?></div>
+    </button>
 
     <nav id="global-nav" aria-label="<?php echo __('Admin'); ?>">
         <?php echo common('global-nav'); ?>
