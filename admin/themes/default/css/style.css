@@ -1166,6 +1166,7 @@ input[type=text].small {
   line-height: 1.5em;
   margin: 0;
   width: 100%;
+  line-break: loose;
 }
 .field select {
   width: 100%;
