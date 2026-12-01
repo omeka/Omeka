@@ -15,7 +15,7 @@ $removeId = html_escape("remove-element-link-$elementTempId");
 ?>
 <li class="element new">
     <div class="sortable-item drawer">
-        <span id="<?php echo $moveId; ?>" class="move icon" title="<?php echo __('Move'); ?>" aria-labelledby="<?php echo $moveId; ?> unnamed-element-label"></span>
+        <span role="img" id="<?php echo $moveId; ?>" class="move icon" title="<?php echo __('Move'); ?>" aria-labelledby="<?php echo $moveId; ?> unnamed-element-label"></span>
         <label class="drawer-name">
         <?php
         echo __('Element Name');
