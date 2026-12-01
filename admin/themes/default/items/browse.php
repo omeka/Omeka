@@ -82,7 +82,7 @@ echo $itemSearchFilters;
                         <?php 
                         $itemTitle = metadata($item, 'rich_title', ['no_escape' => true]); 
                         if (metadata('item', 'has files')) {
-                            $itemTitle = item_image('square_thumbnail', ['class' => 'item-thumbnail', 'alt' => ''], 0, $item) . $itemTitle; 
+                            $itemTitle = item_image('square_thumbnail', ['class' => 'item-thumbnail'], 0, $item) . $itemTitle; 
                         }
                         $itemFeatured = $item->featured;
                         $itemPrivate = !$item->public;
