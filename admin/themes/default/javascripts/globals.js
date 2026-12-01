@@ -81,12 +81,13 @@ if (!Omeka) {
      * Fire screen reader alerts for status messages on page load.
      */
     Omeka.pageLoadScreenReaderAlerts = function() {
+        var realTitle = document.title;
         var flashContents = $('#flash').text();
-        var srAlerts = $('#page-sr-alerts');
         if (flashContents !== '') {
+            document.title = [flashContents, realTitle].join(' ');
             setTimeout(() => {
-                srAlerts.text(flashContents);
-            }, 2000);
+                document.title = realTitle;
+            }, 10000);
         }
     }
 
