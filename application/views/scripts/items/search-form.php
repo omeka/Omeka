@@ -37,7 +37,7 @@ $formAttributes['method'] = 'GET';
         // fields used and rebuild the form
         $search = [];
         if (isset($_GET['advanced']) && is_array($_GET['advanced'])) {
-            $search = array_filter($_GET['advanced'], 'is_array');
+            $search = array_values(array_filter($_GET['advanced'], 'is_array'));
         }
         if (!$search) {
             $search[] = [];
