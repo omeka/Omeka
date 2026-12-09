@@ -33,7 +33,7 @@ class Omeka_View_Helper_Flash extends Zend_View_Helper_Abstract
         $flashHtml = '';
         if ($this->_flashMessenger->hasMessages()
          || $this->_flashMessenger->hasCurrentMessages()) {
-            $flashHtml .= '<div id="flash">' . "\n" . '<ul>';
+            $flashHtml .= '<div id="flash"><ul>';
             foreach ($this->_flashMessenger->getMessages() as $status => $messages) {
                 foreach ($messages as $message) {
                     $flashHtml .= $this->_getListHtml($status, $message);
@@ -60,7 +60,7 @@ class Omeka_View_Helper_Flash extends Zend_View_Helper_Abstract
      */
     private function _getListHtml($status, $message)
     {
-        return '<li class="' . $this->view->escape($status) . '">'
+        return '<li role="status" tabindex="-1" class="' . $this->view->escape($status) . '">'
             . nl2br($this->view->escape($message))
             . '</li>';
     }
