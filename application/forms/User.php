@@ -128,7 +128,7 @@ class Omeka_Form_User extends Omeka_Form
             $this->addElement('select', 'role', [
                 'label' => __('Role'),
                 'description' => __("Roles describe the permissions a user has. See <a href='https://omeka.org/classic/docs/Admin/Users/' target='_blank'>documentation <span class='sr-only'>(external link)')</span></a> for details."),
-                'multiOptions' => get_user_roles(),
+                'multiOptions' => ['' => __('Select Below')] + get_user_roles(),
                 'required' => true
             ]);
         }
