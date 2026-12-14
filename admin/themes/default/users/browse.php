@@ -1,8 +1,12 @@
 <?php
-$isFiltered = isset($_GET['search']);
+$isFiltered = isset($_GET['search'], $_GET['search-type']);
 if ($isFiltered) {
+    $searchType = $_GET['search-type'];
+    $search = $_GET['search'];
     $pageTitle = __('Browse Users') . ' ' . __('(filtered results: %s total)', $total_results);
 } else {
+    $searchType = null;
+    $search = null;
     $pageTitle = __('Browse Users') . ' ' . __('(%s total)', $total_results);
 }
 $userSearchTypes = [
@@ -10,17 +14,15 @@ $userSearchTypes = [
     'username' => __('Username'),
     'email' => __('Email')
 ];
-echo head(['title'=>$pageTitle, 'bodyclass'=>'users']);
+echo head(['title' => $pageTitle, 'bodyclass' => 'users']);
 echo flash();
 ?>
 
-<?php if($isFiltered):?>
-<?php $currentSearchType = $_GET['search-type']; ?>
+<?php if ($isFiltered && isset($userSearchTypes[$searchType])): ?>
 <div id='search-filters'>
     <ul>
         <li>
-        <?php echo $userSearchTypes[$currentSearchType]; ?>: 
-        <?php echo html_escape($_GET['search']); ?>
+        <?php echo $userSearchTypes[$searchType] . ': ' . html_escape($search); ?>
         </li>
     </ul>
 </div>
@@ -33,14 +35,9 @@ echo flash();
 
 <form id='search-users' method='GET' role="group" aria-labelledby="search-users-button">
     <label id="search-users-type"><?php echo __('Search by'); ?>
-        <select name="search-type">
-            <?php foreach ($userSearchTypes as $name => $label): ?>
-            <?php $checked = (isset($currentSearchType) && ($currentSearchType == $name)) ? 'selected="true"' : ''; ?>
-            <option value="<?php echo $name; ?>" <?php echo $checked; ?>><?php echo $label; ?></option>
-            <?php endforeach; ?>
-        </select>
+        <?php echo $this->formSelect('search-type', $searchType, [], $userSearchTypes); ?>
     </label>
-    <input type='text' name='search' aria-label="<?php echo __('Query'); ?>" aria-describedby="search-users-type" />
+    <?php echo $this->formText('search', $search, ['aria-label' => __('Query'), 'aria-describedby' => 'search-users-type', 'id' => null]); ?>
     <button id="search-users-button"><?php echo __('Search users'); ?></button>
     <a class="red button" href="<?php echo url(['action' => 'browse']); ?>"><?php echo __('Reset'); ?></a>
 </form>

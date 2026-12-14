@@ -335,7 +335,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
 
     public function browseAction()
     {
-        if (isset($_GET['search'])) {
+        if (isset($_GET['search'], $_GET['search-type']) && in_array($_GET['search-type'], ['name', 'username', 'email'])) {
             $this->setParam($_GET['search-type'], $_GET['search']);
         }
         parent::browseAction();
