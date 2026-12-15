@@ -440,7 +440,7 @@ class File extends Omeka_Record_AbstractRecord implements Zend_Acl_Resource_Inte
             try {
                 $id3->Analyze($this->getPath('original'));
                 $this->_id3 = $id3;
-            } catch (getid3_exception $e) {
+            } catch (Throwable $e) {
                 $message = $e->getMessage();
                 _log("getID3: $message");
                 return false;
