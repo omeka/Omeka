@@ -60,7 +60,7 @@ class Zend_View_Helper_FormLabel extends Zend_View_Helper_FormElement
             $forAttrib = ' for="' . $elementId . '"';
         } else {
             $idAttrib = '';
-            $for = '';
+            $forAttrib = '';
         }
         if (array_key_exists('disableFor', $attribs)) {
             unset($attribs['disableFor']);
