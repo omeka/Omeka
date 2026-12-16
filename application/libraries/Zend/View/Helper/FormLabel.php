@@ -54,15 +54,21 @@ class Zend_View_Helper_FormLabel extends Zend_View_Helper_FormElement
         }
 
         $value = ($escape) ? $this->view->escape($value) : $value;
-        $idAttrib   = (empty($attribs['disableFor']) || !$attribs['disableFor'])
-               ? ' id="' . $this->view->escape($id) . '-label"'
-               : '';
+        $elementId = $this->view->escape($id);
+        if (empty($attribs['disableFor']) || !$attribs['disableFor']) {
+            $idAttrib = ' id="' . $elementId . '-label"';
+            $forAttrib = ' for="' . $elementId . '"';
+        } else {
+            $idAttrib = '';
+            $for = '';
+        }
         if (array_key_exists('disableFor', $attribs)) {
             unset($attribs['disableFor']);
         }
 
         // enabled; display label
         $xhtml = '<label'
+                . $forAttrib
                 . $idAttrib
                 . $this->_htmlAttribs($attribs)
                 . '>' . $value . '</label>';
