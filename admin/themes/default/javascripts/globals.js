@@ -79,6 +79,17 @@ if (!Omeka) {
         }
     };
 
+
+    /**
+     * Fire screen reader alerts for status messages on page load.
+     */
+    Omeka.pageLoadScreenReaderAlerts = function() {
+        var flash = $('#flash li');
+        if (flash) {
+            flash.first().focus();
+        }
+    }
+
     /**
      * Add link that collapses and expands content.
      */
@@ -260,7 +271,8 @@ if (!Omeka) {
         [Omeka.skipNav, null],
         [Omeka.moveNavList, null],
         [Omeka.mediaFallback, null],
-        [Omeka.warnIfUnsaved, null]
+        [Omeka.warnIfUnsaved, null],
+        [Omeka.pageLoadScreenReaderAlerts, null]
     ];
 
     /**
