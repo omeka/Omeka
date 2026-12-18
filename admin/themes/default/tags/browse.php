@@ -21,7 +21,7 @@ echo flash();
     <img class="tag-desc" src="<?php echo img('tag-desc.png'); ?>" alt='<?php echo __('Example of editable tag, labeled "1" for the associated record count, "2" for editable name, and "3" for delete action.'); ?>'>
 
     <ol>
-        <li><?php echo __('This number counts all records associated with a tag. Filtering "Record types" to "Items" will provide links to all items containing the tag.'); ?></li>
+        <li><?php echo __('This number counts all records associated with a tag. Filtering "Record Types" will provide links to all records of that type containing the tag.'); ?></li>
         <li><span id="edit-instructions"><?php echo __('To edit the tag name, click the name and begin editing, and hit "enter" to save. To cancel an edit, click the ESC key or click away from the tag.'); ?></span></li>
         <li><?php echo __('To delete a tag, click the X. Deleting a tag will not delete the tagged records.'); ?></li>
     </ol>
@@ -88,8 +88,8 @@ echo flash();
             <?php $tagId = $tag->id; ?>
             <li>
                 <div role="group" aria-labelledby="tag-<?php echo $tagId; ?>-name" class="tag-group">
-                <?php if($browse_for == 'Item'):?>
-                    <a href="<?php echo html_escape(url('items/browse', ['tags' => $tag->name])); ?>" class="count"><?php echo $tag['tagCount']; ?></a>
+                <?php if($browse_for != 'All'):?>
+                    <?php echo link_to(strtolower(Inflector::pluralize($browse_for)), 'browse', $tag['tagCount'], array('class' => 'count'), array('tags' => $tag->name)); ?>
                 <?php else: ?>
                     <div class="count" id="count-<?php echo $tagId; ?>"><span class="sr-only"><?php echo __('Tagged records:'); ?></span> <?php echo $tag['tagCount']; ?></div>
                 <?php endif; ?>
