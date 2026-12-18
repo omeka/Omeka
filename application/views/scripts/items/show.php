@@ -1,9 +1,9 @@
 <?php
 $title = metadata('item', 'display_title');
-echo head(array('title' => $title, 'bodyclass' => 'items show'));
+echo head(['title' => $title, 'bodyclass' => 'items show']);
 ?>
 
-<h1><?php echo metadata('item', 'rich_title', array('no_escape' => true)); ?></h1>
+<h1><?php echo metadata('item', 'rich_title', ['no_escape' => true]); ?></h1>
 
 <?php echo all_element_texts('item'); ?>
 
@@ -34,21 +34,23 @@ echo head(array('title' => $title, 'bodyclass' => 'items show'));
 <!-- The following prints a citation for this item. -->
 <div id="item-citation" class="element">
     <h3><?php echo __('Citation'); ?></h3>
-    <div class="element-text"><?php echo metadata('item', 'citation', array('no_escape' => true)); ?></div>
+    <div class="element-text"><?php echo metadata('item', 'citation', ['no_escape' => true]); ?></div>
 </div>
 
+<?php if (get_theme_option('show_output_formats')): ?>
 <div id="item-output-formats" class="element">
     <h3><?php echo __('Output Formats'); ?></h3>
     <div class="element-text"><?php echo output_format_list(); ?></div>
 </div>
+<?php endif; ?>
 
-<?php fire_plugin_hook('public_items_show', array('view' => $this, 'item' => $item)); ?>
+<?php fire_plugin_hook('public_items_show', ['view' => $this, 'item' => $item]); ?>
 
-<nav>
-<ul class="item-pagination navigation">
-    <li id="previous-item" class="previous"><?php echo link_to_previous_item_show(); ?></li>
-    <li id="next-item" class="next"><?php echo link_to_next_item_show(); ?></li>
-</ul>
+<nav aria-label="<?php echo __('Item pagination'); ?>">
+    <ul class="item-pagination navigation">
+        <li id="previous-item" class="previous"><?php echo link_to_previous_item_show(); ?></li>
+        <li id="next-item" class="next"><?php echo link_to_next_item_show(); ?></li>
+    </ul>
 </nav>
 
 <?php echo foot(); ?>

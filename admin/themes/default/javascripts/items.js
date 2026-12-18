@@ -11,7 +11,7 @@ Omeka.Items = {};
     Omeka.Items.enableSorting = function () {
         $('.sortable').sortable({
             items: 'li.file',
-            forcePlaceholderSize: true, 
+            forcePlaceholderSize: true,
             forceHelperSize: true,
             revert: 200,
             placeholder: "ui-sortable-highlight",
@@ -23,7 +23,7 @@ Omeka.Items = {};
             }
         });
         $( ".sortable" ).disableSelection();
-        
+
         $( ".sortable input[type=checkbox]" ).each(function () {
             $(this).css("display", "none");
         });
@@ -44,7 +44,7 @@ Omeka.Items = {};
     };
 
     /**
-     * Set up toggle for marking files for deletion. 
+     * Set up toggle for marking files for deletion.
      */
     Omeka.Items.enableFileDeletion = function (deleteLink) {
         if( !deleteLink.next().is(":checked") ) {
@@ -97,24 +97,42 @@ Omeka.Items = {};
      * @param {string} tag Tag to add buttons for.
      */
     Omeka.Items.addTagElement = function (tag) {
-        var tagLi = $('<li/>');
-        tagLi.after(" ");
+        var allTagsList = $('#all-tags-list');
+        var newTagId = allTagsList.attr('data-new-tag-id');
+        var tagLi = $("<li></li>");
+        var tagDiv = $('<div class="tag-group" role="group" aria-labelledby="new-tag-' + newTagId + '"/>');
 
-        $('<span></span>', {'class': 'tag', 'text': tag}).appendTo(tagLi);
-        var undoButton = $('<span class="undo-remove-tag"><a href="#">Undo</a></span>').appendTo(tagLi);
-        var deleteButton = $('<span class="remove-tag"><a href="#">Remove</a></span>').appendTo(tagLi);
+        $('<span></span>', {'class': 'tag', 'text': tag, 'id': 'new-tag-' + newTagId}).appendTo(tagDiv);
+        var undoButton = $('<button type="button" class="undo-remove-tag button" aria-label="Undo remove" title="Undo remove"><span class="icon"></a></span>').appendTo(tagDiv);
+        var deleteButton = $('<button type="button" class="remove-tag button" aria-label="Remove" title="Remove"><span class="icon"></span></button>').appendTo(tagDiv);
+        tagDiv.appendTo(tagLi);
 
-        if($('#all-tags-list').length != 0) {
-            $('#all-tags-list').append(tagLi);
+        if(allTagsList.length != 0) {
+            allTagsList.append(tagLi);
         } else {
-            $('#all-tags').append($('<h3>All Tags</h3><div class="tag-list"><ul id="all-tags-list"></ul></div>'));
+            $('#all-tags').append($('<h3>All Tags</h3><ul id="all-tags-list" class="tag-list"></ul>'));
             $('#all-tags-list').append(tagLi);
         }
-
+        newTagId++;
+        $('#all-tags-list').attr('data-new-tag-id', newTagId);
+        Omeka.Items.tagsSrAlert('success-alert');
         Omeka.Items.updateTagsField();
         return false;
     };
 
+    Omeka.Items.tagsSrAlert = function (alertType) {
+        var tagsSrAlerts = $('#tags-sr-alerts');
+        var tagsRepeatedSrAlerts = $('#tags-sr-alerts-repeat');
+        var tagAlertType = tagsSrAlerts.data(alertType);
+
+        if (tagsSrAlerts.text() == tagAlertType) {
+            tagsSrAlerts.text('');
+            tagsRepeatedSrAlerts.text(tagAlertType);
+        } else {
+            tagsRepeatedSrAlerts.text('');
+            tagsSrAlerts.text(tagAlertType);
+        }
+    }
 
     /**
      * Add tag elements for new tags from the input box.
@@ -133,6 +151,8 @@ Omeka.Items = {};
             var tag = $.trim(this);
             if (tag && $.inArray(tag, oldTags) === -1) {
                 Omeka.Items.addTagElement(tag);
+            } else {
+                Omeka.Items.tagsSrAlert('duplicate-alert');
             }
         });
 
@@ -145,7 +165,10 @@ Omeka.Items = {};
      * @param {Element} button Clicked button.
      */
     Omeka.Items.toggleTag = function (button) {
-        $(button).parent().toggleClass('tag-removed');
+        var tagGroup = $(button).parent();
+        tagGroup.toggleClass('tag-removed');
+        tagGroup.find(':focusable').focus();
+
         Omeka.Items.updateTagsField();
     };
 
@@ -156,7 +179,7 @@ Omeka.Items = {};
         var tagsToAdd = [];
         var tagsToDelete = [];
 
-        $('.tag-list li').each(function () {
+        $('.tag-list .tag-group').each(function () {
             var tagSpan = $(this).find('.tag');
             var tag = $.trim(tagSpan.text());
             if ($(this).hasClass('tag-removed')) {
@@ -165,7 +188,7 @@ Omeka.Items = {};
                 tagsToAdd.push(tag);
             }
         });
-        
+
         $('#tags-to-add').val(tagsToAdd.join(Omeka.Items.tagDelimiter));
         $('#tags-to-delete').val(tagsToDelete.join(Omeka.Items.tagDelimiter));
     };
@@ -180,13 +203,11 @@ Omeka.Items = {};
             Omeka.Items.addTags($('#tags').val());
         });
 
-        $(document).on('click', 'span.remove-tag', function (event) {
-            event.preventDefault();
+        $(document).on('click', '.remove-tag', function () {
             Omeka.Items.toggleTag(this);
         });
 
-        $(document).on('click', 'span.undo-remove-tag', function (event) {
-            event.preventDefault();
+        $(document).on('click', '.undo-remove-tag', function () {
             Omeka.Items.toggleTag(this);
         });
 
@@ -257,19 +278,83 @@ Omeka.Items = {};
      */
     Omeka.Items.enableAddFiles = function (label) {
         var filesDiv = $('#files-metadata .files');
+        var fileInputIndex = 0;
 
-        var link = $('<button type="button" id="add-file" class="add-file button">' + label + '</button>');
-        link.click(function (event) {
-            event.preventDefault();
-            var inputs = filesDiv.find('input');
-            var inputCount = inputs.length;
-            var fileHtml = '<input name="file[' + inputCount + ']" type="file"></div>';
-            $(fileHtml).insertAfter(inputs.last()).hide().slideDown(200, function () {
-                // Extra show fixes IE bug.
-                $(this).show();
-            });
+        var getFileContainer = function() {
+            return $(filesDiv.data('file-container-template').replace('__INDEX__', fileInputIndex++));
+        };
+
+        var humanFileSize = function(size) {
+            const i = size == 0 ? 0 : Math.floor(Math.log(size) / Math.log(1024));
+            return (size / Math.pow(1024, i)).toFixed(2) * 1 + ' ' + ['B', 'kB', 'MB', 'GB', 'TB'][i];
+        }
+
+        filesDiv.append(getFileContainer());
+
+        // Handle an add file click.
+        $('#add-file').on('click', function(e) {
+            filesDiv.append(getFileContainer());
+            var fileUploadSrAlerts = $('#file-upload-sr-alerts');
+            var fileUploadSrAlertsRepeat = $('#file-upload-sr-alerts-repeat');
+            var successMessage = $(this).data('success-message');
+            if (fileUploadSrAlerts.text() == '') {
+                fileUploadSrAlerts.text(successMessage);
+                fileUploadSrAlertsRepeat.text('');
+            } else {
+                fileUploadSrAlertsRepeat.text(successMessage);
+                fileUploadSrAlerts.text('');
+            }
         });
 
-        $('#file-inputs').append(link);
+        // Handle multiple file input.
+        $(document).on('change', '.file-input', function(e) {
+
+            const thisFileInput = $(this);
+            const thisFileContainer = thisFileInput.closest('.file-container');
+
+            // Iterate every file in the FileList.
+            for (const [fileIndex, file] of Object.entries(this.files)) {
+
+                let fileContainer;
+                let fileInput;
+
+                // Use the DataTransfer API to create a new FileList containing
+                // one file, then set the FileList to this file input or an
+                // additional file input if the original FileList contains more
+                // than one file.
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                if (0 == fileIndex) {
+                    // Add the first file to this file input.
+                    fileContainer = thisFileContainer;
+                    fileInput = thisFileInput;
+                } else {
+                    // Add each additional file to a new file input.
+                    fileContainer = getFileContainer();
+                    fileInput = fileContainer.find('.file-input');
+                    filesDiv.append(fileContainer);
+                }
+                fileInput[0].files = dataTransfer.files;
+
+                // Add the formatted file size.
+                fileContainer.find('.file-size').text(humanFileSize(file.size));
+
+                let thumbnail = fileContainer.find('.file-thumbnail');
+                thumbnail.empty();
+                // Add a thumbnail when the file is an image.
+                if ((/^image\/(png|jpe?g|gif)$/).test(file.type)) {
+                    const imageSrc = URL.createObjectURL(file);
+                    const img = new Image();
+                    img.onload = function() {
+                        const maxSize = 100;
+                        const smallestPercent = Math.min(maxSize / this.width, maxSize / this.height);
+                        img.width = this.width * smallestPercent;
+                        img.height = this.height * smallestPercent;
+                        thumbnail.html(img);
+                    }
+                    img.src = imageSrc;
+                }
+            }
+        });
     };
 })(jQuery);

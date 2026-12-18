@@ -1005,7 +1005,7 @@ abstract class Zend_Navigation_Page extends Zend_Navigation_Container
      *                                            no parent.
      * @return Zend_Navigation_Page               fluent interface, returns self
      */
-    public function setParent(Zend_Navigation_Container $parent = null)
+    public function setParent(?Zend_Navigation_Container $parent = null)
     {
         if ($parent === $this) {
             require_once 'Zend/Navigation/Exception.php';
@@ -1291,11 +1291,11 @@ abstract class Zend_Navigation_Page extends Zend_Navigation_Container
     /**
      * Returns a hash code value for the page
      *
-     * @return string  a hash code value for this page
+     * @return int  a hash code value for this page
      */
     public final function hashCode()
     {
-        return spl_object_hash($this);
+        return spl_object_id($this);
     }
 
     /**

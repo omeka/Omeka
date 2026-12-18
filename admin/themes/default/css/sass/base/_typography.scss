@@ -42,13 +42,35 @@ dt {
 a:link {
     color: $blue;
     text-decoration: underline;
-    transition: 0.5s all;
+    transition: 0.5s color;
 }
 
 a:hover, 
 a:active,
 a:visited { 
 	color: darken($blue, 20%);
+}
+
+a[target="_blank"],
+a.button[target="_blank"] {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0 .5rem;
+	align-items: baseline;
+}
+
+a.button[target="_blank"] {
+	justify-content: center;
+}
+
+a[target="_blank"]:after {
+	font-family: "Font Awesome 5 Free";
+	font-weight: 900;
+	font-style: normal;
+	content: "\f35d" / "";
+	display: inline-block;
+	font-size: 10px;
+	text-decoration: none;
 }
 
 p, 

@@ -1,75 +1,76 @@
 <?php
 $pageTitle = __('Browse Collections') . ' ' . __('(%s total)', $total_results);
-$totalItemsWithoutCollection = get_db()->getTable('Item')->count(array('collection' => 0));
-echo head(array('title'=>$pageTitle, 'bodyclass'=>'collections browse'));
+$totalItemsWithoutCollection = get_db()->getTable('Item')->count(['collection' => 0]);
+echo head(['title'=>$pageTitle, 'bodyclass'=>'collections browse']);
 echo flash();
 ?>
 
 <?php if (total_records('Collection') > 0): ?>
-    <?php echo pagination_links(); ?>
-    <?php if (is_allowed('Collections', 'add')): ?>
-        <a href="<?php echo html_escape(url('collections/add')); ?>" class="green button">
-            <?php echo __('Add a Collection'); ?>
-        </a>
-    <?php endif; ?>
-    <p class="not-in-collections">
-    <?php if ($totalItemsWithoutCollection):
-        $withoutCollectionMessage = __(plural('%s%d item%s has no collection.', "%s%d items%s aren't in a collection.",
-            $totalItemsWithoutCollection), '<a href="' . html_escape(url('items/browse?collection=0')) . '">', $totalItemsWithoutCollection, '</a>');
-    else:
-        $withoutCollectionMessage = __('All items are in a collection.');
-    endif; ?>
-    <?php echo $withoutCollectionMessage; ?>
-    </p>
+    <div class="results-header">
+        <?php if (is_allowed('Collections', 'add')): ?>
+            <a href="<?php echo html_escape(url('collections/add')); ?>" class="green button">
+                <?php echo __('Add a Collection'); ?>
+            </a>
+        <?php endif; ?>
+        <p class="not-in-collections">
+        <?php if ($totalItemsWithoutCollection):
+            $withoutCollectionMessage = __(plural('%s%d item%s has no collection.', "%s%d items%s aren't in a collection.",
+                $totalItemsWithoutCollection), '<a href="' . html_escape(url('items/browse?collection=0')) . '">', $totalItemsWithoutCollection, '</a>');
+        else:
+            $withoutCollectionMessage = __('All items are in a collection.');
+        endif; ?>
+        <?php echo $withoutCollectionMessage; ?>
+        </p>
+        <?php echo pagination_links(['attributes' => ['aria-label' => __('Pagination')]]); ?>
+    </div>
     <?php if (has_loop_records('collections')): ?>
         <div class="table-responsive">
-            <table id="collections">
+            <table id="collections" aria-label="<?php echo __('Collections'); ?>">
                 <thead>
                     <tr>
                     <?php
-                    $sortLinks = array(
+                    $sortLinks = [
                         __('Title') => 'Dublin Core,Title',
                         __('Contributors') => null,
                         __('Date Added') => 'added',
                         __('Total Number of Items') => null
-                    );
+                    ];
                     ?>
-                    <?php echo browse_sort_links($sortLinks, array('link_tag' => 'th scope="col"', 'list_tag' => '')); ?>
+                    <?php echo browse_sort_links($sortLinks, ['link_tag' => 'th scope="col"', 'list_tag' => '']); ?>
                     </tr>
                 </thead>
                 <tbody>
                     <?php $key = 0; ?>
                     <?php foreach (loop('Collection') as $collection): ?>
                     <tr class="collection<?php if(++$key%2==1) echo ' odd'; else echo ' even'; ?>">
-                        <td class="title<?php if ($collection->featured) { echo ' featured';} ?>">
-                            <?php if ($collectionImage = record_image('collection', 'square_thumbnail')): ?>
-                                <?php echo link_to_collection($collectionImage, array('class' => 'image')); ?>
-                            <?php endif; ?>
-
-
+                        <?php 
+                        $collectionTitle = metadata($collection, 'rich_title', ['no_escape' => true]); 
+                        $collectionFeatured = $collection->featured;
+                        $collectionPrivate = !$collection->public;
+                        ?>
+                        <td class="record-info">
                             <span class="title">
-                                <?php echo link_to_collection(); ?>
-                                <?php if ($collection->featured): ?>
-                                <div class="featured-icon">
-                                    <span class="featured" aria-hidden="true" title="<?php echo __('Featured'); ?>"></span>
-                                    <span class="sr-only icon-label"><?php echo __('Featured'); ?></span>
-                                </div>
+                                <?php if ($collectionImage = record_image('collection', 'square_thumbnail')): ?>
+                                    <?php $collectionTitle = $collectionImage . $collectionTitle; ?>
                                 <?php endif; ?>
-                                <?php if(!$collection->public): ?>
-                                    <span class="private"><?php echo __('(Private)'); ?></span>
-                                <?php endif; ?>
+                                <?php echo link_to_collection($collectionTitle); ?>
                             </span>
+
+                            <div class="labels">
+                                <?php echo ($collectionFeatured) ? '<span class="featured label">' . __('Featured') . '</span>': ''; ?>
+                                <?php echo ($collectionPrivate) ? '<span class="private label">' . __('Private') . '</span>': ''; ?>
+                            </div>
 
                             <?php if (is_allowed($collection, 'edit')): ?>
                             <ul class="action-links">
-                                <li><?php echo link_to_collection(__('Edit'), array('class'=>'edit'), 'edit'); ?></li>
+                                <li><?php echo link_to_collection(__('Edit'), ['class'=>'edit'], 'edit'); ?></li>
                             </ul>
                             <?php endif; ?>
-                            <?php fire_plugin_hook('admin_collections_browse_each', array('collection' => $collection, 'view' => $this)); ?>
+                            <?php fire_plugin_hook('admin_collections_browse_each', ['collection' => $collection, 'view' => $this]); ?>
                         </td>
                         <td>
                             <?php if ($collection->hasContributor()): ?>
-                                <?php echo metadata('collection', array('Dublin Core', 'Contributor'), array('all'=>true, 'delimiter'=>'<br>')); ?>
+                                <?php echo metadata('collection', ['Dublin Core', 'Contributor'], ['all'=>true, 'delimiter'=>'<br>']); ?>
                             <?php else: ?>
                                 <?php echo __('No contributors'); ?>
                             <?php endif; ?>
@@ -85,12 +86,13 @@ echo flash();
                 </tbody>
             </table>
         </div>
-
-        <?php echo pagination_links(); ?>
-        <?php if (is_allowed('Collections', 'add')): ?>
-            <a href="<?php echo html_escape(url('collections/add')); ?>" class="green button"><?php echo __('Add a Collection'); ?></a>
-        <?php endif; ?>
-        <p class="not-in-collections"><?php echo $withoutCollectionMessage; ?></p>
+        <div class="results-footer">
+            <?php if (is_allowed('Collections', 'add')): ?>
+                <a href="<?php echo html_escape(url('collections/add')); ?>" class="green button"><?php echo __('Add a Collection'); ?></a>
+            <?php endif; ?>
+            <p class="not-in-collections"><?php echo $withoutCollectionMessage; ?></p>
+            <?php echo pagination_links(['attributes' => ['aria-label' => __('Pagination')]]); ?>
+        </div>
     <?php else: ?>
         <p><?php echo __('There are no collections on this page.'); ?> <?php echo link_to('collections', null, __('View All Collections')); ?></p>
     <?php endif; ?>
@@ -102,6 +104,6 @@ echo flash();
     <?php endif; ?>
 <?php endif; ?>
 
-<?php fire_plugin_hook('admin_collections_browse', array('collections' => $collections, 'view' => $this)); ?>
+<?php fire_plugin_hook('admin_collections_browse', ['collections' => $collections, 'view' => $this]); ?>
 
 <?php echo foot(); ?>

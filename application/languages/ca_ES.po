@@ -7,7 +7,7 @@
 # John Flatness <john@omeka.org>, 2020
 # Miquel Àngel <ma.serra@gmail.com>, 2013
 # Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2013
-# Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2013-2018,2021,2023
+# Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2013-2018,2021,2023-2026
 # Sergi Montes <sergi.blanes@gmail.com>, 2013
 # Sergi Montes <sergi.blanes@gmail.com>, 2013
 msgid ""
@@ -16,7 +16,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: omeka-dev@googlegroups.com\n"
 "POT-Creation-Date: 2012-11-26 14:33-0500\n"
 "PO-Revision-Date: 2011-12-08 20:30+0000\n"
-"Last-Translator: Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2013-2018,2021,2023\n"
+"Last-Translator: Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2013-2018,2021,2023-2026\n"
 "Language-Team: Catalan (Spain) (http://app.transifex.com/omeka/omeka/language/ca_ES/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -66,8 +66,9 @@ msgstr "La matèria del recurs"
 #. Dublin Core: Description element name
 #: admin/themes/default/element-sets/browse.php:18
 #: admin/themes/default/item-types/browse.php:29
+#: admin/themes/default/item-types/form.php:42
 #: admin/themes/default/item-types/show.php:14
-#: admin/themes/default/settings/edit-item-type-elements.php:27
+#: admin/themes/default/settings/edit-item-type-elements.php:29
 #: application/forms/ItemTypes.php:150
 msgid "Description"
 msgstr "Descripció"
@@ -180,7 +181,7 @@ msgstr "Metadades de tipus d'ítem"
 msgid ""
 "The item type metadata element set, consisting of all item type elements "
 "bundled with Omeka and all item type elements created by an administrator."
-msgstr "El conjunt de metadades del tipus d'ítem, format per tots els elements del tipus d'ítem que venen per defecte amb la instal·lació de l'Omeka i per aquells elements de tipus d'ítem creats per un administrador."
+msgstr "El conjunt de metadades de tipus d'ítem, format per tots els elements del tipus d'ítem que venen per defecte amb la instal·lació de l'Omeka i per aquells elements de tipus d'ítem creats per un administrador."
 
 #. Omeka Legacy File
 msgid "Omeka Legacy File"
@@ -345,31 +346,58 @@ msgid ""
 "links into the preferred display order."
 msgstr "Comproveu els enllaços per a mostrar-los a la barra de navegació principal. Feu clic i arrossegueu els vincles en l'ordre de visualització desitjat."
 
-#: admin/themes/default/appearance/edit-navigation.php:20
+#: admin/themes/default/appearance/edit-navigation.php:21
 msgid "Add a Link to the Navigation"
 msgstr "Afegeix un enllaç a la navegació"
 
-#: admin/themes/default/appearance/edit-navigation.php:22
-#: admin/themes/default/appearance/edit-navigation.php:42
+#: admin/themes/default/appearance/edit-navigation.php:23
+msgid "New Link Added. Total links: "
+msgstr "S'ha afegit un nou enllaç. Enllaços totals:"
+
+#: admin/themes/default/appearance/edit-navigation.php:24
+#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:46
+#: admin/themes/default/settings/edit-navigation-link.php:43
 #: admin/themes/default/users/api-keys.php:42
-#: application/forms/Navigation.php:134
 msgid "Label"
 msgstr "Etiqueta"
 
-#: admin/themes/default/appearance/edit-navigation.php:24
-#: admin/themes/default/appearance/edit-navigation.php:43
-#: application/forms/Navigation.php:135
+#. /label>
+#. <div class="inputs">
+#. <input name="whatever" type="text" />
+#. <ul class="errors">
+#. <li>Here's your error</li>
+#. </ul>
+#. </div>
+#. <p class="explanation">Here's the explanation</p>
+#. </div>
+#. <div>
+#. <input type="submit" />
+#. </div>
+#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:29
+#: application/forms/Install.php:30 application/libraries/Omeka/Form.php:83
+msgid "required field"
+msgstr "camp obligatori"
+
+#: admin/themes/default/appearance/edit-navigation.php:27
+#: admin/themes/default/appearance/edit-navigation.php:47
+#: admin/themes/default/settings/edit-navigation-link.php:44
 msgid "URL"
 msgstr "URL"
 
-#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:29
+msgid "URI"
+msgstr "URI"
+
+#: admin/themes/default/appearance/edit-navigation.php:30
 msgid "Add Link"
 msgstr "Afegeix un enllaç"
 
-#: admin/themes/default/appearance/edit-navigation.php:32
+#: admin/themes/default/appearance/edit-navigation.php:36
 #: admin/themes/default/appearance/edit-settings.php:21
 #: admin/themes/default/collections/edit.php:22
-#: admin/themes/default/element-sets/edit.php:41
+#: admin/themes/default/element-sets/edit.php:45
 #: admin/themes/default/files/edit.php:35
 #: admin/themes/default/item-types/edit.php:18
 #: admin/themes/default/items/batch-edit-all.php:41
@@ -377,22 +405,22 @@ msgstr "Afegeix un enllaç"
 #: admin/themes/default/items/edit.php:19
 #: admin/themes/default/plugins/config.php:14
 #: admin/themes/default/settings/edit-api.php:84
-#: admin/themes/default/settings/edit-item-type-elements.php:39
+#: admin/themes/default/settings/edit-item-type-elements.php:46
 #: admin/themes/default/settings/edit-search.php:52
 #: admin/themes/default/settings/edit-security.php:15
 #: admin/themes/default/settings/edit-settings.php:15
 #: admin/themes/default/themes/config.php:16
-#: admin/themes/default/users/edit.php:21
+#: admin/themes/default/users/edit.php:20
 #: application/libraries/Omeka/Form/Decorator/SavePanelAction.php:66
 msgid "Save Changes"
 msgstr "Desa els canvis"
 
-#: admin/themes/default/appearance/edit-navigation.php:36
+#: admin/themes/default/appearance/edit-navigation.php:40
 #: admin/themes/default/appearance/reset-navigation-confirm.php:2
 msgid "Reset Navigation"
 msgstr "Reinicieu la navegació"
 
-#: admin/themes/default/appearance/edit-navigation.php:44
+#: admin/themes/default/appearance/edit-navigation.php:48
 #: admin/themes/default/collections/edit.php:23
 #: admin/themes/default/collections/show.php:34
 #: admin/themes/default/files/show.php:28
@@ -402,7 +430,7 @@ msgstr "Reinicieu la navegació"
 msgid "View Public Page"
 msgstr "Visualitza la pàgina pública"
 
-#: admin/themes/default/appearance/edit-navigation.php:45
+#: admin/themes/default/appearance/edit-navigation.php:49
 #: admin/themes/default/collections/edit.php:25
 #: admin/themes/default/collections/show.php:36
 #: admin/themes/default/element-sets/browse.php:30
@@ -412,13 +440,12 @@ msgstr "Visualitza la pàgina pública"
 #: admin/themes/default/item-types/show.php:54
 #: admin/themes/default/items/batch-edit.php:48
 #: admin/themes/default/items/browse.php:33
-#: admin/themes/default/items/browse.php:101
-#: admin/themes/default/items/browse.php:146
+#: admin/themes/default/items/browse.php:103
+#: admin/themes/default/items/browse.php:148
 #: admin/themes/default/items/edit.php:22
 #: admin/themes/default/items/show.php:47
-#: admin/themes/default/settings/edit-item-type-elements.php:23
 #: admin/themes/default/users/browse.php:70
-#: admin/themes/default/users/edit.php:26
+#: admin/themes/default/users/edit.php:25
 #: application/libraries/Omeka/Form/Decorator/SavePanelAction.php:76
 msgid "Delete"
 msgstr "Suprimeix"
@@ -437,8 +464,8 @@ msgstr "Es perdran totes les personalitzacions. L’ordre i les etiquetes tornar
 
 #: admin/themes/default/collections/add.php:2
 #: admin/themes/default/collections/browse.php:12
-#: admin/themes/default/collections/browse.php:91
-#: admin/themes/default/collections/browse.php:101
+#: admin/themes/default/collections/browse.php:90
+#: admin/themes/default/collections/browse.php:100
 msgid "Add a Collection"
 msgstr "Afegeix una col·lecció"
 
@@ -458,14 +485,12 @@ msgid "Public"
 msgstr "Públic"
 
 #: admin/themes/default/collections/add.php:19
-#: admin/themes/default/collections/browse.php:54
-#: admin/themes/default/collections/browse.php:55
+#: admin/themes/default/collections/browse.php:58
 #: admin/themes/default/collections/edit.php:37
 #: admin/themes/default/collections/show.php:42
 #: admin/themes/default/items/add.php:25
 #: admin/themes/default/items/batch-edit-common.php:24
-#: admin/themes/default/items/browse.php:82
-#: admin/themes/default/items/browse.php:83
+#: admin/themes/default/items/browse.php:85
 #: admin/themes/default/items/edit.php:36
 #: admin/themes/default/items/quick-filters.php:6
 #: admin/themes/default/items/show.php:53
@@ -496,6 +521,17 @@ msgstr "Col·leccions"
 msgid "(%s total)"
 msgstr "(%s total)"
 
+#: admin/themes/default/collections/browse.php:9
+#: admin/themes/default/item-types/browse.php:12
+#: admin/themes/default/items/browse.php:15
+#: admin/themes/default/search/index.php:8
+#: admin/themes/default/users/browse.php:45
+#: application/views/scripts/collections/browse.php:7
+#: application/views/scripts/items/browse.php:14
+#: application/views/scripts/search/index.php:9
+msgid "Top pagination"
+msgstr "Paginació al capdamunt"
+
 #: admin/themes/default/collections/browse.php:17
 #, php-format
 msgid "%s%d item%s has no collection."
@@ -514,7 +550,7 @@ msgid "Contributors"
 msgstr "Contribuïdors"
 
 #: admin/themes/default/collections/browse.php:33
-#: admin/themes/default/files/show.php:66
+#: admin/themes/default/files/show.php:78
 #: admin/themes/default/items/browse.php:49
 #: application/views/scripts/collections/browse.php:11
 #: application/views/scripts/items/browse.php:21
@@ -528,11 +564,12 @@ msgid "Total Number of Items"
 msgstr "Nombre total d'ítems"
 
 #: admin/themes/default/collections/browse.php:59
-#: admin/themes/default/items/browse.php:87
-msgid "(Private)"
-msgstr "(Privat)"
+#: admin/themes/default/items/browse.php:88
+#: admin/themes/default/items/quick-filters.php:5
+msgid "Private"
+msgstr "Privat"
 
-#: admin/themes/default/collections/browse.php:65
+#: admin/themes/default/collections/browse.php:64
 #: admin/themes/default/collections/show.php:32
 #: admin/themes/default/element-sets/browse.php:28
 #: admin/themes/default/error/404.php:24 admin/themes/default/error/404.php:45
@@ -541,31 +578,41 @@ msgstr "(Privat)"
 #: admin/themes/default/item-types/browse.php:40
 #: admin/themes/default/item-types/show.php:51
 #: admin/themes/default/items/browse.php:30
-#: admin/themes/default/items/browse.php:94
-#: admin/themes/default/items/browse.php:143
-#: admin/themes/default/items/files-form.php:12
+#: admin/themes/default/items/browse.php:96
+#: admin/themes/default/items/browse.php:145
+#: admin/themes/default/items/files-form.php:14
 #: admin/themes/default/items/show.php:43
 #: admin/themes/default/users/browse.php:67
 msgid "Edit"
 msgstr "Edita"
 
-#: admin/themes/default/collections/browse.php:74
+#: admin/themes/default/collections/browse.php:73
 msgid "No contributors"
 msgstr "No hi ha contribuïdors"
 
-#: admin/themes/default/collections/browse.php:95
+#: admin/themes/default/collections/browse.php:88
+#: admin/themes/default/item-types/browse.php:57
+#: admin/themes/default/items/browse.php:154
+#: admin/themes/default/search/index.php:36
+#: application/views/scripts/collections/browse.php:49
+#: application/views/scripts/items/browse.php:57
+#: application/views/scripts/search/index.php:37
+msgid "Bottom pagination"
+msgstr "Paginació al peu"
+
+#: admin/themes/default/collections/browse.php:94
 msgid "There are no collections on this page."
 msgstr "No hi ha col·leccions en aquesta pàgina"
 
-#: admin/themes/default/collections/browse.php:95
+#: admin/themes/default/collections/browse.php:94
 msgid "View All Collections"
 msgstr "Mostra totes les col·leccions"
 
-#: admin/themes/default/collections/browse.php:98
+#: admin/themes/default/collections/browse.php:97
 msgid "You have no collections."
 msgstr "No teniu cap col·lecció."
 
-#: admin/themes/default/collections/browse.php:100
+#: admin/themes/default/collections/browse.php:99
 msgid "Get started by adding your first collection."
 msgstr "Comenceu afegint la vostra primera col·lecció."
 
@@ -614,8 +661,8 @@ msgid "No contributors."
 msgstr "No hi ha contribuïdors."
 
 #: admin/themes/default/collections/show.php:62
-#: admin/themes/default/files/show.php:93
-#: admin/themes/default/items/browse.php:161
+#: admin/themes/default/files/show.php:105
+#: admin/themes/default/items/browse.php:163
 #: admin/themes/default/items/show.php:88
 #: application/views/scripts/items/browse.php:60
 #: application/views/scripts/items/show.php:41
@@ -671,7 +718,7 @@ msgid "Item Types"
 msgstr "Tipus d'ítems"
 
 #: admin/themes/default/common/content-nav.php:22
-#: admin/themes/default/items/browse.php:118
+#: admin/themes/default/items/browse.php:120
 #: admin/themes/default/items/show.php:65
 #: application/views/scripts/items/browse.php:46
 #: application/views/scripts/items/show.php:29
@@ -730,7 +777,7 @@ msgstr "Usuaris"
 msgid "Omeka Admin"
 msgstr "Administració de l'Omeka"
 
-#: admin/themes/default/common/header.php:36
+#: admin/themes/default/common/header.php:38
 #: application/views/scripts/common/header.php:38
 msgid "Skip to main content"
 msgstr "Salta al contingut principal"
@@ -786,7 +833,7 @@ msgstr "Claus de l'API"
 
 #: admin/themes/default/element-sets/browse.php:17
 #: admin/themes/default/tags/browse.php:50
-#: admin/themes/default/tags/browse.php:68
+#: admin/themes/default/tags/browse.php:65
 #: admin/themes/default/users/browse.php:13
 #: application/forms/ItemTypes.php:141
 msgid "Name"
@@ -802,7 +849,20 @@ msgid ""
 "right arrows to add customized comments to element descriptions."
 msgstr "Feu clic i arrossegueu els elements en l'ordre de visualització desitjat. Feu clic a les fletxes de la dreta per afegir comentaris personalitzats a les descripcions dels elements."
 
+#: admin/themes/default/element-sets/edit.php:25
+#: admin/themes/default/item-types/form.php:39
+#: admin/themes/default/items/files-form.php:9
+#: admin/themes/default/settings/edit-navigation-link.php:28
+msgid "Move"
+msgstr "Mou"
+
 #: admin/themes/default/element-sets/edit.php:29
+#: admin/themes/default/item-types/form.php:42
+msgid "Show"
+msgstr "Mostra"
+
+#: admin/themes/default/element-sets/edit.php:29
+#: admin/themes/default/element-sets/edit.php:33
 msgid "Comment"
 msgstr "Comentari"
 
@@ -872,6 +932,15 @@ msgstr "Intenteu fer servir un altre mètode per accedir a l'URL. Si heu arribat
 msgid "Edit File #%s"
 msgstr "Edita el fitxer #%s"
 
+#: admin/themes/default/files/edit.php:41
+#: admin/themes/default/files/show.php:44
+msgid "Alt Text"
+msgstr "Text alternatiu"
+
+#: admin/themes/default/files/edit.php:43
+msgid "Provide a brief description of visual files to screen reader users."
+msgstr "Proporciona una breu descripció dels fitxers visuals als usuaris de lectors de pantalla."
+
 #: admin/themes/default/files/show.php:9
 #: application/views/scripts/files/show.php:9
 #, php-format
@@ -879,85 +948,85 @@ msgid "File #%s"
 msgstr "Fitxer #%s"
 
 #: admin/themes/default/files/show.php:35
-#: application/libraries/globals.php:409
+#: application/libraries/globals.php:418
 #: application/views/scripts/files/show.php:22
 msgid "Item"
 msgstr "Ítem"
 
-#: admin/themes/default/files/show.php:40
+#: admin/themes/default/files/show.php:52
 msgid "Direct Links"
 msgstr "Enllaços directes"
 
-#: admin/themes/default/files/show.php:42
+#: admin/themes/default/files/show.php:54
 msgid "Original"
 msgstr "Original"
 
-#: admin/themes/default/files/show.php:44
+#: admin/themes/default/files/show.php:56
 msgid "Fullsize"
 msgstr "Mida completa"
 
-#: admin/themes/default/files/show.php:45
+#: admin/themes/default/files/show.php:57
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: admin/themes/default/files/show.php:46
+#: admin/themes/default/files/show.php:58
 msgid "Square Thumbnail"
 msgstr "Miniatura quadrada"
 
-#: admin/themes/default/files/show.php:52
+#: admin/themes/default/files/show.php:64
 #: application/views/scripts/files/show.php:27
 msgid "Format Metadata"
 msgstr "Format de metadades"
 
-#: admin/themes/default/files/show.php:54
+#: admin/themes/default/files/show.php:66
 msgid "Filename"
 msgstr "Nom del fitxer"
 
-#: admin/themes/default/files/show.php:56
+#: admin/themes/default/files/show.php:68
 #: application/views/scripts/files/show.php:29
 msgid "Original Filename"
 msgstr "Nom del fitxer original"
 
-#: admin/themes/default/files/show.php:58
+#: admin/themes/default/files/show.php:70
 #: application/views/scripts/files/show.php:34
 msgid "File Size"
 msgstr "Mida del fitxer"
 
-#: admin/themes/default/files/show.php:59
+#: admin/themes/default/files/show.php:71
 #: application/views/scripts/files/show.php:35
 #, php-format
 msgid "%s bytes"
 msgstr "%s bytes"
 
-#: admin/themes/default/files/show.php:64
+#: admin/themes/default/files/show.php:76
 msgid "File History"
 msgstr "Historial del fitxer"
 
-#: admin/themes/default/files/show.php:68
+#: admin/themes/default/files/show.php:80
 msgid "Date Modified"
 msgstr "Data de modificació"
 
-#: admin/themes/default/files/show.php:70
+#: admin/themes/default/files/show.php:82
 #: application/views/scripts/files/show.php:39
 msgid "Authentication"
 msgstr "Autentificació"
 
-#: admin/themes/default/files/show.php:76
+#: admin/themes/default/files/show.php:88
 #: application/views/scripts/files/show.php:45
 msgid "Type Metadata"
 msgstr "Tipus de metadades"
 
-#: admin/themes/default/files/show.php:78
+#: admin/themes/default/files/show.php:90
 #: application/views/scripts/files/show.php:47
 msgid "Mime Type"
 msgstr "Tipus MIME"
 
-#: admin/themes/default/files/show.php:80
+#: admin/themes/default/files/show.php:92
 #: application/views/scripts/files/show.php:51
 msgid "File Type / OS"
 msgstr "Tipus de fitxer / Sistema operatiu"
 
-#: admin/themes/default/files/show.php:87
+#: admin/themes/default/files/show.php:99
 msgid "Embedded Metadata"
 msgstr "Metadades incrustades"
 
@@ -1004,19 +1073,35 @@ msgstr "Ja podeu descarregar la nova versió de l'Omeka."
 msgid "Upgrade to %s"
 msgstr "Actualitza a %s"
 
-#: admin/themes/default/item-types/add-existing-element.php:22
-#: admin/themes/default/item-types/add-new-element.php:15
-#: admin/themes/default/item-types/form.php:43
+#: admin/themes/default/item-types/add-existing-element.php:25
+#: admin/themes/default/item-types/add-new-element.php:12
+#: admin/themes/default/item-types/form.php:45
+#: admin/themes/default/items/tag-form.php:22
+#: admin/themes/default/settings/edit-item-type-elements.php:24
+#: admin/themes/default/settings/edit-navigation-link.php:38
+msgid "Undo"
+msgstr "Desfés"
+
+#: admin/themes/default/item-types/add-existing-element.php:25
+#: admin/themes/default/item-types/add-existing-element.php:26
+#: admin/themes/default/item-types/add-new-element.php:12
+#: admin/themes/default/item-types/add-new-element.php:13
+#: admin/themes/default/item-types/form.php:44
+#: admin/themes/default/item-types/form.php:45
 #: admin/themes/default/items/tag-form.php:23
+#: admin/themes/default/settings/edit-item-type-elements.php:24
+#: admin/themes/default/settings/edit-item-type-elements.php:25
+#: admin/themes/default/settings/edit-navigation-link.php:38
+#: admin/themes/default/settings/edit-navigation-link.php:39
 #: application/views/helpers/ElementInput.php:124
 msgid "Remove"
 msgstr "Elimina"
 
-#: admin/themes/default/item-types/add-new-element.php:6
+#: admin/themes/default/item-types/add-new-element.php:7
 msgid "Element Name"
 msgstr "Nom de l'element"
 
-#: admin/themes/default/item-types/add-new-element.php:22
+#: admin/themes/default/item-types/add-new-element.php:26
 msgid "Element Description"
 msgstr "Descripció de l'element"
 
@@ -1062,35 +1147,25 @@ msgstr "Edita el tipus d'ítem #%s"
 msgid "Item Type Information"
 msgstr "Informació del tipus d'ítem"
 
-#: admin/themes/default/item-types/form.php:15
-#: admin/themes/default/users/add.php:7
-#: admin/themes/default/users/change-password.php:15
-#: admin/themes/default/users/edit.php:15
-#: install/views/scripts/index/index.phtml:14
-msgid "required field"
-msgstr "camp obligatori"
-
-#: admin/themes/default/item-types/form.php:25
+#: admin/themes/default/item-types/form.php:24
 #: admin/themes/default/item-types/show.php:16
 msgid "Elements"
 msgstr "Elements"
 
-#: admin/themes/default/item-types/form.php:42
-#: admin/themes/default/items/tag-form.php:22
-#: admin/themes/default/settings/edit-item-type-elements.php:22
-msgid "Undo"
-msgstr "Desfés"
-
-#: admin/themes/default/item-types/form.php:80
-#: admin/themes/default/item-types/form.php:87
+#: admin/themes/default/item-types/form.php:83
+#: admin/themes/default/item-types/form.php:91
 msgid "Add Element"
 msgstr "Afegeix un element"
 
-#: admin/themes/default/item-types/form.php:84
+#: admin/themes/default/item-types/form.php:86
+msgid "New element added. Total Elements: "
+msgstr "S'ha afegit un nou elemento. Elements totals:"
+
+#: admin/themes/default/item-types/form.php:88
 msgid "Existing"
 msgstr "Existent"
 
-#: admin/themes/default/item-types/form.php:85
+#: admin/themes/default/item-types/form.php:89
 msgid "New"
 msgstr "Nou"
 
@@ -1109,8 +1184,8 @@ msgstr "No hi ha ítems afegits recentment"
 
 #: admin/themes/default/items/add.php:2
 #: admin/themes/default/items/browse.php:17
-#: admin/themes/default/items/browse.php:154
-#: admin/themes/default/items/browse.php:181
+#: admin/themes/default/items/browse.php:156
+#: admin/themes/default/items/browse.php:183
 msgid "Add an Item"
 msgstr "Afegeix un ítem"
 
@@ -1120,10 +1195,10 @@ msgstr "Desa l'ítem"
 
 #: admin/themes/default/items/add.php:32
 #: admin/themes/default/items/batch-edit-common.php:48
-#: admin/themes/default/items/browse.php:114
+#: admin/themes/default/items/browse.php:116
 #: admin/themes/default/items/edit.php:43
 #: admin/themes/default/items/show.php:57
-#: application/libraries/globals.php:411
+#: application/libraries/globals.php:420
 #: application/views/scripts/items/show.php:21
 msgid "Collection"
 msgstr "Col·lecció"
@@ -1286,22 +1361,22 @@ msgid "Browse Items"
 msgstr "Ítems"
 
 #: admin/themes/default/items/browse.php:19
-#: admin/themes/default/items/browse.php:156
+#: admin/themes/default/items/browse.php:158
 #: admin/themes/default/items/search.php:2
-#: application/libraries/globals.php:2460
-#: application/libraries/globals.php:2851
+#: application/libraries/globals.php:2555
+#: application/libraries/globals.php:2951
 #: application/views/scripts/items/search.php:2
 msgid "Search Items"
 msgstr "Cerca ítems."
 
 #: admin/themes/default/items/browse.php:25
-#: admin/themes/default/items/browse.php:140
+#: admin/themes/default/items/browse.php:142
 #, php-format
 msgid "Select all %s results"
 msgstr "Selecciona els %s resultats"
 
 #: admin/themes/default/items/browse.php:26
-#: admin/themes/default/items/browse.php:141
+#: admin/themes/default/items/browse.php:143
 msgid "items selected"
 msgstr "Ítems seleccionats"
 
@@ -1314,42 +1389,42 @@ msgstr "Selecciona totes les files"
 msgid "Select item \"%s\""
 msgstr "Selecciona l'ítem \"%s\""
 
-#: admin/themes/default/items/browse.php:119
+#: admin/themes/default/items/browse.php:121
 msgid "No Tags"
 msgstr "Sense etiquetes"
 
-#: admin/themes/default/items/browse.php:167
+#: admin/themes/default/items/browse.php:169
 msgid "Details"
 msgstr "Detalls"
 
-#: admin/themes/default/items/browse.php:168
+#: admin/themes/default/items/browse.php:170
 msgid "Show Details"
 msgstr "Mostra els detalls"
 
-#: admin/themes/default/items/browse.php:169
+#: admin/themes/default/items/browse.php:171
 msgid "Hide Details"
 msgstr "Amaga els detalls"
 
-#: admin/themes/default/items/browse.php:178
+#: admin/themes/default/items/browse.php:180
 msgid "You have no items."
 msgstr "No teniu cap ítem."
 
-#: admin/themes/default/items/browse.php:180
+#: admin/themes/default/items/browse.php:182
 msgid "Get started by adding your first item."
 msgstr "Comenceu afegint el vostre primer ítem."
 
-#: admin/themes/default/items/browse.php:185
+#: admin/themes/default/items/browse.php:187
 #, php-format
 msgid "The query searched 1 item and returned no results."
 msgid_plural "The query searched %s items and returned no results."
 msgstr[0] "S'ha fet un consulta sobre 1 ítem i no s'ha obtingut cap resultat."
 msgstr[1] "S'ha fet un consulta sobre %s ítems i no s'ha obtingut cap resultat."
 
-#: admin/themes/default/items/browse.php:186
+#: admin/themes/default/items/browse.php:188
 msgid "refine your search"
 msgstr "Reformula la cerca"
 
-#: admin/themes/default/items/browse.php:186
+#: admin/themes/default/items/browse.php:188
 #, php-format
 msgid "Would you like to %s?"
 msgstr "Voldrieu %s?"
@@ -1363,23 +1438,24 @@ msgstr "Edita l'ítem #%s"
 msgid "Click and drag the files into the preferred display order."
 msgstr "Feu clic i arrossegueu els fitxers en l'ordre de visualització desitjat."
 
-#: admin/themes/default/items/files-form.php:13
+#: admin/themes/default/items/files-form.php:15
 msgid "Delete "
 msgstr "Suprimeix"
 
-#: admin/themes/default/items/files-form.php:22
+#: admin/themes/default/items/files-form.php:24
 msgid "Add New Files"
 msgstr "Afegeix nous fitxers"
 
-#: admin/themes/default/items/files-form.php:24
+#: admin/themes/default/items/files-form.php:26
 #, php-format
 msgid "The maximum file size is %s."
 msgstr "La mida màxima del fitxer és %s."
 
-#: admin/themes/default/items/files-form.php:27
+#: admin/themes/default/items/files-form.php:29
 msgid "Find a File"
 msgstr "Cerca un fitxer"
 
+#: admin/themes/default/items/files-form.php:30
 #: admin/themes/default/items/form.php:23
 msgid "Add Another File"
 msgstr "Afegeix un altre fitxer"
@@ -1397,10 +1473,6 @@ msgstr "Filtre ràpid"
 msgid "View All"
 msgstr "Veure tot"
 
-#: admin/themes/default/items/quick-filters.php:5
-msgid "Private"
-msgstr "Privat"
-
 #: admin/themes/default/items/search-form.php:14
 #: application/views/scripts/items/search-form.php:13
 msgid "Search for Keywords"
@@ -1414,6 +1486,7 @@ msgid "Narrow by Specific Fields"
 msgstr "Cerca per camps específics."
 
 #: admin/themes/default/items/search-form.php:30
+#: application/views/helpers/ElementForm.php:91
 #: application/views/scripts/items/search-form.php:25
 #, php-format
 msgid "Number of rows in \"%s\":"
@@ -1638,7 +1711,7 @@ msgid "Browse Items by Tag"
 msgstr "Consulta els ítems per etiqueta"
 
 #: admin/themes/default/items/tags.php:9
-#: admin/themes/default/tags/browse.php:107
+#: admin/themes/default/tags/browse.php:103
 msgid "There are no tags to display. You must first tag some items."
 msgstr "No hi ha etiquetes per mostrar. Primer heu d'etiquetar els ítems."
 
@@ -1698,7 +1771,7 @@ msgid "Uninstall"
 msgstr "Desinstal·la"
 
 #: admin/themes/default/plugins/browse.php:150
-#: application/forms/Install.php:204
+#: application/forms/Install.php:209
 msgid "Install"
 msgstr "Instal·la"
 
@@ -1738,7 +1811,7 @@ msgid "or"
 msgstr "o"
 
 #: admin/themes/default/plugins/confirm-uninstall.php:19
-#: admin/themes/default/settings/edit-item-type-elements.php:51
+#: admin/themes/default/settings/edit-item-type-elements.php:59
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -1800,20 +1873,28 @@ msgid ""
 "Customize the element descriptions below. To re-order the elements, %s."
 msgstr "Personalitza les descripcions dels elements a continuació. Per a reordenar els elements, %s."
 
-#: admin/themes/default/settings/edit-item-type-elements.php:43
+#: admin/themes/default/settings/edit-item-type-elements.php:50
 msgid "Confirm Delete"
 msgstr "Confirmeu que voleu suprimir"
 
-#: admin/themes/default/settings/edit-item-type-elements.php:44
+#: admin/themes/default/settings/edit-item-type-elements.php:51
 msgid ""
 "Are you sure you want to delete the selected item type elements from the "
 "database? You will lose all text related to the selected elements. This "
 "cannot be undone."
 msgstr "Esteu segur que voleu suprimir els tipus d'ítems següents de la base de dades? Es perdrà tot aquell text relacionat amb els elements triats. Aquesta acció no es podrà desfer."
 
-#: admin/themes/default/settings/edit-item-type-elements.php:51
+#: admin/themes/default/settings/edit-item-type-elements.php:59
 msgid "Ok"
 msgstr "Ok"
+
+#: admin/themes/default/settings/edit-navigation-link.php:32
+msgid "Enable"
+msgstr "Activa"
+
+#: admin/themes/default/settings/edit-navigation-link.php:36
+msgid "Show Options"
+msgstr "Mostra les opcions"
 
 #: admin/themes/default/settings/edit-search.php:10
 msgid "Search Query Type"
@@ -1912,11 +1993,11 @@ msgstr "Tot"
 msgid "Reset results"
 msgstr "Restableix els resultats"
 
-#: admin/themes/default/tags/browse.php:69
+#: admin/themes/default/tags/browse.php:66
 msgid "Count"
 msgstr "Total"
 
-#: admin/themes/default/tags/browse.php:70
+#: admin/themes/default/tags/browse.php:67
 msgid "Date created"
 msgstr "Data de creació"
 
@@ -2019,7 +2100,7 @@ msgstr "Hola %s. El teu nom d'usuari és %s"
 msgid "Create a Password"
 msgstr "Trieu una contrasenya"
 
-#: admin/themes/default/users/activate.php:23 application/forms/Install.php:81
+#: admin/themes/default/users/activate.php:23 application/forms/Install.php:86
 #: application/forms/ResetPassword.php:44
 #: application/views/scripts/users/activate.php:20
 msgid "Re-type the Password"
@@ -2029,7 +2110,7 @@ msgstr "Torneu a escriure la contrasenya"
 msgid "Add New User"
 msgstr "Afegeix un nou usuari"
 
-#: admin/themes/default/users/add.php:13
+#: admin/themes/default/users/add.php:12
 msgid "Add User"
 msgstr "Afegeix un usuari"
 
@@ -2087,7 +2168,7 @@ msgstr "Usuaris"
 #: admin/themes/default/users/browse.php:16
 #: admin/themes/default/users/browse.php:38
 #: admin/themes/default/users/browse.php:51
-#: admin/themes/default/users/show.php:18 application/forms/Install.php:38
+#: admin/themes/default/users/show.php:17 application/forms/Install.php:43
 #: application/forms/Login.php:29 application/forms/User.php:29
 msgid "Username"
 msgstr "Nom d'usuari"
@@ -2095,7 +2176,7 @@ msgstr "Nom d'usuari"
 #: admin/themes/default/users/browse.php:19
 #: admin/themes/default/users/browse.php:40
 #: admin/themes/default/users/browse.php:53
-#: admin/themes/default/users/show.php:22 application/forms/Install.php:95
+#: admin/themes/default/users/show.php:21 application/forms/Install.php:100
 #: application/forms/RecoverPassword.php:27 application/forms/User.php:96
 #: application/views/scripts/users/forgot-password.php:14
 msgid "Email"
@@ -2106,13 +2187,12 @@ msgid "Add a User"
 msgstr "Afegeix un usuari"
 
 #: admin/themes/default/users/browse.php:37
-#: application/views/scripts/search/search-form.php:10
 msgid "Options"
 msgstr "Opcions"
 
 #: admin/themes/default/users/browse.php:39
 #: admin/themes/default/users/browse.php:52
-#: admin/themes/default/users/show.php:20 application/forms/User.php:81
+#: admin/themes/default/users/show.php:19 application/forms/User.php:81
 msgid "Display Name"
 msgstr "Nom que es visualitzarà"
 
@@ -2128,11 +2208,11 @@ msgstr "Rol"
 msgid "inactive"
 msgstr "inactiu"
 
-#: admin/themes/default/users/change-password.php:20
+#: admin/themes/default/users/change-password.php:19
 msgid "Save Password"
 msgstr "Desa la contrasenya"
 
-#: admin/themes/default/users/edit.php:23
+#: admin/themes/default/users/edit.php:22
 msgid "Resend Activation Email"
 msgstr "Reenvia el correu electrònic d'activació"
 
@@ -2177,7 +2257,7 @@ msgstr "(Heu perdut la vostra contrasenya?)"
 msgid "User #%s"
 msgstr "Usuari #%s"
 
-#: admin/themes/default/users/show.php:15
+#: admin/themes/default/users/show.php:14
 msgid "Edit this User"
 msgstr "Edita aquest usuari"
 
@@ -2307,7 +2387,7 @@ msgstr "El tipus d'ítem \"%s\" s'ha afegit correctament."
 msgid "The item type \"%s\" was successfully updated."
 msgstr "El tipus d'ítem \"%s\" s'ha actualitzat correctament."
 
-#: application/controllers/ItemTypesController.php:150
+#: application/controllers/ItemTypesController.php:152
 #, php-format
 msgid ""
 "This will delete the \"%s\" item type but will not delete the elements "
@@ -2315,7 +2395,7 @@ msgid ""
 "lose all metadata that is specific to the item type."
 msgstr "Això suprimirà el tipus d'ítem \"%s\" però no suprimirà els elements assignats a aquest tipus d'ítem. Els ítems que tenen associat aquest tipus d'ítem perdran totes aquelles metadades específiques d'aquest tipus d'ítem."
 
-#: application/controllers/ItemTypesController.php:158
+#: application/controllers/ItemTypesController.php:160
 #, php-format
 msgid ""
 "The item type \"%s\" was successfully added!  You may now add elements to "
@@ -2588,16 +2668,24 @@ msgstr "La plantilla s'ha canviat correctament."
 msgid "The theme settings were successfully saved!"
 msgstr "Els paràmetres de la plantilla s'han desat correctament!"
 
-#: application/controllers/UpgradeController.php:53
+#: application/controllers/UpgradeController.php:51
 msgid "SQL error in migration: "
 msgstr "Error SQL en la migració:"
 
-#: application/controllers/UpgradeController.php:66
+#: application/controllers/UpgradeController.php:65
 #, php-format
 msgid ""
 "Omeka requires PHP version %1$s or higher, but this server is running PHP "
 "version %2$s. Please update the installed version of PHP and try again."
 msgstr "L'Omeka requereix una versió del PHP igual a %1$s o superior, i en aquest servidor funciona la versió %2$s. Actualitzeu la versió del PHP i torneu a provar."
+
+#: application/controllers/UpgradeController.php:72
+#, php-format
+msgid ""
+"Omeka requires MySQL version %1$s or higher, but this server is running "
+"MySQL version %2$s. Please update the installed version of MySQL and try "
+"again."
+msgstr "Omeka requereix la versió %1$s o superior de MySQL, però el servidor té la versió %2$s. Actualitzeu la versió instal·lada de MySQL i torneu-ho a provar."
 
 #: application/controllers/UsersController.php:74
 msgid ""
@@ -2722,7 +2810,7 @@ msgid ""
 msgstr "Utilitzeu  miniatures quadrades per defecte sempre que a la interfície pública es visualitzin miniatures."
 
 #: application/forms/AppearanceSettings.php:27
-#: application/forms/Install.php:146
+#: application/forms/Install.php:151
 msgid "Fullsize Image Size"
 msgstr "Mida de la imatge a mida natural"
 
@@ -2731,7 +2819,7 @@ msgid "Maximum fullsize image size constraint (in pixels)."
 msgstr "Mida màxima de la imatge completa (en píxels)."
 
 #: application/forms/AppearanceSettings.php:34
-#: application/forms/Install.php:155
+#: application/forms/Install.php:160
 msgid "Thumbnail Size"
 msgstr "Mida de la imatge en miniatura"
 
@@ -2740,7 +2828,7 @@ msgid "Maximum thumbnail size constraint (in pixels)."
 msgstr "Mida màxima de la miniatura (en píxels)."
 
 #: application/forms/AppearanceSettings.php:41
-#: application/forms/Install.php:164
+#: application/forms/Install.php:169
 msgid "Square Thumbnail Size"
 msgstr "Mida de les miniatures quadrades"
 
@@ -2768,7 +2856,7 @@ msgid ""
 msgstr "Nombre màxim de resultats que es mostraran per pàgina a la interfície pública."
 
 #: application/forms/AppearanceSettings.php:62
-#: application/forms/Install.php:191
+#: application/forms/Install.php:196
 msgid "Show Empty Elements"
 msgstr "Mostra els elements buits"
 
@@ -2793,19 +2881,30 @@ msgid ""
 "Have item files link to the file metadata instead of the file directly."
 msgstr "Feu que els fitxers de l'ítem enllacin amb les seves metadades, en comptes de fer-ho directament amb el fitxer."
 
-#: application/forms/AppearanceSettings.php:85
+#: application/forms/AppearanceSettings.php:81
+msgid "File Alt Text Element"
+msgstr "Text alternatiu del fitxer"
+
+#: application/forms/AppearanceSettings.php:82
+msgid ""
+"Default file element to use in describing visual files to screen reader "
+"users via the image tag's alt attribute. This can be overridden using the "
+"file form's \"Alt Text\" field."
+msgstr "Element de fitxer predeterminat per descriure els fitxers visuals als usuaris de lectors de pantalla mitjançant l'atribut alt de l'etiqueta d'imatge. Es pot substituir utilitzant el camp \"Text alternatiu\" del formulari de fitxer."
+
+#: application/forms/AppearanceSettings.php:95
 msgid "Admin Theme"
 msgstr "Plantilla de l'administració"
 
-#: application/forms/AppearanceSettings.php:99
+#: application/forms/AppearanceSettings.php:109
 msgid "Derivative Size Constraints"
 msgstr "Limitacions derivades de la mida"
 
-#: application/forms/AppearanceSettings.php:107
+#: application/forms/AppearanceSettings.php:117
 msgid "Display Settings"
 msgstr "Paràmetres de visualització"
 
-#: application/forms/AppearanceSettings.php:115
+#: application/forms/AppearanceSettings.php:125
 msgid "Admin Themes"
 msgstr "Plantilles de l'administració"
 
@@ -2843,27 +2942,27 @@ msgstr "La nova contrasenya ha de tenir un mínim de %min% caràcters."
 msgid "Repeat New Password"
 msgstr "Torneu a introduïr la nova contrasenya"
 
-#: application/forms/GeneralSettings.php:22 application/forms/Install.php:102
+#: application/forms/GeneralSettings.php:22 application/forms/Install.php:107
 msgid "Site Title"
 msgstr "Títol del lloc web"
 
-#: application/forms/GeneralSettings.php:26 application/forms/Install.php:108
+#: application/forms/GeneralSettings.php:26 application/forms/Install.php:113
 msgid "Site Description"
 msgstr "Descripció del lloc web"
 
-#: application/forms/GeneralSettings.php:31 application/forms/Install.php:113
+#: application/forms/GeneralSettings.php:31 application/forms/Install.php:118
 msgid "Administrator Email"
 msgstr "Correu electrònic de l'administrador del lloc"
 
-#: application/forms/GeneralSettings.php:37 application/forms/Install.php:120
+#: application/forms/GeneralSettings.php:37 application/forms/Install.php:125
 msgid "Site Copyright Information"
 msgstr "Avís legal"
 
-#: application/forms/GeneralSettings.php:41 application/forms/Install.php:125
+#: application/forms/GeneralSettings.php:41 application/forms/Install.php:130
 msgid "Site Author Information"
 msgstr "Informació sobre l'autor del lloc web"
 
-#: application/forms/GeneralSettings.php:45 application/forms/Install.php:130
+#: application/forms/GeneralSettings.php:45 application/forms/Install.php:135
 msgid "Tag Delimiter"
 msgstr "Delimitador per a les etiquetes"
 
@@ -2873,7 +2972,7 @@ msgid ""
 "setting. You run the risk of splitting tags that contain the old delimiter."
 msgstr "Separeu les etiquetes utilitzant aquest caràcter o cadena. Compte al canviar-lo, hi ha el risc de dividir etiquetes que tenen l'antic delimitador."
 
-#: application/forms/GeneralSettings.php:59 application/forms/Install.php:199
+#: application/forms/GeneralSettings.php:59 application/forms/Install.php:204
 msgid "ImageMagick Directory Path"
 msgstr "Ruta al directori de l'ImageMagick"
 
@@ -2881,72 +2980,72 @@ msgstr "Ruta al directori de l'ImageMagick"
 msgid "General Settings"
 msgstr "Paràmetres generals"
 
-#: application/forms/Install.php:39
+#: application/forms/Install.php:44
 msgid "must be 30 characters or fewer with no whitespace"
 msgstr "ha de tenir 30 caràcters com a màxim sense espais en blanc"
 
-#: application/forms/Install.php:47 application/forms/User.php:46
-#: application/models/User.php:188
+#: application/forms/Install.php:52 application/forms/User.php:46
+#: application/models/User.php:191
 #, php-format
 msgid ""
 "Whitespace is not allowed. Only these special characters may be used: %s"
 msgstr "Els espais en blanc no són permesos. Només es poden utilitzar els següents caràcters especials: %s"
 
-#: application/forms/Install.php:57 application/forms/Login.php:39
+#: application/forms/Install.php:62 application/forms/Login.php:39
 msgid "Password"
 msgstr "Contrasenya"
 
-#: application/forms/Install.php:58
+#: application/forms/Install.php:63
 msgid "must be at least 6 characters"
 msgstr "ha de tenir un mínim de 6 caràcters"
 
-#: application/forms/Install.php:82
+#: application/forms/Install.php:87
 msgid "Confirm your password."
 msgstr "Confirma la contrasenya"
 
-#: application/forms/Install.php:131
+#: application/forms/Install.php:136
 msgid "Separate tags using this character or string."
 msgstr "Separeu les etiquetes utilitzant aquest caràcter o cadena."
 
-#: application/forms/Install.php:147
+#: application/forms/Install.php:152
 msgid "Maximum fullsize image size constraint (in pixels)"
 msgstr "Mida màxima per a les imatges a mida completa (en píxels)"
 
-#: application/forms/Install.php:156
+#: application/forms/Install.php:161
 msgid "Maximum thumbnail size constraint (in pixels)"
 msgstr "Mida màxima per a les miniatures (en píxels)"
 
-#: application/forms/Install.php:165
+#: application/forms/Install.php:170
 msgid "Maximum square thumbnail size constraint (in pixels)"
 msgstr "Mida màxima per al quadrat de les miniatures (en píxels)."
 
-#: application/forms/Install.php:173
+#: application/forms/Install.php:178
 msgid "Items Per Page (admin)"
 msgstr "Ítems per pàgina (administrador)"
 
-#: application/forms/Install.php:174
+#: application/forms/Install.php:179
 msgid ""
 "Limit the number of items displayed per page in the administrative "
 "interface."
 msgstr "Limiteu el nombre d'ítems que es visualitzen per pàgina dins la interfície d'administració."
 
-#: application/forms/Install.php:182
+#: application/forms/Install.php:187
 msgid "Items Per Page (public)"
 msgstr "Ítems per pàgina (públic)"
 
-#: application/forms/Install.php:183
+#: application/forms/Install.php:188
 msgid "Limit the number of items displayed per page in the public interface."
 msgstr "Limiteu el nombre d'ítems per pàgina que es mostraran a l'interfície pública"
 
-#: application/forms/Install.php:193
+#: application/forms/Install.php:198
 msgid "Check box to show metadata elements with no text."
 msgstr "Marca la casella si vols mostrar els camps de metadades sense text."
 
-#: application/forms/Install.php:211
+#: application/forms/Install.php:216
 msgid "Default Superuser Account"
 msgstr "Compte per defecte del Superuser"
 
-#: application/forms/Install.php:221
+#: application/forms/Install.php:226
 msgid "Site Settings"
 msgstr "Paràmetres del lloc"
 
@@ -2975,32 +3074,32 @@ msgstr "La constrasenya no pot estar en blanc."
 msgid "Remember Me?"
 msgstr "Voleu que el sistema us recordi?"
 
-#: application/forms/Navigation.php:157
+#: application/forms/Navigation.php:111
 msgid "[Default]"
 msgstr "[Per defecte]"
 
-#: application/forms/Navigation.php:163
+#: application/forms/Navigation.php:117
 msgid "Select a Homepage"
 msgstr "Seleccioneu una pàgina d'inici"
 
-#: application/forms/Navigation.php:244
+#: application/forms/Navigation.php:198
 msgid "Cannot find parent navigation page."
 msgstr "No s'ha pogut localitzar la pàgina de navegació superior."
 
-#: application/forms/Navigation.php:324
+#: application/forms/Navigation.php:261
 msgid "All navigation links must have URIs."
 msgstr "Tots els enllaços de navegació han de tenir un URI."
 
-#: application/forms/Navigation.php:337
+#: application/forms/Navigation.php:274
 msgid "All navigation links must have different URIs."
 msgstr "Tots els enllaços de navegació han de tenir URIs diferents."
 
-#: application/forms/Navigation.php:343
+#: application/forms/Navigation.php:280
 #, php-format
 msgid "Invalid URI for \"%s\" navigation link:  \"%s\""
 msgstr "URI invàlid per l'enllaç \"%s\" de navegació: \"%s\""
 
-#: application/forms/Navigation.php:376
+#: application/forms/Navigation.php:313
 msgid "Navigation links that have undeleteable sublinks cannot be deleted."
 msgstr "Els enllaços de navegació que tenen associats enllaços de nivell inferior no poden ser suprimits."
 
@@ -3142,7 +3241,7 @@ msgstr "Aquest nom d'usuari ja s'està fent servir."
 msgid "Name as it should be displayed on the site"
 msgstr "El nom tal i com es mostrarà al lloc web."
 
-#: application/forms/User.php:88 application/models/User.php:168
+#: application/forms/User.php:88 application/models/User.php:171
 msgid "Real Name is required."
 msgstr "El nom real és obligatori."
 
@@ -3161,9 +3260,9 @@ msgstr "Aquest compte de correu electrònic ja s'està fent servir."
 #: application/forms/User.php:130
 msgid ""
 "Roles describe the permissions a user has. See <a "
-"href='http://omeka.org/codex/User_Roles' target='_blank'>documentation</a> "
-"for details."
-msgstr "Els rols defineixen els permisos que té cada usuari. Vegeu la <a href='http://omeka.org/codex/User_Roles' target='_blank'>documentació</a> per saber més."
+"href='https://omeka.org/classic/docs/Admin/Users/' "
+"target='_blank'>documentation</a> for details."
+msgstr ""
 
 #: application/forms/User.php:137
 msgid "Inactive users cannot log in to the site."
@@ -3215,12 +3314,12 @@ msgstr "URI invàlid per Omeka_Navigation_Page_Uri object: %s"
 msgid "Path to plugin.ini for \"%s\" is not correct."
 msgstr "La ruta a plugin.ini per a \"%s\" és incorrecte"
 
-#: application/libraries/Omeka/Plugin/Installer.php:76
+#: application/libraries/Omeka/Plugin/Installer.php:78
 #, php-format
 msgid "The \"%s\" plugin must be installed and have newer files to upgrade it."
 msgstr "El connector \"%s\" ha de ser instal·lat i requereix nous fitxers per actualitzar-lo."
 
-#: application/libraries/Omeka/Plugin/Installer.php:112
+#: application/libraries/Omeka/Plugin/Installer.php:122
 msgid "Plugin must have a valid directory name before it can be installed."
 msgstr "Abans de fer la instal·lació és necessari que el connector disposi d'un directori amb un nom vàlid."
 
@@ -3233,95 +3332,99 @@ msgstr "'%s' és un valor especial invalid."
 msgid "An invalid value was detected during record iteration."
 msgstr "S'ha detectat un valor invàlid durant el procés de gravació de dades."
 
-#: application/libraries/globals.php:410
+#: application/libraries/globals.php:419
 msgid "File"
 msgstr "Fitxer"
 
-#: application/libraries/globals.php:468
+#: application/libraries/globals.php:477
 msgid "Keyword"
 msgstr "Paraula clau"
 
-#: application/libraries/globals.php:469
+#: application/libraries/globals.php:478
 msgid "Boolean"
 msgstr "Booleà"
 
-#: application/libraries/globals.php:470
+#: application/libraries/globals.php:479
 msgid "Exact match"
 msgstr "Coincidència exacta"
 
-#: application/libraries/globals.php:1275
-#: application/libraries/globals.php:1296
+#: application/libraries/globals.php:1295
+#: application/libraries/globals.php:1316
 #, php-format
 msgid "Could not find file %s!"
 msgstr "No s'ha pogut trobar el fitxer %s!"
 
-#: application/libraries/globals.php:1312
+#: application/libraries/globals.php:1332
 msgid "No featured collections are available."
 msgstr "No hi ha cap col·lecció destacada disponible."
 
-#: application/libraries/globals.php:1618
+#: application/libraries/globals.php:1638
 msgid "Select Below "
 msgstr "Tria a sota"
 
-#: application/libraries/globals.php:1661
+#: application/libraries/globals.php:1681
 msgid "Omeka RSS Feed"
 msgstr "Feed RSS de l'Omeka"
 
-#: application/libraries/globals.php:1662
+#: application/libraries/globals.php:1682
 msgid "Omeka Atom Feed"
 msgstr "Feed Atom de l'Omeka"
 
-#: application/libraries/globals.php:1981
+#: application/libraries/globals.php:2001
 msgid "Sort ascending"
 msgstr "Ordenació ascendent"
 
-#: application/libraries/globals.php:1991
+#: application/libraries/globals.php:2011
 msgid "Sorting descending"
 msgstr "S'està ordenant descendentment"
 
-#: application/libraries/globals.php:1995
+#: application/libraries/globals.php:2015
 msgid "Sorting ascending"
 msgstr "S'està ordenant ascendentment"
 
-#: application/libraries/globals.php:2355
+#: application/libraries/globals.php:2376
 msgid "No recent items available."
 msgstr "No hi ha ítems recents disponibles."
 
-#: application/libraries/globals.php:2381
+#: application/libraries/globals.php:2476
 msgid "No featured items are available."
 msgstr "No hi ha cap ítem destacat disponible."
 
-#: application/libraries/globals.php:2442
+#: application/libraries/globals.php:2537
 msgid "View"
 msgstr "Visualitza"
 
-#: application/libraries/globals.php:2504
+#: application/libraries/globals.php:2599
 #: application/models/Table/Collection.php:87
 #: application/views/helpers/ItemSearchFilters.php:49
 msgid "No Collection"
 msgstr "Sense col·lecció"
 
-#: application/libraries/globals.php:2623
+#: application/libraries/globals.php:2718
 msgid "RSS"
 msgstr "RSS"
 
-#: application/libraries/globals.php:2640
+#: application/libraries/globals.php:2735
 msgid "Next Item &rarr;"
 msgstr "Ítem següent &rarr;"
 
-#: application/libraries/globals.php:2660
+#: application/libraries/globals.php:2755
 msgid "&larr; Previous Item"
 msgstr "&larr; ítem anterior"
 
-#: application/libraries/globals.php:2841
+#: application/libraries/globals.php:2896
+msgid "Pagination"
+msgstr "Paginació"
+
+#: application/libraries/globals.php:2941
 msgid "Browse All"
 msgstr "Tot el contingut"
 
-#: application/libraries/globals.php:2846
+#: application/libraries/globals.php:2946
 msgid "Browse by Tag"
 msgstr "Etiquetes"
 
-#: application/libraries/globals.php:3126
+#: application/libraries/globals.php:3226
 msgid "No tags are available."
 msgstr "No hi ha cap etiqueta disponible."
 
@@ -3371,11 +3474,11 @@ msgstr "Tots els elements de tipus text han de tenir associat un tipus de regist
 msgid "Invalid element ID."
 msgstr "ID d'element invàlid"
 
-#: application/models/File.php:237
+#: application/models/File.php:268
 msgid "Cannot get the local path for a stored file."
 msgstr "No s'ha pogut obtenir la ruta d'accés per a un fitxer emmagatzemat."
 
-#: application/models/File.php:456
+#: application/models/File.php:487
 #, php-format
 msgid "\"%s\" is not a valid file derivative."
 msgstr "\"%s\" no és un fitxer derivat vàlid."
@@ -3577,24 +3680,24 @@ msgstr "Les etiquetes han de tenir un nom"
 msgid "That name is already taken for this tag."
 msgstr "Aquest nom ja ha estat emprat per aquesta etiqueta"
 
-#: application/models/User.php:109
+#: application/models/User.php:112
 msgid "User may not change permissions to super-user"
 msgstr "L'User no pot canviar els permisos del Super-User"
 
-#: application/models/User.php:112
+#: application/models/User.php:115
 msgid "User may not change roles."
 msgstr "L'usuari no pot canviar els rols."
 
-#: application/models/User.php:181 application/models/User.php:229
+#: application/models/User.php:184 application/models/User.php:247
 msgid "The user must be assigned a role."
 msgstr "L'usuari ha de tenir un rol assignat."
 
-#: application/models/User.php:186
+#: application/models/User.php:189
 #, php-format
 msgid "The username \"%1$s\" must be between %2$s and %3$s characters."
 msgstr "El nom d'usuari \"%1$s\" ha de tenir entre %2$s i %3$s caràcters."
 
-#: application/models/User.php:190
+#: application/models/User.php:193
 #, php-format
 msgid "'%s' is already in use. Please choose another username."
 msgstr "'%s' ja s'utilitza. Si us plau trieu un altre nom d'usuari."
@@ -3629,6 +3732,7 @@ msgstr "Edita les col·leccions"
 #: application/tests/suite/Omeka/NavigationTest.php:820
 #: application/tests/suite/Omeka/NavigationTest.php:863
 #: application/tests/suite/Omeka/NavigationTest.php:955
+#: application/views/scripts/common/admin-bar.php:1
 #: install/views/scripts/layout.phtml:6 install/views/scripts/layout.phtml:21
 msgid "Omeka"
 msgstr "Omeka"
@@ -3710,9 +3814,9 @@ msgstr "Pàgina 6"
 msgid "[no text]"
 msgstr "[sense contingut]"
 
-#: application/views/helpers/ElementForm.php:273
+#: application/views/helpers/ElementForm.php:276
 msgid "Add Input"
-msgstr "Afegeix una entrada"
+msgstr "Afegeix un altre valor"
 
 #: application/views/helpers/ElementInput.php:148
 msgid "Use HTML"
@@ -3777,10 +3881,6 @@ msgstr "No hi ha ítems en aquesta col·lecció."
 #: application/views/scripts/common/footer.php:14
 msgid "Proudly powered by <a href=\"http://omeka.org\">Omeka</a>."
 msgstr "Implementat amb <a href=\"http://omeka.org\">Omeka</a>."
-
-#: application/views/scripts/common/pagination_control.php:5
-msgid "Pagination"
-msgstr "Paginació"
 
 #: application/views/scripts/common/pagination_control.php:11
 msgid "Previous Page"
@@ -3863,6 +3963,10 @@ msgstr "Fitxers"
 msgid "Citation"
 msgstr "Citació"
 
+#: application/views/scripts/items/show.php:47
+msgid "Item pagination"
+msgstr ""
+
 #: application/views/scripts/search/search-filters.php:3
 msgid "Query:"
 msgstr "Consulta:"
@@ -3879,6 +3983,10 @@ msgstr "Tipus de registre:"
 #: application/views/scripts/search/search-form.php:5
 msgid "Query"
 msgstr "Consulta"
+
+#: application/views/scripts/search/search-form.php:10
+msgid "Search options"
+msgstr "Opcions de cerca"
 
 #: application/views/scripts/search/search-form.php:15
 msgid "Search using this query type:"

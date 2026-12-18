@@ -1,9 +1,7 @@
 .table-responsive {
-	display: block;
+    display: block;
     width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: -ms-autohiding-scrollbar;
     border: 1px solid #dcdcdc;
     border-bottom: 0;
     box-sizing: border-box;
@@ -37,52 +35,89 @@ table {
 }
 
 th {
-    background-color: rgba(200,200,200,0.5);
+    background-color: rgba(200, 200, 200, 0.5);
     border: 1px solid #DCDCDC;
     padding: $spacing-s $spacing-m;
     text-align: left;
     font-weight: normal;
 
-	a span:after {
-        width: 10px;
-        height: 10px;
-        content: url('../images/sort.png');
-        display: inline-block;
-        line-height: 10px;
-        margin: 0 0 0 $spacing-s;
+    a {
+        position: relative;
     }
-    a:link, 
-    a:visited { 
-	    opacity: 0.75;
-	    
-	    &:hover {
-		    opacity: 1;
+
+    a .sort-icon:before,
+    a .sort-icon:after {
+        width: 10px;
+        height: 100%;
+        content: "\f0dc" / "";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        display: block;
+        line-height: 10px;
+        opacity: .75;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+    }
+
+    a .sort-icon {
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        padding-right: 10px;
+        height: 10px;
+    }
+
+    a .sort-icon:after {
+        content: none;
+        opacity: 1;
+    }
+
+    a:link,
+    a:visited {
+        opacity: 0.75;
+
+        &:hover {
+            opacity: 1;
             color: #000;
-	    }
-	}
-	
-	&.sorting { 
-		a { 
-			opacity: 1;
+        }
+    }
+
+    &.sorting {
+        a {
+            opacity: 1;
             color: #000;
             font-weight: bold;
-		}
-	}
+        }
+    }
 
-    &.desc a span:after { content: url('../images/desc.png'); }
-    &.asc a span:after { content: url('../images/asc.png'); }
+    &.desc a .sort-icon:before,
+    &.asc a .sort-icon:before {
+        opacity: .2;
+    }
+
+    &.desc a .sort-icon:after {
+        content: "\f0dd" / "";
+    }
+
+    &.asc a .sort-icon:after {
+        content: "\f0de" / "";
+    }
 }
 
-tr { background-color: rgba(255,255,255,.5); }
+tr {
+    background-color: rgba(255, 255, 255, .5);
+}
 
 td {
     border: 1px solid #DCDCDC;
     padding: $spacing-m;
     vertical-align: top;
-    
+
     .even & {
-        background-color: rgba(241,242,242,0.5);
+        background-color: rgba(241, 242, 242, 0.5);
     }
+
     .odd & {
         background-color: #fff;
     }
@@ -92,38 +127,33 @@ td {
     list-style-type: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
 
-    @include screen-xs {
-        clear: both;
-        padding-top: $spacing-s;
+    a {
+        color: $blue;
+        height: 100%;
     }
 
-    a { color: $blue; }
+    li {
+        display: inline-flex;
 
-    li { 
-	    display: inline-block; 
-	    
-        .spacer {
-            display: inline-block;
+        &:after {
+            content: '\00b7' / '';
+            margin: 0 5px;
         }
 
-        .spacer:after { 
-            content: ' \00b7'; 
-            margin-left: 3px; 
-            margin-right: 3px;
-            
-            @include screen-xs {
-                content: '';
-                margin: 0;
-            }
+        &:last-child:after {
+            content: "";
+            margin: 0;
         }
-
-        @include screen-xs {
-            margin-bottom: $spacing-s;
-        }
-        
-        &:last-child:after { content: ''; margin: 0; }
     }
+}
+
+.browse.items .action-links li:after {
+    content: '\00b7' / '';
+    margin: 0 5px;
 }
 
 .batch-edit-heading {
@@ -131,69 +161,144 @@ td {
     text-align: center;
 }
 
-.batch-edit-heading + th {
+.batch-edit-heading+th {
     width: 50%;
 }
 
+.browse .record-info .title img {
+    float: left;
+    margin: 0 $spacing-m 0 0;
+    max-width: 20%;
+    box-sizing: border-box;
+    border: 1px solid $lightgrayborder;
+}
+
+@include screen-xs {
+    .browse .record-info .title img {
+        width: auto;
+        max-height: 6rem;
+        margin-bottom: $spacing-s;
+    }
+}
+
 span.title {
-	margin: 0 $spacing-s $spacing-s 0;
-	font-weight: 700;
-	line-height: 20px;
-    	
-	small {
-		font-weight: 400;
-		color: gray;
-	}
+    margin: 0 $spacing-s $spacing-s 0;
+    font-weight: 700;
+    line-height: 20px;
+
+    small {
+        font-weight: 400;
+        color: gray;
+    }
+
+    @include screen-xs {
+        display: block;
+    }
 }
 
-.featured-icon,
-.private {
-    display: inline-block;
+.labels {
+    margin-top: .5 * $spacing-s;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-s;
+    flex-basis: 100%;
 }
 
-span.featured:after {
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
-    content: '\f005';
-    width: 24px;
-    height: 24px;
-    color: $darkred;
+.labels .label {
+    display: inline-flex;
+    gap: 3px;
+    border-radius: 2px;
+    padding: (.5 * $spacing-s) $spacing-s;
+    font-weight: bold;
+    font-size: 12px;
+    align-items: center;
+    border: 0 !important;
+    background-color: $lightgray;
+
+
+    &:before {
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        font-size: 10px;
+    }
 }
 
-span.private {
+.featured.label {
+    color: darken($green, 7%);
+    border-color: rgba($green, 0.65);
+    background: $lightgreen;
+
+    &:before {
+        content: '\f005' / '';
+    }
+}
+
+.private.label {
+    color: $blue;
+    border-color: rgba($blue, 0.65);
+    background: darken(#EEF3FA, 5%);
+
+    &:before {
+        content: '\f070' / '';
+    }
+}
+
+.item-meta {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+button.details-link {
+    color: $blue;
+    margin: 0;
+    display: flex;
+    align-items: center;
     font-weight: normal;
+    justify-content: space-between;
+    gap: 0 $spacing-s;
+    padding: 0;
+    clear: both;
+    background: transparent;
+    border: 0;
+
+    &:after {
+        content: "\f0da" / "";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        display: inline-block;  
+        width: $spacing-m;
+    }
+
+    &[aria-expanded=true] {
+        margin-bottom: 0;
+    }
+
+    &[aria-expanded=true]:after {
+        content: "\f0d7" / "";
+    }
 }
 
 .details {
-    background-color: #fff;
-    background-color: rgba(255,255,255,.5);
-    border: 1px solid $lightgrayborder;
-    margin-top: $spacing-m;
-    padding: $spacing-m;
-    clear: both;
+    display: none;
+}
+
+.details-link[aria-expanded="true"] + .details {
+    display: block;
     width: 100%;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-    display: inline-flex;
-    flex-wrap: wrap;
-
-	p { 
-        margin: 0 $spacing-l 0 0;
-        display: inline-block;
-	}
+    padding: $spacing-s;
+    border-radius: 3px;
+    border: 1px solid $lightgrayborder;
+    background-color: #fff;
 }
 
-ul.details {
-    margin-bottom: 0;
-    padding: $spacing-m $spacing-m $spacing-m $spacing-l;
-
-    li { margin-bottom: $spacing-m; }
-    li:last-child { margin-bottom: 0; }
-
+.details p {
+    margin: 0 $spacing-l 0 0;
+    display: inline-block;
 }
 
-.inactive { opacity: .65; }
+.inactive {
+    opacity: .65;
+}
 
 .mobile {
     max-width: 100%;
@@ -201,5 +306,29 @@ ul.details {
     display: none;
     word-break: break-word;
 
-	.mobile th { width: 20%; }
+    .mobile th {
+        width: 20%;
+    }
+}
+
+.results-header,
+.results-footer {
+    width: 100%;
+    display: flex;
+    gap: $spacing-m $spacing-s;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-bottom: $spacing-l;
+}
+
+.results-header > .button,
+.results-header > select,
+.results-header > nav,
+.results-header > p,
+.results-footer > .button,
+.results-footer > select,
+.results-footer > nav,
+.results-footer > p {
+    margin-bottom: 0;
+    margin-right: 0;
 }

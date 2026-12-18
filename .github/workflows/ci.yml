@@ -17,14 +17,14 @@ on:
 jobs:
   run:
     name: PHP ${{ matrix.php-versions }}
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
-        php-versions: ['5.6', '7.0', '7.1', '7.2', '7.3', '7.4', '8.0', '8.1', '8.2']
+        php-versions: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
       fail-fast: false
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
       with:
         submodules: true
 
@@ -33,7 +33,7 @@ jobs:
       with:
         php-version: ${{ matrix.php-versions }}
         ini-values: mysqli.default_socket=/var/run/mysqld/mysqld.sock
-        tools: composer:v1
+        tools: composer:2.2
       env:
         COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -42,7 +42,7 @@ jobs:
       run: echo "CI_COMPOSER_CACHE_DIR=$(composer config cache-files-dir)" >> $GITHUB_ENV
 
     - name: Cache dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ${{ env.CI_COMPOSER_CACHE_DIR }}
         key: ${{ matrix.php-versions }}-composer-${{ hashFiles('**/composer.json') }}
@@ -67,6 +67,11 @@ jobs:
 
     - name: Install dependencies
       run: composer install --no-progress
+
+    - name: Install Ubuntu dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y imagemagick
         
     - name: Run tests
       run: ../../vendor/bin/phpunit

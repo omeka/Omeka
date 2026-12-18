@@ -1,6 +1,6 @@
 <?php
-echo head(array('title' => __('Settings'), 'bodyclass'=>'settings edit-search'));
-echo common('settings-nav');
+$sectionNav = common('settings-nav');
+echo head(['title' => __('Settings'), 'bodyclass'=>'settings edit-search', 'sectionNav' => $sectionNav]);
 echo flash();
 ?>
 <form method="post" class="search-record-types">
@@ -11,7 +11,7 @@ echo flash();
             </div>
             <div class="inputs five columns omega">
                 <p class="explanation"><?php echo __('Select the default query type used for simple search in Omeka.'); ?></p>
-                <?php echo $this->formRadio('search_query_type', $this->defaultQueryType, array(), $this->validQueryTypes); ?>
+                <?php echo $this->formRadio('search_query_type', $this->defaultQueryType, [], $this->validQueryTypes); ?>
             </div>
         </div>
         <div class="field">
@@ -24,9 +24,20 @@ echo flash();
                 . 'will be searchable in Omeka.'); ?></legend>
                 <?php foreach ($this->searchRecordTypes as $key => $value): ?>
                 <label class="checkbox-label"><?php echo $this->formCheckbox("search_record_types[$key]", $key,
-                array('checked' => array_key_exists($key, $this->customSearchRecordTypes))); ?> <?php echo $value; ?></label>
+                ['checked' => array_key_exists($key, $this->customSearchRecordTypes)]); ?> <?php echo $value; ?></label>
                 <?php endforeach; ?>
                 </fieldset>
+            </div>
+        </div>
+        <div class="field">
+            <div class="two columns alpha">
+                <label for="search_include_file_texts"><?php echo __('Include Files with Items'); ?></label>
+            </div>
+            <div class="inputs five columns omega">
+                <p class="explanation"><?php echo __('Check this to include the text '
+                . 'of an item\'s files with the item itself, so a search matching a '
+                . 'file will also find the item.'); ?></p>
+                <?php echo $this->formCheckbox('search_include_file_texts', null, ['checked' => $this->searchIncludeFileTexts]); ?>
             </div>
         </div>
         <div class="field">
@@ -44,13 +55,13 @@ echo flash();
                 . 'which records will be searchable.'); ?></p>
             </div>
         </div>
-        <?php fire_plugin_hook('admin_settings_search_form', array('view' => $this)); ?>
+        <?php fire_plugin_hook('admin_settings_search_form', ['view' => $this]); ?>
     </section>
     <?php echo $csrf; ?>
     <section class="three columns omega">
         <div id="save" class="panel">
-            <?php echo $this->formSubmit('submit_save_changes', __('Save Changes'), array('class'=>'submit full-width green button')); ?>
-            <?php echo $this->formSubmit('submit_index_records', __('Index Records'), array('class'=>'submit full-width blue button')); ?>
+            <?php echo $this->formSubmit('submit_save_changes', __('Save Changes'), ['class'=>'submit full-width green button']); ?>
+            <?php echo $this->formSubmit('submit_index_records', __('Index Records'), ['class'=>'submit full-width blue button']); ?>
         </div>
     </section>
 </form>

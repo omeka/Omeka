@@ -14,7 +14,7 @@ class ThemesController extends Omeka_Controller_AbstractActionController
     public function browseAction()
     {
         $config = $this->getInvokeArg('bootstrap')->getResource('Config');
-        $versionNotifications = isset($config->versionNotifications) ? $config->versionNotifications : true;
+        $versionNotifications = $config->versionNotifications ?? true;
 
         $csrfForm = new Omeka_Form_SessionCsrf;
         $themes = apply_filters('browse_themes', Theme::getAllThemes());
@@ -35,12 +35,6 @@ class ThemesController extends Omeka_Controller_AbstractActionController
         }
 
         $themeName = $this->_getParam(Theme::PUBLIC_THEME_OPTION);
-        // Theme names should be alphanumeric(-ish) (prevent security flaws).
-        if (preg_match('/[^a-z0-9\-_]/i', $themeName)) {
-            $this->_helper->flashMessenger(__('You have chosen an illegal theme name. Please select another theme.'), 'error');
-            return;
-        }
-
         $theme = Theme::getTheme($themeName);
         $minVer = $theme->omeka_minimum_version;
         if (!empty($minVer) && version_compare(OMEKA_VERSION, $theme->omeka_minimum_version, '<')) {
@@ -53,7 +47,7 @@ class ThemesController extends Omeka_Controller_AbstractActionController
         set_option(Theme::PUBLIC_THEME_OPTION, $themeName);
 
         if (!Theme::getOptions($themeName)
-            && ($configForm = new Omeka_Form_ThemeConfiguration(array('themeName' => $themeName)))
+            && ($configForm = new Omeka_Form_ThemeConfiguration(['themeName' => $themeName]))
         ) {
             Theme::setOptions($themeName, $configForm->getValues());
         }
@@ -74,7 +68,7 @@ class ThemesController extends Omeka_Controller_AbstractActionController
         $themeOptions = Theme::getOptions($themeName);
 
         // get the configuration form
-        $form = new Omeka_Form_ThemeConfiguration(array('themeName' => $themeName));
+        $form = new Omeka_Form_ThemeConfiguration(['themeName' => $themeName]);
         $form->removeDecorator('Form');
 
         // process the form if posted

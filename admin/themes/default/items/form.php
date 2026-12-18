@@ -10,7 +10,7 @@ jQuery(document).ready(function () {
     Omeka.Items.enableTagRemoval();
     Omeka.Items.makeFileWindow();
     Omeka.Items.enableSorting();
-    Omeka.Items.tagChoices('#tags', <?php echo js_escape(url(array('controller'=>'tags', 'action'=>'autocomplete'), 'default', array(), true)); ?>);
+    Omeka.Items.tagChoices('#tags', <?php echo js_escape(url(['controller'=>'tags', 'action'=>'autocomplete'], 'default', [], true)); ?>);
 
     Omeka.wysiwyg({
         selector: false,
@@ -36,10 +36,11 @@ jQuery(document).bind('omeka:elementformload', function (event) {
     
     <div id="item-metadata">
     <?php foreach ($tabs as $tabName => $tabContent): ?>
+        <?php $escapedTabId = text_to_id(html_escape($tabName)); ?>
         <?php if (!empty($tabContent)): ?>
-            <div id="<?php echo text_to_id(html_escape($tabName)); ?>-metadata">
+            <div id="<?php echo $escapedTabId; ?>-metadata" role="tabpanel" aria-labelledby="<?php echo $escapedTabId; ?>-heading" tabindex="-1">
             <fieldset class="set">
-              <legend><h2><?php echo html_escape(__($tabName)); ?></h2></legend>
+              <legend id="<?php echo $escapedTabId; ?>-heading"><?php echo html_escape(__($tabName)); ?></legend>
               <?php echo $tabContent; ?>
             </fieldset>
             </div>     

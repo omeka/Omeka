@@ -67,7 +67,7 @@ class Omeka_Controller_Plugin_HtmlPurifier extends Zend_Controller_Plugin_Abstra
         }
 
         // Let plugins hook into this to process form submissions in their own way.
-        fire_plugin_hook('html_purifier_form_submission', array('purifier' => $purifier));
+        fire_plugin_hook('html_purifier_form_submission', ['purifier' => $purifier]);
 
         // No processing for users form, since it's already properly filtered by
         // User::filterPostData(). No processing for tags form, none of the tags
@@ -85,7 +85,7 @@ class Omeka_Controller_Plugin_HtmlPurifier extends Zend_Controller_Plugin_Abstra
      **/
     public function isFormSubmission($request)
     {
-        return in_array($request->getActionName(), array('add', 'edit', 'config')) and $request->isPost();
+        return in_array($request->getActionName(), ['add', 'edit', 'config']) and $request->isPost();
     }
 
     /**
@@ -148,7 +148,7 @@ class Omeka_Controller_Plugin_HtmlPurifier extends Zend_Controller_Plugin_Abstra
      * @param Omeka_Filter_HtmlPurifier $htmlPurifierFilter
      * @return array A purified array of string or array values
      **/
-    protected function _purifyArray($dataArray = array(), $htmlPurifierFilter = null)
+    protected function _purifyArray($dataArray = [], $htmlPurifierFilter = null)
     {
         if ($htmlPurifierFilter === null) {
             $htmlPurifierFilter = new Omeka_Filter_HtmlPurifier();
@@ -179,9 +179,6 @@ class Omeka_Controller_Plugin_HtmlPurifier extends Zend_Controller_Plugin_Abstra
         $post = $request->getPost();
         $post = $this->_filterElementsFromPost($post, $htmlPurifierFilter);
 
-        // Also strip HTML out of the tags field.
-        $post['tags'] = strip_tags($post['tags']);
-
         $request->setPost($post);
     }
 
@@ -207,7 +204,7 @@ class Omeka_Controller_Plugin_HtmlPurifier extends Zend_Controller_Plugin_Abstra
         foreach ($post['Elements'] as $elementId => $texts) {
             foreach ($texts as $index => $values) {
                 if (array_key_exists('text', $values)) {
-                    if (array_key_exists('html', $values) && (boolean) $values['html']) {
+                    if (array_key_exists('html', $values) && (bool) $values['html']) {
                         $post['Elements'][$elementId][$index]['text'] = $htmlPurifierFilter->filter($values['text']);
                     }
                 }

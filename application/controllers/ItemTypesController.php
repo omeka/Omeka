@@ -26,7 +26,7 @@ class ItemTypesController extends Omeka_Controller_AbstractActionController
                 try {
                     $itemType = $form->saveFromPost();
                     $this->_helper->flashMessenger(__('The item type "%s" was successfully added.', $itemType->name), 'success');
-                    $this->_helper->redirector('show', null, null, array('id' => $itemType->id));
+                    $this->_helper->redirector('show', null, null, ['id' => $itemType->id]);
                 } catch (Omeka_Validate_Exception $e) {
                     $itemType->delete();
                     $this->_helper->flashMessenger($e);
@@ -53,7 +53,7 @@ class ItemTypesController extends Omeka_Controller_AbstractActionController
                 try {
                     $form->saveFromPost();
                     $this->_helper->flashMessenger(__('The item type "%s" was successfully updated.', $itemType->name), 'success');
-                    $this->_helper->redirector('show', null, null, array('id' => $itemType->id));
+                    $this->_helper->redirector('show', null, null, ['id' => $itemType->id]);
                 } catch (Omeka_Validate_Exception $e) {
                     $this->_helper->flashMessenger($e);
                 }
@@ -69,75 +69,10 @@ class ItemTypesController extends Omeka_Controller_AbstractActionController
 
     public function addNewElementAction()
     {
-        if ($this->_getParam('from_post') == 'true') {
-            $elementTempId = $this->_getParam('elementTempId');
-            $elementName = $this->_getParam('elementName');
-            $elementDescription = $this->_getParam('elementDescription');
-            $elementOrder = $this->_getParam('elementOrder');
-        } else {
-            $elementTempId = '' . time();
-            $elementName = '';
-            $elementDescription = '';
-            $elementOrder = intval($this->_getParam('elementCount')) + 1;
-        }
-
-        $stem = Omeka_Form_ItemTypes::NEW_ELEMENTS_INPUT_NAME . "[$elementTempId]";
-        $elementNameName = $stem . '[name]';
-        $elementDescriptionName = $stem . '[description]';
-        $elementOrderName = $stem . '[order]';
-
-        $this->view->assign(array('element_name_name' => $elementNameName,
-                                  'element_name_value' => $elementName,
-                                  'element_description_name' => $elementDescriptionName,
-                                  'element_description_value' => $elementDescription,
-                                  'element_order_name' => $elementOrderName,
-                                  'element_order_value' => $elementOrder,
-                                   ));
     }
 
     public function addExistingElementAction()
     {
-        if ($this->_getParam('from_post') == 'true') {
-            $elementTempId = $this->_getParam('elementTempId');
-            $elementId = $this->_getParam('elementId');
-            $element = $this->_helper->db->getTable('Element')->find($elementId);
-            if ($element) {
-                $elementDescription = $element->description;
-            }
-            $elementOrder = $this->_getParam('elementOrder');
-        } else {
-            $elementTempId = '' . time();
-            $elementId = '';
-            $elementDescription = '';
-            $elementOrder = intval($this->_getParam('elementCount')) + 1;
-        }
-
-        $stem = Omeka_Form_ItemTypes::ELEMENTS_TO_ADD_INPUT_NAME . "[$elementTempId]";
-        $elementIdName = $stem .'[id]';
-        $elementOrderName = $stem .'[order]';
-
-        $this->view->assign(array('element_id_name' => $elementIdName,
-                                  'element_id_value' => $elementId,
-                                  'element_description' => $elementDescription,
-                                  'element_order_name' => $elementOrderName,
-                                  'element_order_value' => $elementOrder,
-                                  ));
-    }
-
-    public function changeExistingElementAction()
-    {
-        $elementId = $this->_getParam('elementId');
-        $element = $this->_helper->db->getTable('Element')->find($elementId);
-
-        $elementDescription = '';
-        if ($element) {
-            $elementDescription = $element->description;
-        }
-
-        $data = array();
-        $data['elementDescription'] = $elementDescription;
-
-        $this->_helper->json($data);
     }
 
     protected function _redirectAfterAdd($itemType)
@@ -162,7 +97,7 @@ class ItemTypesController extends Omeka_Controller_AbstractActionController
     {
         $form = new Omeka_Form_ItemTypes;
         $form->setItemType($itemType);
-        fire_plugin_hook('item_types_form', array('form' => $form));
+        fire_plugin_hook('item_types_form', ['form' => $form]);
         return $form;
     }
 }

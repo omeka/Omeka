@@ -16,7 +16,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
      *
      * @var array
      */
-    protected $_publicActions = array('login', 'activate', 'forgot-password');
+    protected $_publicActions = ['login', 'activate', 'forgot-password'];
 
     protected $_browseRecordsPerPage = self::RECORDS_PER_PAGE_SETTING;
 
@@ -104,11 +104,11 @@ class UsersController extends Omeka_Controller_AbstractActionController
         $mail->addHeader('X-Mailer', 'PHP/' . phpversion());
 
         //Send the email with the activation url
-        $url = $this->view->serverUrl() . $this->view->url(array(
+        $url = $this->view->serverUrl() . $this->view->url([
             'controller' => 'users',
             'action' => 'activate',
             'u' => $activationCode
-        ), 'default');
+        ], 'default');
         $body = __("Please follow this link to reset your password:") . "\n\n";
         $body .= $url."\n\n";
         $body .= __("%s Administrator", $siteTitle);
@@ -124,7 +124,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
     public function activateAction()
     {
         $hash = $this->_getParam('u');
-        $ua = $this->_helper->db->getTable('UsersActivations')->findBySql("url = ?", array($hash), true);
+        $ua = $this->_helper->db->getTable('UsersActivations')->findByUrl($hash);
 
         if (!$ua) {
             $this->_helper->flashMessenger(__('Invalid activation code given.'), 'error');
@@ -143,7 +143,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
             $user->setPassword($_POST['new_password1']);
             $user->active = 1;
             if ($user->save(false)) {
-                $ua->delete();
+                $this->_helper->db->getTable('UsersActivations')->deleteAllByUser($user);
                 $this->_helper->flashMessenger(__('You may now log in to Omeka.'), 'success');
                 $this->_helper->redirector('login');
             } else {
@@ -198,16 +198,17 @@ class UsersController extends Omeka_Controller_AbstractActionController
     public function editAction()
     {
         $user = $this->_helper->db->findById();
-        $ua = $this->_helper->db->getTable('UsersActivations')->findByUser($user);
+        $uaTable = $this->_helper->db->getTable('UsersActivations');
+        $ua = $uaTable->findByUser($user);
 
         $form = $this->_getUserForm($user, $ua);
-        $form->setDefaults(array(
+        $form->setDefaults([
             'username' => $user->username,
             'name' => $user->name,
             'email' => $user->email,
             'role' => $user->role,
             'active' => $user->active
-        ));
+        ]);
 
         $this->view->user = $user;
         $this->view->form = $form;
@@ -223,13 +224,13 @@ class UsersController extends Omeka_Controller_AbstractActionController
                 //rebuild the form with new ua
                 $ua = $this->_helper->db->getTable('UsersActivations')->findByUser($user);
                 $form = $this->_getUserForm($user, $ua);
-                $form->setDefaults(array(
+                $form->setDefaults([
                     'username' => $user->username,
                     'name' => $user->name,
                     'email' => $user->email,
                     'role' => $user->role,
                     'active' => $user->active
-                ));
+                ]);
                 $this->view->form = $form;
                 return;
             }
@@ -237,19 +238,13 @@ class UsersController extends Omeka_Controller_AbstractActionController
                 $this->_helper->flashMessenger(__('There was an invalid entry on the form. Please try again.'), 'error');
                 return;
             }
-            //check to see if user has been manually deactivated. if so, delete ua (if exists)
-            if ($user->active == 1 && ($form->getValue('active') == 0)) {
-                //couldn't really do a migration to remove useless ua's, so just to be safe double-check
-                //that the ua exists
-                if ($ua) {
-                    $ua->delete();
-                }
-            }
-            //reverse situation from above. If manually activating, also delete the ua
-            if ($user->active == 0 && ($form->getValue('active') == 1)) {
-                if ($ua) {
-                    $ua->delete();
-                }
+
+            // Delete any open activations if the user is being manually activated or deactivated
+            if (
+                ($user->active == 1 && $form->getValue('active') == 0) ||
+                ($user->active == 0 && $form->getValue('active') == 1)
+            ) {
+                $uaTable->deleteAllByUser($user);
             }
 
             $user->setPostData($form->getValues());
@@ -293,7 +288,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
             $user->setPassword($values['new_password']);
             $user->save();
             $this->_helper->flashMessenger(__('Password changed!'), 'success');
-            $this->_helper->redirector->gotoRoute(array('action' => 'edit'));
+            $this->_helper->redirector->gotoRoute(['action' => 'edit']);
         }
     }
 
@@ -306,7 +301,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
 
         $this->view->user = $user;
         $this->view->currentUser = $this->getCurrentUser();
-        $this->view->keys = $keyTable->findBy(array('user_id' => $user->id));
+        $this->view->keys = $keyTable->findBy(['user_id' => $user->id]);
         $this->view->csrf = $csrf;
 
         if ($this->getRequest()->isPost()) {
@@ -319,13 +314,17 @@ class UsersController extends Omeka_Controller_AbstractActionController
                 $key = new Key;
                 $key->user_id = $user->id;
                 $key->label = $this->getParam('api_key_label');
-                $key->key = sha1($user->username . microtime() . rand());
+                $key->key = bin2hex(random_bytes(20));
                 $key->save();
                 $this->_helper->flashMessenger(__('A new API key was successfully created.'), 'success');
             }
             // Rescend API keys.
             if ($this->getParam('api_key_rescind')) {
                 foreach ($this->getParam('api_key_rescind') as $keyId) {
+                    $key = $keyTable->find($keyId);
+                    if (!$key || ($key->user_id !== $user->id)) {
+                        throw new Omeka_Controller_Exception_404;
+                    }
                     $keyTable->find($keyId)->delete();
                 }
                 $this->_helper->flashMessenger(__('An existing API key was successfully rescinded.'), 'success');
@@ -336,7 +335,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
 
     public function browseAction()
     {
-        if (isset($_GET['search'])) {
+        if (isset($_GET['search'], $_GET['search-type']) && in_array($_GET['search-type'], ['name', 'username', 'email'])) {
             $this->setParam($_GET['search-type'], $_GET['search']);
         }
         parent::browseAction();
@@ -345,10 +344,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
     public function deleteAction()
     {
         $user = $this->_helper->db->findById();
-        $ua = $this->_helper->db->getTable('UsersActivations')->findByUser($user);
-        if ($ua) {
-            $ua->delete();
-        }
+        $ua = $this->_helper->db->getTable('UsersActivations')->deleteAllByUser($user);
         parent::deleteAction();
     }
 
@@ -375,21 +371,27 @@ class UsersController extends Omeka_Controller_AbstractActionController
      */
     protected function sendActivationEmail($user)
     {
-        $ua = $this->_helper->db->getTable('UsersActivations')->findByUser($user);
-        if ($ua) {
-            $ua->delete();
-        }
+        $this->_helper->db->getTable('UsersActivations')->deleteAllByUser($user);
+
         $ua = new UsersActivations;
         $ua->user_id = $user->id;
         $ua->save();
         // send the user an email telling them about their new user account
         $siteTitle = get_option('site_title');
         $from = get_option('administrator_email');
-        $body = __('Welcome!')
-                    ."\n\n"
-                    . __('Your account for the %s repository has been created. Please click the following link to activate your account:', $siteTitle)."\n\n"
-                    . WEB_ROOT . "/admin/users/activate?u={$ua->url}\n\n"
-                    . __('%s Administrator', $siteTitle);
+
+        set_theme_base_url('admin');
+        $url = $this->view->serverUrl() . $this->view->url([
+            'controller' => 'users',
+            'action' => 'activate',
+            'u' => $ua->url
+        ], 'default');
+        revert_theme_base_url();
+
+        $body = __('Welcome!') . "\n\n"
+            . __('Your account for the %s repository has been created. Please click the following link to activate your account:', $siteTitle) . "\n\n"
+            . "{$url}\n\n"
+            . __('%s Administrator', $siteTitle);
         $subject = __('Activate your account with the %s repository', $siteTitle);
 
         $mail = new Zend_Mail('UTF-8');
@@ -436,7 +438,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
             $authAdapter->setIdentity($loginForm->getValue('username'))
                         ->setCredential($loginForm->getValue('password'));
         } else {
-            $authAdapter = apply_filters('login_adapter', $authAdapter, array('login_form' => $loginForm));
+            $authAdapter = apply_filters('login_adapter', $authAdapter, ['login_form' => $loginForm]);
         }
         $authResult = $this->_auth->authenticate($authAdapter);
         if (!$authResult->isValid()) {
@@ -502,7 +504,7 @@ class UsersController extends Omeka_Controller_AbstractActionController
         $auth = $this->_auth;
         //http://framework.zend.com/manual/en/zend.auth.html
         $auth->clearIdentity();
-        $_SESSION = array();
+        $_SESSION = [];
         Zend_Session::destroy();
         $this->_helper->redirector->gotoUrl('');
     }
@@ -512,14 +514,14 @@ class UsersController extends Omeka_Controller_AbstractActionController
         $hasActiveElement = $user->exists()
             && $this->_helper->acl->isAllowed('change-status', $user);
 
-        $form = new Omeka_Form_User(array(
+        $form = new Omeka_Form_User([
             'hasRoleElement' => $this->_helper->acl->isAllowed('change-role', $user),
             'hasActiveElement' => $hasActiveElement,
             'user' => $user,
             'usersActivations' => $ua
-        ));
+        ]);
         $form->removeDecorator('Form');
-        fire_plugin_hook('users_form', array('form' => $form, 'user' => $user));
+        fire_plugin_hook('users_form', ['form' => $form, 'user' => $user]);
         return $form;
     }
 

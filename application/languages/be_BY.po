@@ -60,8 +60,9 @@ msgstr "Тэма рэсурса"
 #. Dublin Core: Description element name
 #: admin/themes/default/element-sets/browse.php:18
 #: admin/themes/default/item-types/browse.php:29
+#: admin/themes/default/item-types/form.php:42
 #: admin/themes/default/item-types/show.php:14
-#: admin/themes/default/settings/edit-item-type-elements.php:27
+#: admin/themes/default/settings/edit-item-type-elements.php:29
 #: application/forms/ItemTypes.php:150
 msgid "Description"
 msgstr "Апісанне"
@@ -339,31 +340,58 @@ msgid ""
 "links into the preferred display order."
 msgstr "Праверце спасылкі для іх адлюстравання ў галоўнай навігацыі. Націсніце і перацягніце спасылкі для пажаданага парадку размяшчэння."
 
-#: admin/themes/default/appearance/edit-navigation.php:20
+#: admin/themes/default/appearance/edit-navigation.php:21
 msgid "Add a Link to the Navigation"
 msgstr "Дадаць спасылку для навігацыі"
 
-#: admin/themes/default/appearance/edit-navigation.php:22
-#: admin/themes/default/appearance/edit-navigation.php:42
+#: admin/themes/default/appearance/edit-navigation.php:23
+msgid "New Link Added. Total links: "
+msgstr ""
+
+#: admin/themes/default/appearance/edit-navigation.php:24
+#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:46
+#: admin/themes/default/settings/edit-navigation-link.php:43
 #: admin/themes/default/users/api-keys.php:42
-#: application/forms/Navigation.php:134
 msgid "Label"
 msgstr "Метка"
 
-#: admin/themes/default/appearance/edit-navigation.php:24
-#: admin/themes/default/appearance/edit-navigation.php:43
-#: application/forms/Navigation.php:135
+#. /label>
+#. <div class="inputs">
+#. <input name="whatever" type="text" />
+#. <ul class="errors">
+#. <li>Here's your error</li>
+#. </ul>
+#. </div>
+#. <p class="explanation">Here's the explanation</p>
+#. </div>
+#. <div>
+#. <input type="submit" />
+#. </div>
+#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:29
+#: application/forms/Install.php:30 application/libraries/Omeka/Form.php:83
+msgid "required field"
+msgstr "Поле, абавязковае для запаўнення "
+
+#: admin/themes/default/appearance/edit-navigation.php:27
+#: admin/themes/default/appearance/edit-navigation.php:47
+#: admin/themes/default/settings/edit-navigation-link.php:44
 msgid "URL"
 msgstr "URL"
 
-#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:29
+msgid "URI"
+msgstr ""
+
+#: admin/themes/default/appearance/edit-navigation.php:30
 msgid "Add Link"
 msgstr "Дадаць спасылку"
 
-#: admin/themes/default/appearance/edit-navigation.php:32
+#: admin/themes/default/appearance/edit-navigation.php:36
 #: admin/themes/default/appearance/edit-settings.php:21
 #: admin/themes/default/collections/edit.php:22
-#: admin/themes/default/element-sets/edit.php:41
+#: admin/themes/default/element-sets/edit.php:45
 #: admin/themes/default/files/edit.php:35
 #: admin/themes/default/item-types/edit.php:18
 #: admin/themes/default/items/batch-edit-all.php:41
@@ -371,22 +399,22 @@ msgstr "Дадаць спасылку"
 #: admin/themes/default/items/edit.php:19
 #: admin/themes/default/plugins/config.php:14
 #: admin/themes/default/settings/edit-api.php:84
-#: admin/themes/default/settings/edit-item-type-elements.php:39
+#: admin/themes/default/settings/edit-item-type-elements.php:46
 #: admin/themes/default/settings/edit-search.php:52
 #: admin/themes/default/settings/edit-security.php:15
 #: admin/themes/default/settings/edit-settings.php:15
 #: admin/themes/default/themes/config.php:16
-#: admin/themes/default/users/edit.php:21
+#: admin/themes/default/users/edit.php:20
 #: application/libraries/Omeka/Form/Decorator/SavePanelAction.php:66
 msgid "Save Changes"
 msgstr "Захаваць змены"
 
-#: admin/themes/default/appearance/edit-navigation.php:36
+#: admin/themes/default/appearance/edit-navigation.php:40
 #: admin/themes/default/appearance/reset-navigation-confirm.php:2
 msgid "Reset Navigation"
 msgstr "Скідванне навігацыі"
 
-#: admin/themes/default/appearance/edit-navigation.php:44
+#: admin/themes/default/appearance/edit-navigation.php:48
 #: admin/themes/default/collections/edit.php:23
 #: admin/themes/default/collections/show.php:34
 #: admin/themes/default/files/show.php:28
@@ -396,7 +424,7 @@ msgstr "Скідванне навігацыі"
 msgid "View Public Page"
 msgstr "Праглад публікуемай старонкі"
 
-#: admin/themes/default/appearance/edit-navigation.php:45
+#: admin/themes/default/appearance/edit-navigation.php:49
 #: admin/themes/default/collections/edit.php:25
 #: admin/themes/default/collections/show.php:36
 #: admin/themes/default/element-sets/browse.php:30
@@ -406,13 +434,12 @@ msgstr "Праглад публікуемай старонкі"
 #: admin/themes/default/item-types/show.php:54
 #: admin/themes/default/items/batch-edit.php:48
 #: admin/themes/default/items/browse.php:33
-#: admin/themes/default/items/browse.php:101
-#: admin/themes/default/items/browse.php:146
+#: admin/themes/default/items/browse.php:103
+#: admin/themes/default/items/browse.php:148
 #: admin/themes/default/items/edit.php:22
 #: admin/themes/default/items/show.php:47
-#: admin/themes/default/settings/edit-item-type-elements.php:23
 #: admin/themes/default/users/browse.php:70
-#: admin/themes/default/users/edit.php:26
+#: admin/themes/default/users/edit.php:25
 #: application/libraries/Omeka/Form/Decorator/SavePanelAction.php:76
 msgid "Delete"
 msgstr "Выдаліць"
@@ -431,8 +458,8 @@ msgstr "Усе налады будуць страчаныя. Парадак і �
 
 #: admin/themes/default/collections/add.php:2
 #: admin/themes/default/collections/browse.php:12
-#: admin/themes/default/collections/browse.php:91
-#: admin/themes/default/collections/browse.php:101
+#: admin/themes/default/collections/browse.php:90
+#: admin/themes/default/collections/browse.php:100
 msgid "Add a Collection"
 msgstr "Дадаць калекцыю"
 
@@ -452,14 +479,12 @@ msgid "Public"
 msgstr "Грамадскі"
 
 #: admin/themes/default/collections/add.php:19
-#: admin/themes/default/collections/browse.php:54
-#: admin/themes/default/collections/browse.php:55
+#: admin/themes/default/collections/browse.php:58
 #: admin/themes/default/collections/edit.php:37
 #: admin/themes/default/collections/show.php:42
 #: admin/themes/default/items/add.php:25
 #: admin/themes/default/items/batch-edit-common.php:24
-#: admin/themes/default/items/browse.php:82
-#: admin/themes/default/items/browse.php:83
+#: admin/themes/default/items/browse.php:85
 #: admin/themes/default/items/edit.php:36
 #: admin/themes/default/items/quick-filters.php:6
 #: admin/themes/default/items/show.php:53
@@ -490,6 +515,17 @@ msgstr "Прагляд калекцый"
 msgid "(%s total)"
 msgstr "(%s усяго)"
 
+#: admin/themes/default/collections/browse.php:9
+#: admin/themes/default/item-types/browse.php:12
+#: admin/themes/default/items/browse.php:15
+#: admin/themes/default/search/index.php:8
+#: admin/themes/default/users/browse.php:45
+#: application/views/scripts/collections/browse.php:7
+#: application/views/scripts/items/browse.php:14
+#: application/views/scripts/search/index.php:9
+msgid "Top pagination"
+msgstr ""
+
 #: admin/themes/default/collections/browse.php:17
 #, php-format
 msgid "%s%d item%s has no collection."
@@ -510,7 +546,7 @@ msgid "Contributors"
 msgstr "Суаўтары"
 
 #: admin/themes/default/collections/browse.php:33
-#: admin/themes/default/files/show.php:66
+#: admin/themes/default/files/show.php:78
 #: admin/themes/default/items/browse.php:49
 #: application/views/scripts/collections/browse.php:11
 #: application/views/scripts/items/browse.php:21
@@ -524,11 +560,12 @@ msgid "Total Number of Items"
 msgstr "Агульная колькасць дакументаў"
 
 #: admin/themes/default/collections/browse.php:59
-#: admin/themes/default/items/browse.php:87
-msgid "(Private)"
-msgstr "(Прыватны)"
+#: admin/themes/default/items/browse.php:88
+#: admin/themes/default/items/quick-filters.php:5
+msgid "Private"
+msgstr "Асабісты"
 
-#: admin/themes/default/collections/browse.php:65
+#: admin/themes/default/collections/browse.php:64
 #: admin/themes/default/collections/show.php:32
 #: admin/themes/default/element-sets/browse.php:28
 #: admin/themes/default/error/404.php:24 admin/themes/default/error/404.php:45
@@ -537,31 +574,41 @@ msgstr "(Прыватны)"
 #: admin/themes/default/item-types/browse.php:40
 #: admin/themes/default/item-types/show.php:51
 #: admin/themes/default/items/browse.php:30
-#: admin/themes/default/items/browse.php:94
-#: admin/themes/default/items/browse.php:143
-#: admin/themes/default/items/files-form.php:12
+#: admin/themes/default/items/browse.php:96
+#: admin/themes/default/items/browse.php:145
+#: admin/themes/default/items/files-form.php:14
 #: admin/themes/default/items/show.php:43
 #: admin/themes/default/users/browse.php:67
 msgid "Edit"
 msgstr "Рэдагаваць"
 
-#: admin/themes/default/collections/browse.php:74
+#: admin/themes/default/collections/browse.php:73
 msgid "No contributors"
 msgstr "Няма сувыканаўцаў"
 
-#: admin/themes/default/collections/browse.php:95
+#: admin/themes/default/collections/browse.php:88
+#: admin/themes/default/item-types/browse.php:57
+#: admin/themes/default/items/browse.php:154
+#: admin/themes/default/search/index.php:36
+#: application/views/scripts/collections/browse.php:49
+#: application/views/scripts/items/browse.php:57
+#: application/views/scripts/search/index.php:37
+msgid "Bottom pagination"
+msgstr ""
+
+#: admin/themes/default/collections/browse.php:94
 msgid "There are no collections on this page."
 msgstr "Няма калекцый на гэтай старонцы"
 
-#: admin/themes/default/collections/browse.php:95
+#: admin/themes/default/collections/browse.php:94
 msgid "View All Collections"
 msgstr "Праглядзець усе калекцыі"
 
-#: admin/themes/default/collections/browse.php:98
+#: admin/themes/default/collections/browse.php:97
 msgid "You have no collections."
 msgstr "У вас няма калекцый"
 
-#: admin/themes/default/collections/browse.php:100
+#: admin/themes/default/collections/browse.php:99
 msgid "Get started by adding your first collection."
 msgstr "Пачніце ствараць сваю першую калекцыю"
 
@@ -610,8 +657,8 @@ msgid "No contributors."
 msgstr "Няма сувыканаўцаў"
 
 #: admin/themes/default/collections/show.php:62
-#: admin/themes/default/files/show.php:93
-#: admin/themes/default/items/browse.php:161
+#: admin/themes/default/files/show.php:105
+#: admin/themes/default/items/browse.php:163
 #: admin/themes/default/items/show.php:88
 #: application/views/scripts/items/browse.php:60
 #: application/views/scripts/items/show.php:41
@@ -667,7 +714,7 @@ msgid "Item Types"
 msgstr "Тыпы дакументаў"
 
 #: admin/themes/default/common/content-nav.php:22
-#: admin/themes/default/items/browse.php:118
+#: admin/themes/default/items/browse.php:120
 #: admin/themes/default/items/show.php:65
 #: application/views/scripts/items/browse.php:46
 #: application/views/scripts/items/show.php:29
@@ -726,7 +773,7 @@ msgstr "Карыстальнікі"
 msgid "Omeka Admin"
 msgstr "Адміністратар Omeka"
 
-#: admin/themes/default/common/header.php:36
+#: admin/themes/default/common/header.php:38
 #: application/views/scripts/common/header.php:38
 msgid "Skip to main content"
 msgstr "Перайсці да асноўнага зместу"
@@ -782,7 +829,7 @@ msgstr "Ключы API "
 
 #: admin/themes/default/element-sets/browse.php:17
 #: admin/themes/default/tags/browse.php:50
-#: admin/themes/default/tags/browse.php:68
+#: admin/themes/default/tags/browse.php:65
 #: admin/themes/default/users/browse.php:13
 #: application/forms/ItemTypes.php:141
 msgid "Name"
@@ -798,7 +845,20 @@ msgid ""
 "right arrows to add customized comments to element descriptions."
 msgstr "Націсніце і перацягніце спасылкі для размяшчэння ў пажаданым парадку. Націсніце на правую стрэлку, каб дадаць уласныя каментары да апісанняў элементаў."
 
+#: admin/themes/default/element-sets/edit.php:25
+#: admin/themes/default/item-types/form.php:39
+#: admin/themes/default/items/files-form.php:9
+#: admin/themes/default/settings/edit-navigation-link.php:28
+msgid "Move"
+msgstr ""
+
 #: admin/themes/default/element-sets/edit.php:29
+#: admin/themes/default/item-types/form.php:42
+msgid "Show"
+msgstr ""
+
+#: admin/themes/default/element-sets/edit.php:29
+#: admin/themes/default/element-sets/edit.php:33
 msgid "Comment"
 msgstr "Каментаваць"
 
@@ -868,6 +928,15 @@ msgstr "Вы павінны выкарыстоўваць іншы спосаб, 
 msgid "Edit File #%s"
 msgstr "Рэдагаваць файл #%s"
 
+#: admin/themes/default/files/edit.php:41
+#: admin/themes/default/files/show.php:44
+msgid "Alt Text"
+msgstr ""
+
+#: admin/themes/default/files/edit.php:43
+msgid "Provide a brief description of visual files to screen reader users."
+msgstr ""
+
 #: admin/themes/default/files/show.php:9
 #: application/views/scripts/files/show.php:9
 #, php-format
@@ -875,85 +944,85 @@ msgid "File #%s"
 msgstr "Файл #%s"
 
 #: admin/themes/default/files/show.php:35
-#: application/libraries/globals.php:409
+#: application/libraries/globals.php:418
 #: application/views/scripts/files/show.php:22
 msgid "Item"
 msgstr "Дакумент"
 
-#: admin/themes/default/files/show.php:40
+#: admin/themes/default/files/show.php:52
 msgid "Direct Links"
 msgstr "Прамыя спасылкі"
 
-#: admin/themes/default/files/show.php:42
+#: admin/themes/default/files/show.php:54
 msgid "Original"
 msgstr "Зыходны"
 
-#: admin/themes/default/files/show.php:44
+#: admin/themes/default/files/show.php:56
 msgid "Fullsize"
 msgstr "Поўнапамерны"
 
-#: admin/themes/default/files/show.php:45
+#: admin/themes/default/files/show.php:57
 msgid "Thumbnail"
 msgstr "Зменшаная растравая выява"
 
-#: admin/themes/default/files/show.php:46
+#: admin/themes/default/files/show.php:58
 msgid "Square Thumbnail"
 msgstr "Прамавугольнік зменшанай растравай выявы"
 
-#: admin/themes/default/files/show.php:52
+#: admin/themes/default/files/show.php:64
 #: application/views/scripts/files/show.php:27
 msgid "Format Metadata"
 msgstr "Фармат метаданых"
 
-#: admin/themes/default/files/show.php:54
+#: admin/themes/default/files/show.php:66
 msgid "Filename"
 msgstr "Імя файла"
 
-#: admin/themes/default/files/show.php:56
+#: admin/themes/default/files/show.php:68
 #: application/views/scripts/files/show.php:29
 msgid "Original Filename"
 msgstr "Зыходнае імя файла"
 
-#: admin/themes/default/files/show.php:58
+#: admin/themes/default/files/show.php:70
 #: application/views/scripts/files/show.php:34
 msgid "File Size"
 msgstr "Памер файла"
 
-#: admin/themes/default/files/show.php:59
+#: admin/themes/default/files/show.php:71
 #: application/views/scripts/files/show.php:35
 #, php-format
 msgid "%s bytes"
 msgstr "%s байт"
 
-#: admin/themes/default/files/show.php:64
+#: admin/themes/default/files/show.php:76
 msgid "File History"
 msgstr "Гісторыя"
 
-#: admin/themes/default/files/show.php:68
+#: admin/themes/default/files/show.php:80
 msgid "Date Modified"
 msgstr "Дата змены"
 
-#: admin/themes/default/files/show.php:70
+#: admin/themes/default/files/show.php:82
 #: application/views/scripts/files/show.php:39
 msgid "Authentication"
 msgstr "Аўтэнтыфікацыя"
 
-#: admin/themes/default/files/show.php:76
+#: admin/themes/default/files/show.php:88
 #: application/views/scripts/files/show.php:45
 msgid "Type Metadata"
 msgstr "Тып метаданых"
 
-#: admin/themes/default/files/show.php:78
+#: admin/themes/default/files/show.php:90
 #: application/views/scripts/files/show.php:47
 msgid "Mime Type"
 msgstr "Тып Mime"
 
-#: admin/themes/default/files/show.php:80
+#: admin/themes/default/files/show.php:92
 #: application/views/scripts/files/show.php:51
 msgid "File Type / OS"
 msgstr "Тып файла / OS"
 
-#: admin/themes/default/files/show.php:87
+#: admin/themes/default/files/show.php:99
 msgid "Embedded Metadata"
 msgstr "Убудаваныя метаданыя"
 
@@ -1010,19 +1079,35 @@ msgstr "Новая версія Omeka даступная для загрузкі
 msgid "Upgrade to %s"
 msgstr "Абнавіць да %s"
 
-#: admin/themes/default/item-types/add-existing-element.php:22
-#: admin/themes/default/item-types/add-new-element.php:15
-#: admin/themes/default/item-types/form.php:43
+#: admin/themes/default/item-types/add-existing-element.php:25
+#: admin/themes/default/item-types/add-new-element.php:12
+#: admin/themes/default/item-types/form.php:45
+#: admin/themes/default/items/tag-form.php:22
+#: admin/themes/default/settings/edit-item-type-elements.php:24
+#: admin/themes/default/settings/edit-navigation-link.php:38
+msgid "Undo"
+msgstr "Ануляваць"
+
+#: admin/themes/default/item-types/add-existing-element.php:25
+#: admin/themes/default/item-types/add-existing-element.php:26
+#: admin/themes/default/item-types/add-new-element.php:12
+#: admin/themes/default/item-types/add-new-element.php:13
+#: admin/themes/default/item-types/form.php:44
+#: admin/themes/default/item-types/form.php:45
 #: admin/themes/default/items/tag-form.php:23
+#: admin/themes/default/settings/edit-item-type-elements.php:24
+#: admin/themes/default/settings/edit-item-type-elements.php:25
+#: admin/themes/default/settings/edit-navigation-link.php:38
+#: admin/themes/default/settings/edit-navigation-link.php:39
 #: application/views/helpers/ElementInput.php:124
 msgid "Remove"
 msgstr "Выдаліць"
 
-#: admin/themes/default/item-types/add-new-element.php:6
+#: admin/themes/default/item-types/add-new-element.php:7
 msgid "Element Name"
 msgstr "Імя элемента"
 
-#: admin/themes/default/item-types/add-new-element.php:22
+#: admin/themes/default/item-types/add-new-element.php:26
 msgid "Element Description"
 msgstr "Апісанне элемента"
 
@@ -1070,35 +1155,25 @@ msgstr "Рэдагаваць тып дакумента #%s"
 msgid "Item Type Information"
 msgstr "Інфармацыя аб тыпе дакумента"
 
-#: admin/themes/default/item-types/form.php:15
-#: admin/themes/default/users/add.php:7
-#: admin/themes/default/users/change-password.php:15
-#: admin/themes/default/users/edit.php:15
-#: install/views/scripts/index/index.phtml:14
-msgid "required field"
-msgstr "Поле, абавязковае для запаўнення "
-
-#: admin/themes/default/item-types/form.php:25
+#: admin/themes/default/item-types/form.php:24
 #: admin/themes/default/item-types/show.php:16
 msgid "Elements"
 msgstr "Элементы"
 
-#: admin/themes/default/item-types/form.php:42
-#: admin/themes/default/items/tag-form.php:22
-#: admin/themes/default/settings/edit-item-type-elements.php:22
-msgid "Undo"
-msgstr "Ануляваць"
-
-#: admin/themes/default/item-types/form.php:80
-#: admin/themes/default/item-types/form.php:87
+#: admin/themes/default/item-types/form.php:83
+#: admin/themes/default/item-types/form.php:91
 msgid "Add Element"
 msgstr "Дадаць элемент"
 
-#: admin/themes/default/item-types/form.php:84
+#: admin/themes/default/item-types/form.php:86
+msgid "New element added. Total Elements: "
+msgstr ""
+
+#: admin/themes/default/item-types/form.php:88
 msgid "Existing"
 msgstr "Існуючы"
 
-#: admin/themes/default/item-types/form.php:85
+#: admin/themes/default/item-types/form.php:89
 msgid "New"
 msgstr "Новы"
 
@@ -1117,8 +1192,8 @@ msgstr "Няма нядаўна дададзеных дакументаў"
 
 #: admin/themes/default/items/add.php:2
 #: admin/themes/default/items/browse.php:17
-#: admin/themes/default/items/browse.php:154
-#: admin/themes/default/items/browse.php:181
+#: admin/themes/default/items/browse.php:156
+#: admin/themes/default/items/browse.php:183
 msgid "Add an Item"
 msgstr "Дадаць дакумент"
 
@@ -1128,10 +1203,10 @@ msgstr "Дадаць дакумент"
 
 #: admin/themes/default/items/add.php:32
 #: admin/themes/default/items/batch-edit-common.php:48
-#: admin/themes/default/items/browse.php:114
+#: admin/themes/default/items/browse.php:116
 #: admin/themes/default/items/edit.php:43
 #: admin/themes/default/items/show.php:57
-#: application/libraries/globals.php:411
+#: application/libraries/globals.php:420
 #: application/views/scripts/items/show.php:21
 msgid "Collection"
 msgstr "Калекцыя"
@@ -1294,22 +1369,22 @@ msgid "Browse Items"
 msgstr "Прагляд дакументаў"
 
 #: admin/themes/default/items/browse.php:19
-#: admin/themes/default/items/browse.php:156
+#: admin/themes/default/items/browse.php:158
 #: admin/themes/default/items/search.php:2
-#: application/libraries/globals.php:2460
-#: application/libraries/globals.php:2851
+#: application/libraries/globals.php:2555
+#: application/libraries/globals.php:2951
 #: application/views/scripts/items/search.php:2
 msgid "Search Items"
 msgstr "Пошук дакументаў"
 
 #: admin/themes/default/items/browse.php:25
-#: admin/themes/default/items/browse.php:140
+#: admin/themes/default/items/browse.php:142
 #, php-format
 msgid "Select all %s results"
 msgstr "Выберыце ўсе %s вынікі"
 
 #: admin/themes/default/items/browse.php:26
-#: admin/themes/default/items/browse.php:141
+#: admin/themes/default/items/browse.php:143
 msgid "items selected"
 msgstr "выбрана дакументаў "
 
@@ -1322,31 +1397,31 @@ msgstr "Выберыце усе радкі"
 msgid "Select item \"%s\""
 msgstr "Выберыце дакумент \"%s\""
 
-#: admin/themes/default/items/browse.php:119
+#: admin/themes/default/items/browse.php:121
 msgid "No Tags"
 msgstr "Няма метак"
 
-#: admin/themes/default/items/browse.php:167
+#: admin/themes/default/items/browse.php:169
 msgid "Details"
 msgstr "Дэталі"
 
-#: admin/themes/default/items/browse.php:168
+#: admin/themes/default/items/browse.php:170
 msgid "Show Details"
 msgstr "Паказаць дэталі"
 
-#: admin/themes/default/items/browse.php:169
+#: admin/themes/default/items/browse.php:171
 msgid "Hide Details"
 msgstr "Схаваць дэталі"
 
-#: admin/themes/default/items/browse.php:178
+#: admin/themes/default/items/browse.php:180
 msgid "You have no items."
 msgstr "У вас няма дакументаў"
 
-#: admin/themes/default/items/browse.php:180
+#: admin/themes/default/items/browse.php:182
 msgid "Get started by adding your first item."
 msgstr "Дадайце ваш першы дакумент"
 
-#: admin/themes/default/items/browse.php:185
+#: admin/themes/default/items/browse.php:187
 #, php-format
 msgid "The query searched 1 item and returned no results."
 msgid_plural "The query searched %s items and returned no results."
@@ -1355,11 +1430,11 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: admin/themes/default/items/browse.php:186
+#: admin/themes/default/items/browse.php:188
 msgid "refine your search"
 msgstr "Удакладніце пошук"
 
-#: admin/themes/default/items/browse.php:186
+#: admin/themes/default/items/browse.php:188
 #, php-format
 msgid "Would you like to %s?"
 msgstr "Хацелі б вы %s? "
@@ -1373,23 +1448,24 @@ msgstr "Рэдагаваць дакумент #%s"
 msgid "Click and drag the files into the preferred display order."
 msgstr "Націсніце і перацягніце файлы для размяшчэння ў пажаданым парадку"
 
-#: admin/themes/default/items/files-form.php:13
+#: admin/themes/default/items/files-form.php:15
 msgid "Delete "
 msgstr "Выдаліць"
 
-#: admin/themes/default/items/files-form.php:22
+#: admin/themes/default/items/files-form.php:24
 msgid "Add New Files"
 msgstr "Дадаць новыя файлы"
 
-#: admin/themes/default/items/files-form.php:24
+#: admin/themes/default/items/files-form.php:26
 #, php-format
 msgid "The maximum file size is %s."
 msgstr "Максімальны памер файла %s."
 
-#: admin/themes/default/items/files-form.php:27
+#: admin/themes/default/items/files-form.php:29
 msgid "Find a File"
 msgstr "Знайсці файл"
 
+#: admin/themes/default/items/files-form.php:30
 #: admin/themes/default/items/form.php:23
 msgid "Add Another File"
 msgstr "Дадаць іншы файл"
@@ -1407,10 +1483,6 @@ msgstr "Хуткі фільтр"
 msgid "View All"
 msgstr "Прагледзець усе"
 
-#: admin/themes/default/items/quick-filters.php:5
-msgid "Private"
-msgstr "Асабісты"
-
 #: admin/themes/default/items/search-form.php:14
 #: application/views/scripts/items/search-form.php:13
 msgid "Search for Keywords"
@@ -1424,6 +1496,7 @@ msgid "Narrow by Specific Fields"
 msgstr "Звузіць па вызначаных палях"
 
 #: admin/themes/default/items/search-form.php:30
+#: application/views/helpers/ElementForm.php:91
 #: application/views/scripts/items/search-form.php:25
 #, php-format
 msgid "Number of rows in \"%s\":"
@@ -1648,7 +1721,7 @@ msgid "Browse Items by Tag"
 msgstr "Прагляд дакументаў па метках"
 
 #: admin/themes/default/items/tags.php:9
-#: admin/themes/default/tags/browse.php:107
+#: admin/themes/default/tags/browse.php:103
 msgid "There are no tags to display. You must first tag some items."
 msgstr "Няма метак для паказу. Спачатку вы павінны адзначыць некалькі дакументаў."
 
@@ -1708,7 +1781,7 @@ msgid "Uninstall"
 msgstr "Выдаліць"
 
 #: admin/themes/default/plugins/browse.php:150
-#: application/forms/Install.php:204
+#: application/forms/Install.php:209
 msgid "Install"
 msgstr "Усталяваць"
 
@@ -1748,7 +1821,7 @@ msgid "or"
 msgstr "або"
 
 #: admin/themes/default/plugins/confirm-uninstall.php:19
-#: admin/themes/default/settings/edit-item-type-elements.php:51
+#: admin/themes/default/settings/edit-item-type-elements.php:59
 msgid "Cancel"
 msgstr "Адмяніць"
 
@@ -1810,20 +1883,28 @@ msgid ""
 "Customize the element descriptions below. To re-order the elements, %s."
 msgstr "Наладзіць апісанні элементаў ніжэй. Каб змяніць парадак элементаў, %s."
 
-#: admin/themes/default/settings/edit-item-type-elements.php:43
+#: admin/themes/default/settings/edit-item-type-elements.php:50
 msgid "Confirm Delete"
 msgstr "Пацвердзіць выдаленне"
 
-#: admin/themes/default/settings/edit-item-type-elements.php:44
+#: admin/themes/default/settings/edit-item-type-elements.php:51
 msgid ""
 "Are you sure you want to delete the selected item type elements from the "
 "database? You will lose all text related to the selected elements. This "
 "cannot be undone."
 msgstr "Вы ўпэўнены, што хочаце выдаліць абраныя элементы тыпу дакумента з базы даных? Вы страціце ўвесь тэкст, злучаны з абранымі элементамі. Гэта не можа быць адменена."
 
-#: admin/themes/default/settings/edit-item-type-elements.php:51
+#: admin/themes/default/settings/edit-item-type-elements.php:59
 msgid "Ok"
 msgstr "Добра"
+
+#: admin/themes/default/settings/edit-navigation-link.php:32
+msgid "Enable"
+msgstr ""
+
+#: admin/themes/default/settings/edit-navigation-link.php:36
+msgid "Show Options"
+msgstr ""
 
 #: admin/themes/default/settings/edit-search.php:10
 msgid "Search Query Type"
@@ -1922,11 +2003,11 @@ msgstr ""
 msgid "Reset results"
 msgstr ""
 
-#: admin/themes/default/tags/browse.php:69
+#: admin/themes/default/tags/browse.php:66
 msgid "Count"
 msgstr ""
 
-#: admin/themes/default/tags/browse.php:70
+#: admin/themes/default/tags/browse.php:67
 msgid "Date created"
 msgstr ""
 
@@ -2029,7 +2110,7 @@ msgstr "Добры дзень %s. Ваша імя карыстальніка %s"
 msgid "Create a Password"
 msgstr "Стварыць пароль"
 
-#: admin/themes/default/users/activate.php:23 application/forms/Install.php:81
+#: admin/themes/default/users/activate.php:23 application/forms/Install.php:86
 #: application/forms/ResetPassword.php:44
 #: application/views/scripts/users/activate.php:20
 msgid "Re-type the Password"
@@ -2039,7 +2120,7 @@ msgstr "Паўторна ўвядзіце пароль"
 msgid "Add New User"
 msgstr "Дадаць новага карыстальніка"
 
-#: admin/themes/default/users/add.php:13
+#: admin/themes/default/users/add.php:12
 msgid "Add User"
 msgstr "Дадаць карыстальніка"
 
@@ -2097,7 +2178,7 @@ msgstr "Прагляд карыстальнікаў"
 #: admin/themes/default/users/browse.php:16
 #: admin/themes/default/users/browse.php:38
 #: admin/themes/default/users/browse.php:51
-#: admin/themes/default/users/show.php:18 application/forms/Install.php:38
+#: admin/themes/default/users/show.php:17 application/forms/Install.php:43
 #: application/forms/Login.php:29 application/forms/User.php:29
 msgid "Username"
 msgstr "Імя карыстальніка"
@@ -2105,7 +2186,7 @@ msgstr "Імя карыстальніка"
 #: admin/themes/default/users/browse.php:19
 #: admin/themes/default/users/browse.php:40
 #: admin/themes/default/users/browse.php:53
-#: admin/themes/default/users/show.php:22 application/forms/Install.php:95
+#: admin/themes/default/users/show.php:21 application/forms/Install.php:100
 #: application/forms/RecoverPassword.php:27 application/forms/User.php:96
 #: application/views/scripts/users/forgot-password.php:14
 msgid "Email"
@@ -2116,13 +2197,12 @@ msgid "Add a User"
 msgstr "Дадаць карыстальніка"
 
 #: admin/themes/default/users/browse.php:37
-#: application/views/scripts/search/search-form.php:10
 msgid "Options"
 msgstr ""
 
 #: admin/themes/default/users/browse.php:39
 #: admin/themes/default/users/browse.php:52
-#: admin/themes/default/users/show.php:20 application/forms/User.php:81
+#: admin/themes/default/users/show.php:19 application/forms/User.php:81
 msgid "Display Name"
 msgstr "Паказаць імя"
 
@@ -2138,11 +2218,11 @@ msgstr "Роля"
 msgid "inactive"
 msgstr "Неактыўны"
 
-#: admin/themes/default/users/change-password.php:20
+#: admin/themes/default/users/change-password.php:19
 msgid "Save Password"
 msgstr "Захаваць пароль"
 
-#: admin/themes/default/users/edit.php:23
+#: admin/themes/default/users/edit.php:22
 msgid "Resend Activation Email"
 msgstr "Паўторная актывацыя электроннай пошты"
 
@@ -2187,7 +2267,7 @@ msgstr "(Забылі свой пароль?)"
 msgid "User #%s"
 msgstr "Карыстальнік #%s"
 
-#: admin/themes/default/users/show.php:15
+#: admin/themes/default/users/show.php:14
 msgid "Edit this User"
 msgstr "Рэдагаваць карыстальніка"
 
@@ -2317,7 +2397,7 @@ msgstr "Тып дакумента \"%s\" быў паспяхова дададз�
 msgid "The item type \"%s\" was successfully updated."
 msgstr "Тып дакумента \"%s\" быў паспяхова абноўлены."
 
-#: application/controllers/ItemTypesController.php:150
+#: application/controllers/ItemTypesController.php:152
 #, php-format
 msgid ""
 "This will delete the \"%s\" item type but will not delete the elements "
@@ -2325,7 +2405,7 @@ msgid ""
 "lose all metadata that is specific to the item type."
 msgstr "Гэта прывядзе да выдалення \"%s\" тыпу дакумента, але не будуць выдаленыя элементы, устаноўленыя для гэтага тыпу дакумента. Дакументы, якія прызначаныя да гэтага тыпу дакумента, згубяць усё метаданыя, спецыфічныя для гэтага тыпу дакумента."
 
-#: application/controllers/ItemTypesController.php:158
+#: application/controllers/ItemTypesController.php:160
 #, php-format
 msgid ""
 "The item type \"%s\" was successfully added!  You may now add elements to "
@@ -2598,16 +2678,24 @@ msgstr "Тэма была паспяхова змененая."
 msgid "The theme settings were successfully saved!"
 msgstr "Налады тэмы былі паспяхова захаваны!"
 
-#: application/controllers/UpgradeController.php:53
+#: application/controllers/UpgradeController.php:51
 msgid "SQL error in migration: "
 msgstr "Памылка SQL у пераносе:"
 
-#: application/controllers/UpgradeController.php:66
+#: application/controllers/UpgradeController.php:65
 #, php-format
 msgid ""
 "Omeka requires PHP version %1$s or higher, but this server is running PHP "
 "version %2$s. Please update the installed version of PHP and try again."
 msgstr "Omeka патрабуе PHP версіі %1$s або вышэй, а гэты сервер працуе пад кіраваннем PHP версіі %2$s. Кали ласка, абнавіце ўсталяваную версію PHP і паспрабуйце зноў."
+
+#: application/controllers/UpgradeController.php:72
+#, php-format
+msgid ""
+"Omeka requires MySQL version %1$s or higher, but this server is running "
+"MySQL version %2$s. Please update the installed version of MySQL and try "
+"again."
+msgstr ""
 
 #: application/controllers/UsersController.php:74
 msgid ""
@@ -2732,7 +2820,7 @@ msgid ""
 msgstr "Выкарыстоўвайце абрэзаныя по квадрату выявы ўсюды, дзе будуць іконкі ў карыстальніцкім інтэрфейсе."
 
 #: application/forms/AppearanceSettings.php:27
-#: application/forms/Install.php:146
+#: application/forms/Install.php:151
 msgid "Fullsize Image Size"
 msgstr "Памер выявы ў поўную велічыню"
 
@@ -2741,7 +2829,7 @@ msgid "Maximum fullsize image size constraint (in pixels)."
 msgstr "Максімальны памер малюнка (у пікселях)."
 
 #: application/forms/AppearanceSettings.php:34
-#: application/forms/Install.php:155
+#: application/forms/Install.php:160
 msgid "Thumbnail Size"
 msgstr "Памер паменшанага растравага малюнка"
 
@@ -2750,7 +2838,7 @@ msgid "Maximum thumbnail size constraint (in pixels)."
 msgstr "Максімальны памер паменшанага растравага малюнка (у пікселях)."
 
 #: application/forms/AppearanceSettings.php:41
-#: application/forms/Install.php:164
+#: application/forms/Install.php:169
 msgid "Square Thumbnail Size"
 msgstr "Плошча паменшанага растравага малюнка"
 
@@ -2778,7 +2866,7 @@ msgid ""
 msgstr "Абмяжуйце колькасць вынікаў, якія паказваюцца на старонцы, ў агульнадаступным інтэрфейсе."
 
 #: application/forms/AppearanceSettings.php:62
-#: application/forms/Install.php:191
+#: application/forms/Install.php:196
 msgid "Show Empty Elements"
 msgstr "Паказаць пустыя элементы"
 
@@ -2803,19 +2891,30 @@ msgid ""
 "Have item files link to the file metadata instead of the file directly."
 msgstr ""
 
-#: application/forms/AppearanceSettings.php:85
+#: application/forms/AppearanceSettings.php:81
+msgid "File Alt Text Element"
+msgstr ""
+
+#: application/forms/AppearanceSettings.php:82
+msgid ""
+"Default file element to use in describing visual files to screen reader "
+"users via the image tag's alt attribute. This can be overridden using the "
+"file form's \"Alt Text\" field."
+msgstr ""
+
+#: application/forms/AppearanceSettings.php:95
 msgid "Admin Theme"
 msgstr "Тэма адміністратыўнай часткі сайта"
 
-#: application/forms/AppearanceSettings.php:99
+#: application/forms/AppearanceSettings.php:109
 msgid "Derivative Size Constraints"
 msgstr "Другасныя абмежаванні памеру"
 
-#: application/forms/AppearanceSettings.php:107
+#: application/forms/AppearanceSettings.php:117
 msgid "Display Settings"
 msgstr "Паказаць настройкі"
 
-#: application/forms/AppearanceSettings.php:115
+#: application/forms/AppearanceSettings.php:125
 msgid "Admin Themes"
 msgstr "Тэмы адміністратыўнай часткі сайта"
 
@@ -2853,27 +2952,27 @@ msgstr "Новы пароль павінен складацца з %мініму
 msgid "Repeat New Password"
 msgstr "Паўтарыце новы пароль"
 
-#: application/forms/GeneralSettings.php:22 application/forms/Install.php:102
+#: application/forms/GeneralSettings.php:22 application/forms/Install.php:107
 msgid "Site Title"
 msgstr "Назва сайта"
 
-#: application/forms/GeneralSettings.php:26 application/forms/Install.php:108
+#: application/forms/GeneralSettings.php:26 application/forms/Install.php:113
 msgid "Site Description"
 msgstr "Апісанне сайта"
 
-#: application/forms/GeneralSettings.php:31 application/forms/Install.php:113
+#: application/forms/GeneralSettings.php:31 application/forms/Install.php:118
 msgid "Administrator Email"
 msgstr "Электронная пошта адміністратара"
 
-#: application/forms/GeneralSettings.php:37 application/forms/Install.php:120
+#: application/forms/GeneralSettings.php:37 application/forms/Install.php:125
 msgid "Site Copyright Information"
 msgstr "Інфармацыя аб аўтарскім праве для гэтага сайта"
 
-#: application/forms/GeneralSettings.php:41 application/forms/Install.php:125
+#: application/forms/GeneralSettings.php:41 application/forms/Install.php:130
 msgid "Site Author Information"
 msgstr "Інфармацыя пра аўтара сайта"
 
-#: application/forms/GeneralSettings.php:45 application/forms/Install.php:130
+#: application/forms/GeneralSettings.php:45 application/forms/Install.php:135
 msgid "Tag Delimiter"
 msgstr "Падзяляльнік метак"
 
@@ -2883,7 +2982,7 @@ msgid ""
 "setting. You run the risk of splitting tags that contain the old delimiter."
 msgstr "Падзяляйце меткі, выкарыстоўваючы гэты знак ці радок. Будзьце асцярожныя пры змене гэтага параметру. Вы рызыкуеце раз'яднаць меткі, якія ўтрымліваюць стары падзельнік."
 
-#: application/forms/GeneralSettings.php:59 application/forms/Install.php:199
+#: application/forms/GeneralSettings.php:59 application/forms/Install.php:204
 msgid "ImageMagick Directory Path"
 msgstr "Шлях да каталога ImageMagick"
 
@@ -2891,72 +2990,72 @@ msgstr "Шлях да каталога ImageMagick"
 msgid "General Settings"
 msgstr ""
 
-#: application/forms/Install.php:39
+#: application/forms/Install.php:44
 msgid "must be 30 characters or fewer with no whitespace"
 msgstr "павінна быць не больш за 30 сімвалаў без прабелаў"
 
-#: application/forms/Install.php:47 application/forms/User.php:46
-#: application/models/User.php:188
+#: application/forms/Install.php:52 application/forms/User.php:46
+#: application/models/User.php:191
 #, php-format
 msgid ""
 "Whitespace is not allowed. Only these special characters may be used: %s"
 msgstr "Прабелы не дапускаецца. Могуць быць выкарыстаны толькі гэтыя спецыяльныя сімвалы: %s"
 
-#: application/forms/Install.php:57 application/forms/Login.php:39
+#: application/forms/Install.php:62 application/forms/Login.php:39
 msgid "Password"
 msgstr "Пароль"
 
-#: application/forms/Install.php:58
+#: application/forms/Install.php:63
 msgid "must be at least 6 characters"
 msgstr "павінна быць не менш за 6 сімвалаў"
 
-#: application/forms/Install.php:82
+#: application/forms/Install.php:87
 msgid "Confirm your password."
 msgstr "Пацвердзіце пароль."
 
-#: application/forms/Install.php:131
+#: application/forms/Install.php:136
 msgid "Separate tags using this character or string."
 msgstr "Падзяліце меткі, выкарыстоўваючы гэты знак ці радок."
 
-#: application/forms/Install.php:147
+#: application/forms/Install.php:152
 msgid "Maximum fullsize image size constraint (in pixels)"
 msgstr "Максімальны памер малюнка (у пікселях)"
 
-#: application/forms/Install.php:156
+#: application/forms/Install.php:161
 msgid "Maximum thumbnail size constraint (in pixels)"
 msgstr "Максімальны памер паменшанага растравага малюнка (у пікселях)"
 
-#: application/forms/Install.php:165
+#: application/forms/Install.php:170
 msgid "Maximum square thumbnail size constraint (in pixels)"
 msgstr "Максімальная плошча паменшанага растравага малюнка (у пікселях)"
 
-#: application/forms/Install.php:173
+#: application/forms/Install.php:178
 msgid "Items Per Page (admin)"
 msgstr "Колькасць дакументаў на старонцы (адміністратарскія)"
 
-#: application/forms/Install.php:174
+#: application/forms/Install.php:179
 msgid ""
 "Limit the number of items displayed per page in the administrative "
 "interface."
 msgstr "Абмяжуйце колькасць дакументаў, якія адлюстроўваюцца на старонцы ў адміністратарскім інтэрфейсе."
 
-#: application/forms/Install.php:182
+#: application/forms/Install.php:187
 msgid "Items Per Page (public)"
 msgstr "Колькасць дакументаў на старонцы (даступных)"
 
-#: application/forms/Install.php:183
+#: application/forms/Install.php:188
 msgid "Limit the number of items displayed per page in the public interface."
 msgstr "Абмяжуйце колькасць дакументаў, якія адлюстроўваюцца на старонцы ў агульнадаступным інтэрфейсе."
 
-#: application/forms/Install.php:193
+#: application/forms/Install.php:198
 msgid "Check box to show metadata elements with no text."
 msgstr "Пастаўце галачку, каб паказваць метаданыя без тэксту."
 
-#: application/forms/Install.php:211
+#: application/forms/Install.php:216
 msgid "Default Superuser Account"
 msgstr "Уліковы запіс суперкарыстальніка па змаўчанні "
 
-#: application/forms/Install.php:221
+#: application/forms/Install.php:226
 msgid "Site Settings"
 msgstr "Налады сайта"
 
@@ -2985,32 +3084,32 @@ msgstr "Пароль не можа быць пустым."
 msgid "Remember Me?"
 msgstr "Запомніць мяне?"
 
-#: application/forms/Navigation.php:157
+#: application/forms/Navigation.php:111
 msgid "[Default]"
 msgstr "[Па змаўчанні]"
 
-#: application/forms/Navigation.php:163
+#: application/forms/Navigation.php:117
 msgid "Select a Homepage"
 msgstr "Выберыце хатнюю старонку"
 
-#: application/forms/Navigation.php:244
+#: application/forms/Navigation.php:198
 msgid "Cannot find parent navigation page."
 msgstr "Не ўдаецца знайсці зыходную старонку навігацыі."
 
-#: application/forms/Navigation.php:324
+#: application/forms/Navigation.php:261
 msgid "All navigation links must have URIs."
 msgstr "Усе навігацыйныя спасылкі павінны мець ідэнтыфікатары URI."
 
-#: application/forms/Navigation.php:337
+#: application/forms/Navigation.php:274
 msgid "All navigation links must have different URIs."
 msgstr "Усе навігацыйныя спасылкі павінны мець розныя ідэнтыфікатары URI."
 
-#: application/forms/Navigation.php:343
+#: application/forms/Navigation.php:280
 #, php-format
 msgid "Invalid URI for \"%s\" navigation link:  \"%s\""
 msgstr "Няправільны адрас \"%s\" навігацыйнай спасылкі: \"%s\""
 
-#: application/forms/Navigation.php:376
+#: application/forms/Navigation.php:313
 msgid "Navigation links that have undeleteable sublinks cannot be deleted."
 msgstr "Навігацыйныя спасылкі, якія маюць невыдаляемыя сабспасылкі, не могуць быць выдаленыя."
 
@@ -3152,7 +3251,7 @@ msgstr "Гэта імя карыстальніка ўжо выкарыстоўв
 msgid "Name as it should be displayed on the site"
 msgstr "Імя, як яно павінна адлюстроўвацца на сайце"
 
-#: application/forms/User.php:88 application/models/User.php:168
+#: application/forms/User.php:88 application/models/User.php:171
 msgid "Real Name is required."
 msgstr "Патрабуецца сапраўднае імя ."
 
@@ -3171,9 +3270,9 @@ msgstr "Гэты адрас электроннай пошты ўжо выкар�
 #: application/forms/User.php:130
 msgid ""
 "Roles describe the permissions a user has. See <a "
-"href='http://omeka.org/codex/User_Roles' target='_blank'>documentation</a> "
-"for details."
-msgstr "Ролі апісваюць правы доступу, якія мае карыстальнік. Падрабязнасці глядзі ў <a href='http://omeka.org/codex/User_Roles' target='_blank'> дакументацыі </a>."
+"href='https://omeka.org/classic/docs/Admin/Users/' "
+"target='_blank'>documentation</a> for details."
+msgstr ""
 
 #: application/forms/User.php:137
 msgid "Inactive users cannot log in to the site."
@@ -3225,12 +3324,12 @@ msgstr "Няправільны адрас аб'екта Omeka_Navigation_Page_Ur
 msgid "Path to plugin.ini for \"%s\" is not correct."
 msgstr "Шлях да plugin.ini для \"%s\" няправільны."
 
-#: application/libraries/Omeka/Plugin/Installer.php:76
+#: application/libraries/Omeka/Plugin/Installer.php:78
 #, php-format
 msgid "The \"%s\" plugin must be installed and have newer files to upgrade it."
 msgstr " \"%s\" плагін павінен быць усталяваны і мець больш новыя файлы для абнаўлення."
 
-#: application/libraries/Omeka/Plugin/Installer.php:112
+#: application/libraries/Omeka/Plugin/Installer.php:122
 msgid "Plugin must have a valid directory name before it can be installed."
 msgstr "Плагін павінен мець дапушчальную назву каталога, перш чым ён можа быць усталяваны."
 
@@ -3243,95 +3342,99 @@ msgstr "'%s' няправільнае спецыяльнае значэнне."
 msgid "An invalid value was detected during record iteration."
 msgstr "Было выяўлена недапушчальнае значэнне падчас паўторнага запісу."
 
-#: application/libraries/globals.php:410
+#: application/libraries/globals.php:419
 msgid "File"
 msgstr "Файл"
 
-#: application/libraries/globals.php:468
+#: application/libraries/globals.php:477
 msgid "Keyword"
 msgstr "Ключавое слова"
 
-#: application/libraries/globals.php:469
+#: application/libraries/globals.php:478
 msgid "Boolean"
 msgstr "Лагічны выраз"
 
-#: application/libraries/globals.php:470
+#: application/libraries/globals.php:479
 msgid "Exact match"
 msgstr "Дакладнае супадзенне"
 
-#: application/libraries/globals.php:1275
-#: application/libraries/globals.php:1296
+#: application/libraries/globals.php:1295
+#: application/libraries/globals.php:1316
 #, php-format
 msgid "Could not find file %s!"
 msgstr "Не атрымалася знайсці файл %s!"
 
-#: application/libraries/globals.php:1312
+#: application/libraries/globals.php:1332
 msgid "No featured collections are available."
 msgstr "Адзначаныя калекцыі адсутнічаюць."
 
-#: application/libraries/globals.php:1618
+#: application/libraries/globals.php:1638
 msgid "Select Below "
 msgstr "Выберыце ніжэй"
 
-#: application/libraries/globals.php:1661
+#: application/libraries/globals.php:1681
 msgid "Omeka RSS Feed"
 msgstr "Стужка RSS Omega"
 
-#: application/libraries/globals.php:1662
+#: application/libraries/globals.php:1682
 msgid "Omeka Atom Feed"
 msgstr "Стужка Atom Omeka"
 
-#: application/libraries/globals.php:1981
+#: application/libraries/globals.php:2001
 msgid "Sort ascending"
 msgstr ""
 
-#: application/libraries/globals.php:1991
+#: application/libraries/globals.php:2011
 msgid "Sorting descending"
 msgstr ""
 
-#: application/libraries/globals.php:1995
+#: application/libraries/globals.php:2015
 msgid "Sorting ascending"
 msgstr ""
 
-#: application/libraries/globals.php:2355
+#: application/libraries/globals.php:2376
 msgid "No recent items available."
 msgstr "Няма нядаўніх даступных дакументаў."
 
-#: application/libraries/globals.php:2381
+#: application/libraries/globals.php:2476
 msgid "No featured items are available."
 msgstr "Адзначаныя дакументы адсутнічаюць."
 
-#: application/libraries/globals.php:2442
+#: application/libraries/globals.php:2537
 msgid "View"
 msgstr "Рэжым прагляду"
 
-#: application/libraries/globals.php:2504
+#: application/libraries/globals.php:2599
 #: application/models/Table/Collection.php:87
 #: application/views/helpers/ItemSearchFilters.php:49
 msgid "No Collection"
 msgstr "Няма калекцыі"
 
-#: application/libraries/globals.php:2623
+#: application/libraries/globals.php:2718
 msgid "RSS"
 msgstr "RSS"
 
-#: application/libraries/globals.php:2640
+#: application/libraries/globals.php:2735
 msgid "Next Item &rarr;"
 msgstr "Наступны дакумент &rarr;"
 
-#: application/libraries/globals.php:2660
+#: application/libraries/globals.php:2755
 msgid "&larr; Previous Item"
 msgstr "&larr; папярэдні дакумент"
 
-#: application/libraries/globals.php:2841
+#: application/libraries/globals.php:2896
+msgid "Pagination"
+msgstr "Пагінацыя"
+
+#: application/libraries/globals.php:2941
 msgid "Browse All"
 msgstr "Прагледзець усе"
 
-#: application/libraries/globals.php:2846
+#: application/libraries/globals.php:2946
 msgid "Browse by Tag"
 msgstr "Прагляд па метках"
 
-#: application/libraries/globals.php:3126
+#: application/libraries/globals.php:3226
 msgid "No tags are available."
 msgstr "Няма даступных метак."
 
@@ -3381,11 +3484,11 @@ msgstr "Усе тэкставыя элементы павінны мець ты�
 msgid "Invalid element ID."
 msgstr "Недапушчальны элемент ID."
 
-#: application/models/File.php:237
+#: application/models/File.php:268
 msgid "Cannot get the local path for a stored file."
 msgstr "Немагчыма атрымаць лакальны шлях для захаванага файла."
 
-#: application/models/File.php:456
+#: application/models/File.php:487
 #, php-format
 msgid "\"%s\" is not a valid file derivative."
 msgstr "\"%s\" недапушчальная мадыфікацыя файла."
@@ -3591,24 +3694,24 @@ msgstr "Меткі павінны мець назву."
 msgid "That name is already taken for this tag."
 msgstr "Гэта імя ўжо выкарыстоўваецца для дадзенай меткі."
 
-#: application/models/User.php:109
+#: application/models/User.php:112
 msgid "User may not change permissions to super-user"
 msgstr "Карыстальнік не можа змяніць правы доступу суперкарыстальніку."
 
-#: application/models/User.php:112
+#: application/models/User.php:115
 msgid "User may not change roles."
 msgstr "Карыстальнік не можа змяняць ролі."
 
-#: application/models/User.php:181 application/models/User.php:229
+#: application/models/User.php:184 application/models/User.php:247
 msgid "The user must be assigned a role."
 msgstr "Карыстальніку павінна быць прызначана роля."
 
-#: application/models/User.php:186
+#: application/models/User.php:189
 #, php-format
 msgid "The username \"%1$s\" must be between %2$s and %3$s characters."
 msgstr "Імя карыстальніка \"%1$s\" павінна быць паміж %2$s і %3$s знакамі."
 
-#: application/models/User.php:190
+#: application/models/User.php:193
 #, php-format
 msgid "'%s' is already in use. Please choose another username."
 msgstr "'%s'  ужо выкарыстоўваецца. Калі ласка, абярыце іншае імя карыстальніка."
@@ -3643,6 +3746,7 @@ msgstr "Рэдагаваць калекцыі"
 #: application/tests/suite/Omeka/NavigationTest.php:820
 #: application/tests/suite/Omeka/NavigationTest.php:863
 #: application/tests/suite/Omeka/NavigationTest.php:955
+#: application/views/scripts/common/admin-bar.php:1
 #: install/views/scripts/layout.phtml:6 install/views/scripts/layout.phtml:21
 msgid "Omeka"
 msgstr "Omeka"
@@ -3724,7 +3828,7 @@ msgstr "Старонка 6"
 msgid "[no text]"
 msgstr "[няма тэксту]"
 
-#: application/views/helpers/ElementForm.php:273
+#: application/views/helpers/ElementForm.php:276
 msgid "Add Input"
 msgstr "Дадаць Увод"
 
@@ -3793,10 +3897,6 @@ msgstr "На бягучы момант у дадзенай калекцыі ня
 #: application/views/scripts/common/footer.php:14
 msgid "Proudly powered by <a href=\"http://omeka.org\">Omeka</a>."
 msgstr "Сайт працуе на <a href=\"http://omeka.org\"> Omega </a>."
-
-#: application/views/scripts/common/pagination_control.php:5
-msgid "Pagination"
-msgstr "Пагінацыя"
 
 #: application/views/scripts/common/pagination_control.php:11
 msgid "Previous Page"
@@ -3879,6 +3979,10 @@ msgstr "Файлы"
 msgid "Citation"
 msgstr "Цытата"
 
+#: application/views/scripts/items/show.php:47
+msgid "Item pagination"
+msgstr ""
+
 #: application/views/scripts/search/search-filters.php:3
 msgid "Query:"
 msgstr "Запыт:"
@@ -3894,6 +3998,10 @@ msgstr "Тыпы запісу:"
 #: application/views/scripts/search/search-form.php:4
 #: application/views/scripts/search/search-form.php:5
 msgid "Query"
+msgstr ""
+
+#: application/views/scripts/search/search-form.php:10
+msgid "Search options"
 msgstr ""
 
 #: application/views/scripts/search/search-form.php:15

@@ -4,7 +4,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    z-index: 1001;
+    z-index: 98;
     
     @include screen-md {
 	    width: 40%;
@@ -48,7 +48,7 @@
     top: 0;
     right: 0;
     text-indent: -9999px;
-    transition: 0.5s all;
+    transition: 0.5s background;
     margin: 0;
     
     color: #fff;
@@ -65,7 +65,7 @@
         position: absolute;
         display: block;
         font-weight: 900;
-        content: "\f002";
+        content: "\f002" / "";
         text-indent: 0;
         text-align: center;
     }
@@ -81,7 +81,7 @@
     right: 37px;
 
     &:after {
-        content: "\f141";
+        content: "\f141" / "";
     }
 }
 
@@ -90,18 +90,15 @@
     background-color: #fff;
     overflow: auto;
     clear: both;
-    z-index: 1001;
+    z-index: 98;
     position: absolute;
     top: 36px;
     left: 0;
     padding: 0 $spacing-l 1em $spacing-l;
     border: 1px solid $darkgrayborder;
     border-top: 0;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
     box-sizing: border-box;
     width: 100%;
-
 
     input[type=radio] { margin: 0 9px 0 0; }
     input[type=checkbox] { margin-right: 5px; }
@@ -110,6 +107,10 @@
         font-size: 16px;
         margin: $spacing-l 0 $spacing-m;
     }
+}
+
+.show-advanced[aria-expanded="true"] + #advanced-form {
+    display: block;
 }
 
 #advanced-search-form {
