@@ -105,6 +105,7 @@ class Omeka_View_Helper_ElementInput extends Zend_View_Helper_Abstract
                                           $value,
                                           ['rows' => 3,
                                                 'cols' => 50,
+                                                'aria-labelledby' => $elementLabelId,
                                                 'aria-describedby' => 'input-description-' . $elementId]);
         return $html;
     }
