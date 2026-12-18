@@ -165,6 +165,15 @@ label {
             margin-bottom: 0; 
         }
     }
+
+    label.inline-checkbox-label {
+        display: inline-block;
+        width: auto;
+    }
+
+    label.inline-checkbox-label ~ [type="checkbox"] {
+        vertical-align: bottom;
+    }
 }
 
 .required-label {

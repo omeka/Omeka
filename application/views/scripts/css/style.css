@@ -696,6 +696,13 @@ label input[type=text] {
     margin-bottom: 0;
   }
 }
+.inputs label.inline-checkbox-label {
+  display: inline-block;
+  width: auto;
+}
+.inputs label.inline-checkbox-label ~ [type=checkbox] {
+  vertical-align: bottom;
+}
 
 .required-label {
   background-color: #eee;

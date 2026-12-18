@@ -1,6 +1,6 @@
 <div class="field" id="type-select" role="group" aria-labelledby="item-type-label">
     <div class="two columns alpha">
-        <label id="item-type-label"><?php echo __('Item Type'); ?></label>
+        <?php echo $this->formLabel('item-type', __('Item Type')); ?>
     </div>
     <div class="inputs five columns omega">
     <?php
@@ -9,7 +9,6 @@
             $item->item_type_id,
             [
                 'id' => 'item-type', 
-                'aria-labelledby' => 'item-type-label',
                 'data-sr-alert' => __('Item type metadata updated below.')
             ],
             get_table_options('ItemType')
