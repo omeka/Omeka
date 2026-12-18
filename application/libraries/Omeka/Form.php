@@ -104,9 +104,6 @@ class Omeka_Form extends Zend_Form
     public function applyOmekaStyles()
     {
         foreach ($this->getElements() as $element) {
-            if ($element->getLabel()) {
-                $element->setAttrib('aria-labelledby', $element->getName() . '-label');
-            }
             if ($element instanceof Zend_Form_Element_Submit) {
                 // All submit form elements should be wrapped in a div with
                 // no class.
@@ -130,12 +127,12 @@ class Omeka_Form extends Zend_Form
                 $element->setDecorators(['ViewHelper']);
             }
             if ($element->getDescription()) {
-                $element->setAttrib('aria-describedby', $element->getName() . '-explanation');
+                $element->setAttrib('aria-describedby', $element->getName() . '-description');
             }
         }
         foreach ($this->getDisplayGroups() as $group) {
             if ($group->getDescription()) {
-                $group->setAttrib('aria-describedby', $group->getName() . '-explanation');
+                $group->setAttrib('aria-describedby', $group->getName() . '-description');
             }
         }
     }
