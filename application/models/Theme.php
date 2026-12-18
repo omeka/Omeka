@@ -119,6 +119,9 @@ class Theme
      */
     public function __construct($themeName)
     {
+        if (preg_match('/[^a-z0-9\-_]/i', $themeName) || $themeName === '') {
+            throw new InvalidArgumentException('Invalid theme name.');
+        }
         $this->setDirectoryName($themeName);
         $this->setImage(self::THEME_IMAGE_FILE_NAME);
         $this->setIni(self::THEME_INI_FILE_NAME);
@@ -254,7 +257,7 @@ class Theme
          * Create an array of themes, with the directory paths
          * theme.ini files and images paths if they are present
          */
-        $themes = array();
+        $themes = [];
         foreach (new DirectoryIterator(PUBLIC_THEME_DIR) as $entry) {
             $filename = $entry->getFilename();
             if (!$entry->isDir() || $filename[0] === '.') {
@@ -277,7 +280,7 @@ class Theme
          * Create an array of themes, with the directory paths
          * theme.ini files and images paths if they are present
          */
-        $themes = array();
+        $themes = [];
         foreach (new DirectoryIterator(ADMIN_THEME_DIR) as $entry) {
             $filename = $entry->getFilename();
             if (!$entry->isDir() || $filename[0] === '.') {
@@ -335,12 +338,12 @@ class Theme
         $themeConfigOptions = apply_filters(
             'theme_options',
             $themeConfigOptions,
-            array('theme_name' => $themeName)
+            ['theme_name' => $themeName]
         );
         if ($themeConfigOptions) {
             $themeConfigOptions = unserialize($themeConfigOptions);
         } else {
-            $themeConfigOptions = array();
+            $themeConfigOptions = [];
         }
         return $themeConfigOptions;
     }
@@ -390,6 +393,9 @@ class Theme
      */
     public static function getOptionName($themeName)
     {
+        if (preg_match('/[^a-z0-9\-_]/i', $themeName) || $themeName === '') {
+            throw new InvalidArgumentException('Invalid theme name.');
+        }
         $themeOptionName = 'theme_' . trim(strtolower($themeName)) . '_options';
         return $themeOptionName;
     }

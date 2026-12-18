@@ -1,17 +1,18 @@
 <?php
+queue_js_file('users');
 $userTitle = $user->username;
 if ($userTitle != '') {
     $userTitle = ': &quot;' . html_escape($userTitle) . '&quot; ';
 } else {
     $userTitle = '';
 }
+$sectionNav = common('users-nav', ['user' => $user]);
 $userTitle = __('Edit User #%s', $user->id) . $userTitle;
-echo head(array('title' => $userTitle, 'bodyclass' => 'users'));
-echo common('users-nav', array('user' => $user));
+echo head(['title' => $userTitle, 'bodyclass' => 'users', 'sectionNav' => $sectionNav]);
 echo flash();
 ?>
 <section class="seven columns alpha">
-<form method="post" action="">
+<form id="user-api-keys" method="post" action="" data-no-changes-text="<?php echo __('No changes detected. Enter a new key label or select an existing API key to rescind.'); ?>">
     <fieldset>
         <legend><?php echo __('API Keys'); ?></legend>
         <div class="field">
@@ -36,7 +37,7 @@ echo flash();
             <?php endif; ?>
         </div>
         <?php else: ?>
-        <table>
+        <table id="user-api-keys" aria-label="<?php echo __('API Keys'); ?>">
             <thead>
                 <tr>
                     <th><?php echo __('Label'); ?></th>
@@ -53,7 +54,7 @@ echo flash();
                     <td style="font-family: monospace;"><?php echo $key->key; ?></td>
                     <td><?php echo $key->ip ? inet_ntop($key->ip) : ''; ?></td>
                     <td><?php echo $key->accessed; ?></td>
-                    <td><?php echo $this->formCheckbox('api_key_rescind[]', $key->id, array('aria-labelledby' => 'rescind')); ?></td>
+                    <td><?php echo $this->formCheckbox('api_key_rescind[]', $key->id, ['aria-labelledby' => 'rescind', 'id' => 'api_key_rescind-' . $key->id]); ?></td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -64,7 +65,7 @@ echo flash();
 </section>
 <section class="three columns omega">
     <div id="save" class="panel">
-        <?php echo $this->formSubmit('update_api_keys', __('Update API Keys'), array('class' => 'submit full-width green button')); ?>
+        <?php echo $this->formSubmit('update_api_keys', __('Update API Keys'), ['class' => 'submit full-width green button']); ?>
     </div>
 </section>
 </form>

@@ -4,13 +4,15 @@
         <ul class="sortable">
         <?php foreach( $item->Files as $key => $file ): ?>
             <li class="file">
+                <?php $fileId = $file->id; ?>
                 <div class="sortable-item">
-                    <?php echo file_image('square_thumbnail', array(), $file); ?>
-                    <?php echo link_to($file, 'show', html_escape($file->original_filename), array()); ?>
-                    <?php echo $this->formHidden("order[{$file->id}]", $file->order, array('class' => 'file-order')); ?>
+                    <span role="img" id="move-<?php echo $fileId; ?>" class="move icon" title="<?php echo __('Move'); ?>" aria-label="<?php echo __('Move'); ?>" aria-labelledby="move-<?php echo $fileId; ?> file-<?php echo $fileId; ?>"></span>
+                    <?php echo file_image('square_thumbnail', [], $file); ?>
+                    <?php echo link_to($file, 'show', html_escape($file->original_filename), ['class' => 'drawer-name', 'id' => 'file-' . $fileId]); ?>
+                    <?php echo $this->formHidden("order[{$file->id}]", $file->order, ['class' => 'file-order']); ?>
                     <ul class="action-links">
-                        <li><?php echo link_to($file, 'edit', __('Edit'), array('class'=>'edit')); ?></li>
-                        <li><a href="#" class="delete"><?php echo __('Delete '); ?></a> <?php echo $this->formCheckbox('delete_files[]', $file->id, array('checked' => false)); ?></li>
+                        <li><?php echo link_to($file, 'edit', __('Edit'), ['class'=>'edit']); ?></li>
+                        <li><a href="#" class="delete"><?php echo __('Delete '); ?></a> <?php echo $this->formCheckbox('delete_files[]', $file->id, ['checked' => false]); ?></li>
                     </ul>
                 </div>
             </li>
@@ -20,16 +22,28 @@
 <?php endif; ?>
 
 <div class="add-new"><?php echo __('Add New Files'); ?></div>
-<div class="drawer-contents">
+<div class="drawer-contents opened">
     <p><?php echo __('The maximum file size is %s.', max_file_size()); ?></p>
-    
-    <div class="field two columns alpha" id="file-inputs">
+
+    <div id="file-inputs">
         <label><?php echo __('Find a File'); ?></label>
+        <button type="button" id="add-file" class="add-file button" data-success-message="<?php echo __('File input added.'); ?>"><?php echo __('Add Another File'); ?></button>
+        <div id="file-upload-sr-alerts" class="sr-only" aria-live="polite"></div>
+        <div id="file-upload-sr-alerts-repeat" class="sr-only" aria-live="polite"></div>
     </div>
 
-    <div class="files four columns omega">
-        <input name="file[0]" type="file">
+    <?php
+    $fileTemplate = <<<FILE_TEMPLATE
+    <div class="file-container">
+        <input name="file[__INDEX__]" type="file" class="file-input" multiple>
+        <div class="file-info">
+            <div class="file-thumbnail"></div>
+            <div class="file-size"></div>
+        </div>
     </div>
+FILE_TEMPLATE;
+    ?>
+    <div class="files" data-file-container-template="<?php echo utf8_htmlspecialchars($fileTemplate); ?>"></div>
 </div>
 
-<?php fire_plugin_hook('admin_items_form_files', array('item' => $item, 'view' => $this)); ?>
+<?php fire_plugin_hook('admin_items_form_files', ['item' => $item, 'view' => $this]); ?>

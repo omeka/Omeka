@@ -50,7 +50,7 @@ class Omeka_Plugin_Loader
      *
      * @var array List of Plugin objects.
      */
-    protected $_plugins = array();
+    protected $_plugins = [];
 
     /**
      * @param Omeka_Plugin_Broker $broker Plugin broker.
@@ -138,7 +138,7 @@ class Omeka_Plugin_Loader
      * @param array $pluginsWaitingToLoad Plugins waiting to be loaded
      * @throws Omeka_Plugin_Loader_Exception
      */
-    public function load(Plugin $plugin, $force = false, $pluginsWaitingToLoad = array())
+    public function load(Plugin $plugin, $force = false, $pluginsWaitingToLoad = [])
     {
         $this->registerPlugin($plugin);
 
@@ -154,11 +154,11 @@ class Omeka_Plugin_Loader
         }
 
         // If the current plugin is already on the waiting list, don't load it.
-        if (array_key_exists(spl_object_hash($plugin), $pluginsWaitingToLoad)) {
+        if (array_key_exists(spl_object_id($plugin), $pluginsWaitingToLoad)) {
             return;
         } else {
             // Otherwise add the current plugin to the waiting list.
-            $pluginsWaitingToLoad[spl_object_hash($plugin)] = $plugin;
+            $pluginsWaitingToLoad[spl_object_id($plugin)] = $plugin;
         }
 
         // Load the required plugins
@@ -240,7 +240,9 @@ class Omeka_Plugin_Loader
 
         $error = false;
 
-        if (!$this->hasPluginBootstrap($plugin)) {
+        if (preg_match('/[^a-z0-9\-_]/i', $pluginDirName)) {
+            $error = "'%s' is an invalid plugin name.";
+        } elseif (!$this->hasPluginBootstrap($plugin)) {
             $error = "'%s' has no valid bootstrap file.";
         } elseif (!$plugin->isInstalled()) {
             $error = "'%s' has not been installed.";

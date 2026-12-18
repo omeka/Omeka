@@ -14,7 +14,7 @@
 # 7001ae711c3ce2e9f7a64c69e343cdc3_ae0f8ad <6fb6395346f47c0fe301dfca70568ab2_48980>, 2013
 # c10516f0462e552b4c3672569f0745a7_cc5cca2 <841826256cd8f47d0e443806a8e56601_19204>, 2012
 # Sylwia Kucharska <sylvia@wroclaw.home.pl>, 2016
-# Tomasz Sopylo <tomasz@sopylo.pl>, 2015-2016
+# Tomasz Sopylo <tomasz@sopylo.pl>, 2015-2016,2026
 # vortage <vortage@o2.pl>, 2014
 # vortage <vortage@o2.pl>, 2014
 msgid ""
@@ -23,7 +23,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: omeka-dev@googlegroups.com\n"
 "POT-Creation-Date: 2012-11-26 14:33-0500\n"
 "PO-Revision-Date: 2011-12-08 20:30+0000\n"
-"Last-Translator: Borys Wasiuk, 2017\n"
+"Last-Translator: Tomasz Sopylo <tomasz@sopylo.pl>, 2015-2016,2026\n"
 "Language-Team: Polish (http://app.transifex.com/omeka/omeka/language/pl/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -73,8 +73,9 @@ msgstr "Temat zasobu"
 #. Dublin Core: Description element name
 #: admin/themes/default/element-sets/browse.php:18
 #: admin/themes/default/item-types/browse.php:29
+#: admin/themes/default/item-types/form.php:42
 #: admin/themes/default/item-types/show.php:14
-#: admin/themes/default/settings/edit-item-type-elements.php:27
+#: admin/themes/default/settings/edit-item-type-elements.php:29
 #: application/forms/ItemTypes.php:150
 msgid "Description"
 msgstr "Opis"
@@ -169,7 +170,7 @@ msgstr "Zasięg"
 msgid ""
 "The spatial or temporal topic of the resource, the spatial applicability of "
 "the resource, or the jurisdiction under which the resource is relevant"
-msgstr ""
+msgstr "Temat przestrzenny lub czasowy zasobu, przestrzenne zastosowanie zasobu lub jurysdykcja, w której zasób jest istotny"
 
 #. Dublin Core: Rights element name
 msgid "Rights"
@@ -177,7 +178,7 @@ msgstr "Prawa"
 
 #. Dublin Core: Rights element description
 msgid "Information about rights held in and over the resource"
-msgstr ""
+msgstr "Informacje o prawach do zasobu oraz prawach związanych z zasobem"
 
 #. Item Type Metadata
 msgid "Item Type Metadata"
@@ -352,31 +353,58 @@ msgid ""
 "links into the preferred display order."
 msgstr "Zaznacz łącza do wyświetlenia ich w głównym menu nawigacyjnym. Wskaż myszą i przeciągnij łącza by ułożyć je w preferowanym porządku."
 
-#: admin/themes/default/appearance/edit-navigation.php:20
+#: admin/themes/default/appearance/edit-navigation.php:21
 msgid "Add a Link to the Navigation"
 msgstr "Dodaj łącze do nawigacji"
 
-#: admin/themes/default/appearance/edit-navigation.php:22
-#: admin/themes/default/appearance/edit-navigation.php:42
+#: admin/themes/default/appearance/edit-navigation.php:23
+msgid "New Link Added. Total links: "
+msgstr "Nowy link dodany. Łączna liczba linków:"
+
+#: admin/themes/default/appearance/edit-navigation.php:24
+#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:46
+#: admin/themes/default/settings/edit-navigation-link.php:43
 #: admin/themes/default/users/api-keys.php:42
-#: application/forms/Navigation.php:134
 msgid "Label"
 msgstr "Etykieta"
 
-#: admin/themes/default/appearance/edit-navigation.php:24
-#: admin/themes/default/appearance/edit-navigation.php:43
-#: application/forms/Navigation.php:135
+#. /label>
+#. <div class="inputs">
+#. <input name="whatever" type="text" />
+#. <ul class="errors">
+#. <li>Here's your error</li>
+#. </ul>
+#. </div>
+#. <p class="explanation">Here's the explanation</p>
+#. </div>
+#. <div>
+#. <input type="submit" />
+#. </div>
+#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:29
+#: application/forms/Install.php:30 application/libraries/Omeka/Form.php:83
+msgid "required field"
+msgstr "pole wymagane"
+
+#: admin/themes/default/appearance/edit-navigation.php:27
+#: admin/themes/default/appearance/edit-navigation.php:47
+#: admin/themes/default/settings/edit-navigation-link.php:44
 msgid "URL"
 msgstr "Odnośnik internetowy"
 
-#: admin/themes/default/appearance/edit-navigation.php:26
+#: admin/themes/default/appearance/edit-navigation.php:29
+msgid "URI"
+msgstr "URI"
+
+#: admin/themes/default/appearance/edit-navigation.php:30
 msgid "Add Link"
 msgstr "Dodaj odnośnik"
 
-#: admin/themes/default/appearance/edit-navigation.php:32
+#: admin/themes/default/appearance/edit-navigation.php:36
 #: admin/themes/default/appearance/edit-settings.php:21
 #: admin/themes/default/collections/edit.php:22
-#: admin/themes/default/element-sets/edit.php:41
+#: admin/themes/default/element-sets/edit.php:45
 #: admin/themes/default/files/edit.php:35
 #: admin/themes/default/item-types/edit.php:18
 #: admin/themes/default/items/batch-edit-all.php:41
@@ -384,22 +412,22 @@ msgstr "Dodaj odnośnik"
 #: admin/themes/default/items/edit.php:19
 #: admin/themes/default/plugins/config.php:14
 #: admin/themes/default/settings/edit-api.php:84
-#: admin/themes/default/settings/edit-item-type-elements.php:39
+#: admin/themes/default/settings/edit-item-type-elements.php:46
 #: admin/themes/default/settings/edit-search.php:52
 #: admin/themes/default/settings/edit-security.php:15
 #: admin/themes/default/settings/edit-settings.php:15
 #: admin/themes/default/themes/config.php:16
-#: admin/themes/default/users/edit.php:21
+#: admin/themes/default/users/edit.php:20
 #: application/libraries/Omeka/Form/Decorator/SavePanelAction.php:66
 msgid "Save Changes"
 msgstr "Zapisz zmiany"
 
-#: admin/themes/default/appearance/edit-navigation.php:36
+#: admin/themes/default/appearance/edit-navigation.php:40
 #: admin/themes/default/appearance/reset-navigation-confirm.php:2
 msgid "Reset Navigation"
 msgstr "Resetuj nawigację"
 
-#: admin/themes/default/appearance/edit-navigation.php:44
+#: admin/themes/default/appearance/edit-navigation.php:48
 #: admin/themes/default/collections/edit.php:23
 #: admin/themes/default/collections/show.php:34
 #: admin/themes/default/files/show.php:28
@@ -409,7 +437,7 @@ msgstr "Resetuj nawigację"
 msgid "View Public Page"
 msgstr "Podgląd strony"
 
-#: admin/themes/default/appearance/edit-navigation.php:45
+#: admin/themes/default/appearance/edit-navigation.php:49
 #: admin/themes/default/collections/edit.php:25
 #: admin/themes/default/collections/show.php:36
 #: admin/themes/default/element-sets/browse.php:30
@@ -419,13 +447,12 @@ msgstr "Podgląd strony"
 #: admin/themes/default/item-types/show.php:54
 #: admin/themes/default/items/batch-edit.php:48
 #: admin/themes/default/items/browse.php:33
-#: admin/themes/default/items/browse.php:101
-#: admin/themes/default/items/browse.php:146
+#: admin/themes/default/items/browse.php:103
+#: admin/themes/default/items/browse.php:148
 #: admin/themes/default/items/edit.php:22
 #: admin/themes/default/items/show.php:47
-#: admin/themes/default/settings/edit-item-type-elements.php:23
 #: admin/themes/default/users/browse.php:70
-#: admin/themes/default/users/edit.php:26
+#: admin/themes/default/users/edit.php:25
 #: application/libraries/Omeka/Form/Decorator/SavePanelAction.php:76
 msgid "Delete"
 msgstr "Usuń"
@@ -440,12 +467,12 @@ msgstr "Jesteś pewien?"
 msgid ""
 "All customizations will be lost. Order and labels will revert to Omeka "
 "defaults. Custom links will be lost."
-msgstr ""
+msgstr "Wszystkie dostosowania zostaną utracone. Kolejność i etykiety powrócą do ustawień domyślnych Omeka. Niestandardowe linki zostaną usunięte."
 
 #: admin/themes/default/collections/add.php:2
 #: admin/themes/default/collections/browse.php:12
-#: admin/themes/default/collections/browse.php:91
-#: admin/themes/default/collections/browse.php:101
+#: admin/themes/default/collections/browse.php:90
+#: admin/themes/default/collections/browse.php:100
 msgid "Add a Collection"
 msgstr "Stwórz kolekcję"
 
@@ -465,14 +492,12 @@ msgid "Public"
 msgstr "Widoczna"
 
 #: admin/themes/default/collections/add.php:19
-#: admin/themes/default/collections/browse.php:54
-#: admin/themes/default/collections/browse.php:55
+#: admin/themes/default/collections/browse.php:58
 #: admin/themes/default/collections/edit.php:37
 #: admin/themes/default/collections/show.php:42
 #: admin/themes/default/items/add.php:25
 #: admin/themes/default/items/batch-edit-common.php:24
-#: admin/themes/default/items/browse.php:82
-#: admin/themes/default/items/browse.php:83
+#: admin/themes/default/items/browse.php:85
 #: admin/themes/default/items/edit.php:36
 #: admin/themes/default/items/quick-filters.php:6
 #: admin/themes/default/items/show.php:53
@@ -503,18 +528,29 @@ msgstr "Przeglądaj kolekcje"
 msgid "(%s total)"
 msgstr "(ogółem %s)"
 
+#: admin/themes/default/collections/browse.php:9
+#: admin/themes/default/item-types/browse.php:12
+#: admin/themes/default/items/browse.php:15
+#: admin/themes/default/search/index.php:8
+#: admin/themes/default/users/browse.php:45
+#: application/views/scripts/collections/browse.php:7
+#: application/views/scripts/items/browse.php:14
+#: application/views/scripts/search/index.php:9
+msgid "Top pagination"
+msgstr "Paginacja u góry"
+
 #: admin/themes/default/collections/browse.php:17
 #, php-format
 msgid "%s%d item%s has no collection."
 msgid_plural "%s%d items%s aren't in a collection."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%s%d publikacji %s nie ma kolekcji."
+msgstr[1] "%s%d publikacji %s nie ma kolekcji."
+msgstr[2] "%s%d publikacji %s nie ma kolekcji."
+msgstr[3] "%s%d publikacji %s nie ma kolekcji."
 
 #: admin/themes/default/collections/browse.php:20
 msgid "All items are in a collection."
-msgstr ""
+msgstr "Wszystkie publikacje znajdują się w kolekcji."
 
 #: admin/themes/default/collections/browse.php:32
 #: admin/themes/default/collections/show.php:51
@@ -523,7 +559,7 @@ msgid "Contributors"
 msgstr "Współtwórcy"
 
 #: admin/themes/default/collections/browse.php:33
-#: admin/themes/default/files/show.php:66
+#: admin/themes/default/files/show.php:78
 #: admin/themes/default/items/browse.php:49
 #: application/views/scripts/collections/browse.php:11
 #: application/views/scripts/items/browse.php:21
@@ -537,11 +573,12 @@ msgid "Total Number of Items"
 msgstr "Liczba publikacji"
 
 #: admin/themes/default/collections/browse.php:59
-#: admin/themes/default/items/browse.php:87
-msgid "(Private)"
-msgstr "(Prywatny)"
+#: admin/themes/default/items/browse.php:88
+#: admin/themes/default/items/quick-filters.php:5
+msgid "Private"
+msgstr "Niewidoczne"
 
-#: admin/themes/default/collections/browse.php:65
+#: admin/themes/default/collections/browse.php:64
 #: admin/themes/default/collections/show.php:32
 #: admin/themes/default/element-sets/browse.php:28
 #: admin/themes/default/error/404.php:24 admin/themes/default/error/404.php:45
@@ -550,31 +587,41 @@ msgstr "(Prywatny)"
 #: admin/themes/default/item-types/browse.php:40
 #: admin/themes/default/item-types/show.php:51
 #: admin/themes/default/items/browse.php:30
-#: admin/themes/default/items/browse.php:94
-#: admin/themes/default/items/browse.php:143
-#: admin/themes/default/items/files-form.php:12
+#: admin/themes/default/items/browse.php:96
+#: admin/themes/default/items/browse.php:145
+#: admin/themes/default/items/files-form.php:14
 #: admin/themes/default/items/show.php:43
 #: admin/themes/default/users/browse.php:67
 msgid "Edit"
 msgstr "Modyfikuj"
 
-#: admin/themes/default/collections/browse.php:74
+#: admin/themes/default/collections/browse.php:73
 msgid "No contributors"
 msgstr "Brak współautorów."
 
-#: admin/themes/default/collections/browse.php:95
+#: admin/themes/default/collections/browse.php:88
+#: admin/themes/default/item-types/browse.php:57
+#: admin/themes/default/items/browse.php:154
+#: admin/themes/default/search/index.php:36
+#: application/views/scripts/collections/browse.php:49
+#: application/views/scripts/items/browse.php:57
+#: application/views/scripts/search/index.php:37
+msgid "Bottom pagination"
+msgstr "Paginacja dolna"
+
+#: admin/themes/default/collections/browse.php:94
 msgid "There are no collections on this page."
 msgstr "Na tej stronie nie ma kolekcji."
 
-#: admin/themes/default/collections/browse.php:95
+#: admin/themes/default/collections/browse.php:94
 msgid "View All Collections"
 msgstr "Wyświetl wszystkie kolekcje"
 
-#: admin/themes/default/collections/browse.php:98
+#: admin/themes/default/collections/browse.php:97
 msgid "You have no collections."
 msgstr "Nie posiadasz żadnej kolekcji."
 
-#: admin/themes/default/collections/browse.php:100
+#: admin/themes/default/collections/browse.php:99
 msgid "Get started by adding your first collection."
 msgstr "Rozpocznij dodając pierwszą publikację."
 
@@ -594,7 +641,7 @@ msgstr "Modyfikuj kolekcję nr %s"
 #: admin/themes/default/collections/show.php:8
 #, php-format
 msgid "Collection #%s"
-msgstr ""
+msgstr "Kolekcja #%s"
 
 #: admin/themes/default/collections/show.php:18
 #: admin/themes/default/item-types/show.php:30
@@ -623,8 +670,8 @@ msgid "No contributors."
 msgstr "Brak współautorów."
 
 #: admin/themes/default/collections/show.php:62
-#: admin/themes/default/files/show.php:93
-#: admin/themes/default/items/browse.php:161
+#: admin/themes/default/files/show.php:105
+#: admin/themes/default/items/browse.php:163
 #: admin/themes/default/items/show.php:88
 #: application/views/scripts/items/browse.php:60
 #: application/views/scripts/items/show.php:41
@@ -680,7 +727,7 @@ msgid "Item Types"
 msgstr "Typy publikacji"
 
 #: admin/themes/default/common/content-nav.php:22
-#: admin/themes/default/items/browse.php:118
+#: admin/themes/default/items/browse.php:120
 #: admin/themes/default/items/show.php:65
 #: application/views/scripts/items/browse.php:46
 #: application/views/scripts/items/show.php:29
@@ -708,7 +755,7 @@ msgstr "Forum"
 
 #: admin/themes/default/common/footer.php:12
 msgid "Back to top"
-msgstr ""
+msgstr "Powrót do góry"
 
 #: admin/themes/default/common/footer.php:16
 #: admin/themes/default/common/login-footer.php:8
@@ -739,7 +786,7 @@ msgstr "Użytkownicy"
 msgid "Omeka Admin"
 msgstr "Administrator"
 
-#: admin/themes/default/common/header.php:36
+#: admin/themes/default/common/header.php:38
 #: application/views/scripts/common/header.php:38
 msgid "Skip to main content"
 msgstr "Przeskocz do głównej zawartości"
@@ -795,7 +842,7 @@ msgstr "Klucze API"
 
 #: admin/themes/default/element-sets/browse.php:17
 #: admin/themes/default/tags/browse.php:50
-#: admin/themes/default/tags/browse.php:68
+#: admin/themes/default/tags/browse.php:65
 #: admin/themes/default/users/browse.php:13
 #: application/forms/ItemTypes.php:141
 msgid "Name"
@@ -809,9 +856,22 @@ msgstr "Edytuj zestaw atrybutu"
 msgid ""
 "Click and drag the elements into the preferred display order. Click the "
 "right arrows to add customized comments to element descriptions."
-msgstr ""
+msgstr "Kliknij i przeciągnij elementy, aby ustawić preferowaną kolejność wyświetlania. Kliknij strzałki w prawo, aby dodać spersonalizowane komentarze do opisów elementów."
+
+#: admin/themes/default/element-sets/edit.php:25
+#: admin/themes/default/item-types/form.php:39
+#: admin/themes/default/items/files-form.php:9
+#: admin/themes/default/settings/edit-navigation-link.php:28
+msgid "Move"
+msgstr "Przenieś"
 
 #: admin/themes/default/element-sets/edit.php:29
+#: admin/themes/default/item-types/form.php:42
+msgid "Show"
+msgstr "Pokaż"
+
+#: admin/themes/default/element-sets/edit.php:29
+#: admin/themes/default/element-sets/edit.php:33
 msgid "Comment"
 msgstr "Komentarz"
 
@@ -881,6 +941,15 @@ msgstr "Musisz użyć innej metody dostępu do tej strony. Jeśli ten błąd poj
 msgid "Edit File #%s"
 msgstr "Modyfikuj plik nr %s"
 
+#: admin/themes/default/files/edit.php:41
+#: admin/themes/default/files/show.php:44
+msgid "Alt Text"
+msgstr "Tekst alternatywny"
+
+#: admin/themes/default/files/edit.php:43
+msgid "Provide a brief description of visual files to screen reader users."
+msgstr "Podaj krótki opis plików wizualnych dla użytkowników czytników ekranu."
+
 #: admin/themes/default/files/show.php:9
 #: application/views/scripts/files/show.php:9
 #, php-format
@@ -888,85 +957,85 @@ msgid "File #%s"
 msgstr "Plik nr %s"
 
 #: admin/themes/default/files/show.php:35
-#: application/libraries/globals.php:409
+#: application/libraries/globals.php:418
 #: application/views/scripts/files/show.php:22
 msgid "Item"
 msgstr "Publikacja"
 
-#: admin/themes/default/files/show.php:40
+#: admin/themes/default/files/show.php:52
 msgid "Direct Links"
 msgstr "Linki bezpośrednie"
 
-#: admin/themes/default/files/show.php:42
+#: admin/themes/default/files/show.php:54
 msgid "Original"
 msgstr "Oryginał"
 
-#: admin/themes/default/files/show.php:44
+#: admin/themes/default/files/show.php:56
 msgid "Fullsize"
 msgstr "Pełna wielkość"
 
-#: admin/themes/default/files/show.php:45
+#: admin/themes/default/files/show.php:57
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: admin/themes/default/files/show.php:46
+#: admin/themes/default/files/show.php:58
 msgid "Square Thumbnail"
 msgstr "Miniatura kwadratowa"
 
-#: admin/themes/default/files/show.php:52
+#: admin/themes/default/files/show.php:64
 #: application/views/scripts/files/show.php:27
 msgid "Format Metadata"
 msgstr "Format metadanych"
 
-#: admin/themes/default/files/show.php:54
+#: admin/themes/default/files/show.php:66
 msgid "Filename"
 msgstr "Nazwa pliku"
 
-#: admin/themes/default/files/show.php:56
+#: admin/themes/default/files/show.php:68
 #: application/views/scripts/files/show.php:29
 msgid "Original Filename"
 msgstr "Oryginalna nazwa pliku"
 
-#: admin/themes/default/files/show.php:58
+#: admin/themes/default/files/show.php:70
 #: application/views/scripts/files/show.php:34
 msgid "File Size"
 msgstr "Rozmiar pliku"
 
-#: admin/themes/default/files/show.php:59
+#: admin/themes/default/files/show.php:71
 #: application/views/scripts/files/show.php:35
 #, php-format
 msgid "%s bytes"
 msgstr "%s bajtów"
 
-#: admin/themes/default/files/show.php:64
+#: admin/themes/default/files/show.php:76
 msgid "File History"
 msgstr "Historia pliku"
 
-#: admin/themes/default/files/show.php:68
+#: admin/themes/default/files/show.php:80
 msgid "Date Modified"
 msgstr "Data modyfikacji"
 
-#: admin/themes/default/files/show.php:70
+#: admin/themes/default/files/show.php:82
 #: application/views/scripts/files/show.php:39
 msgid "Authentication"
 msgstr "Uwierzytelnianie"
 
-#: admin/themes/default/files/show.php:76
+#: admin/themes/default/files/show.php:88
 #: application/views/scripts/files/show.php:45
 msgid "Type Metadata"
 msgstr "Typ metadanych"
 
-#: admin/themes/default/files/show.php:78
+#: admin/themes/default/files/show.php:90
 #: application/views/scripts/files/show.php:47
 msgid "Mime Type"
 msgstr "Typ MIME"
 
-#: admin/themes/default/files/show.php:80
+#: admin/themes/default/files/show.php:92
 #: application/views/scripts/files/show.php:51
 msgid "File Type / OS"
 msgstr "Typ pliku / System"
 
-#: admin/themes/default/files/show.php:87
+#: admin/themes/default/files/show.php:99
 msgid "Embedded Metadata"
 msgstr "Metadane wbudowane"
 
@@ -1023,19 +1092,35 @@ msgstr "Nowa wersja Omeki jest dostępna do pobrania."
 msgid "Upgrade to %s"
 msgstr "Aktualizuj do %s"
 
-#: admin/themes/default/item-types/add-existing-element.php:22
-#: admin/themes/default/item-types/add-new-element.php:15
-#: admin/themes/default/item-types/form.php:43
+#: admin/themes/default/item-types/add-existing-element.php:25
+#: admin/themes/default/item-types/add-new-element.php:12
+#: admin/themes/default/item-types/form.php:45
+#: admin/themes/default/items/tag-form.php:22
+#: admin/themes/default/settings/edit-item-type-elements.php:24
+#: admin/themes/default/settings/edit-navigation-link.php:38
+msgid "Undo"
+msgstr "Cofnij"
+
+#: admin/themes/default/item-types/add-existing-element.php:25
+#: admin/themes/default/item-types/add-existing-element.php:26
+#: admin/themes/default/item-types/add-new-element.php:12
+#: admin/themes/default/item-types/add-new-element.php:13
+#: admin/themes/default/item-types/form.php:44
+#: admin/themes/default/item-types/form.php:45
 #: admin/themes/default/items/tag-form.php:23
+#: admin/themes/default/settings/edit-item-type-elements.php:24
+#: admin/themes/default/settings/edit-item-type-elements.php:25
+#: admin/themes/default/settings/edit-navigation-link.php:38
+#: admin/themes/default/settings/edit-navigation-link.php:39
 #: application/views/helpers/ElementInput.php:124
 msgid "Remove"
 msgstr "Usuń"
 
-#: admin/themes/default/item-types/add-new-element.php:6
+#: admin/themes/default/item-types/add-new-element.php:7
 msgid "Element Name"
 msgstr "Nazwa atrybutu"
 
-#: admin/themes/default/item-types/add-new-element.php:22
+#: admin/themes/default/item-types/add-new-element.php:26
 msgid "Element Description"
 msgstr "Opis elementu"
 
@@ -1057,14 +1142,14 @@ msgstr "Utwórz typ publikacji"
 #, php-format
 msgid "%s%d item%s has no type."
 msgid_plural "%s%d items%s have no type."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%s%d publikacja %s nie ma typu."
+msgstr[1] "%s%d publikacji %s nie ma typu."
+msgstr[2] "%s%d publikacji %s nie ma typu."
+msgstr[3] "%s%d publikacji %s nie ma typu."
 
 #: admin/themes/default/item-types/browse.php:19
 msgid "All items have a type."
-msgstr ""
+msgstr "Wszystkie publikacje mają typ."
 
 #: admin/themes/default/item-types/browse.php:28
 msgid "Type Name"
@@ -1083,35 +1168,25 @@ msgstr "Modyfikuj typ publikacji nr %s"
 msgid "Item Type Information"
 msgstr "Informacja o typie publikacji"
 
-#: admin/themes/default/item-types/form.php:15
-#: admin/themes/default/users/add.php:7
-#: admin/themes/default/users/change-password.php:15
-#: admin/themes/default/users/edit.php:15
-#: install/views/scripts/index/index.phtml:14
-msgid "required field"
-msgstr "pole wymagane"
-
-#: admin/themes/default/item-types/form.php:25
+#: admin/themes/default/item-types/form.php:24
 #: admin/themes/default/item-types/show.php:16
 msgid "Elements"
 msgstr "Atrybuty"
 
-#: admin/themes/default/item-types/form.php:42
-#: admin/themes/default/items/tag-form.php:22
-#: admin/themes/default/settings/edit-item-type-elements.php:22
-msgid "Undo"
-msgstr "Cofnij"
-
-#: admin/themes/default/item-types/form.php:80
-#: admin/themes/default/item-types/form.php:87
+#: admin/themes/default/item-types/form.php:83
+#: admin/themes/default/item-types/form.php:91
 msgid "Add Element"
 msgstr "Dodaj atrybut"
 
-#: admin/themes/default/item-types/form.php:84
+#: admin/themes/default/item-types/form.php:86
+msgid "New element added. Total Elements: "
+msgstr "Nowy element dodany. Łączna liczba elementów:"
+
+#: admin/themes/default/item-types/form.php:88
 msgid "Existing"
 msgstr "Istniejący"
 
-#: admin/themes/default/item-types/form.php:85
+#: admin/themes/default/item-types/form.php:89
 msgid "New"
 msgstr "Nowy"
 
@@ -1130,8 +1205,8 @@ msgstr "Brak ostatnio dodanych publikacji."
 
 #: admin/themes/default/items/add.php:2
 #: admin/themes/default/items/browse.php:17
-#: admin/themes/default/items/browse.php:154
-#: admin/themes/default/items/browse.php:181
+#: admin/themes/default/items/browse.php:156
+#: admin/themes/default/items/browse.php:183
 msgid "Add an Item"
 msgstr "Dodaj publikację"
 
@@ -1141,31 +1216,31 @@ msgstr "Dodaj"
 
 #: admin/themes/default/items/add.php:32
 #: admin/themes/default/items/batch-edit-common.php:48
-#: admin/themes/default/items/browse.php:114
+#: admin/themes/default/items/browse.php:116
 #: admin/themes/default/items/edit.php:43
 #: admin/themes/default/items/show.php:57
-#: application/libraries/globals.php:411
+#: application/libraries/globals.php:420
 #: application/views/scripts/items/show.php:21
 msgid "Collection"
 msgstr "Kolekcja"
 
 #: admin/themes/default/items/batch-delete-all.php:2
 msgid "Batch Delete All Searched Items"
-msgstr ""
+msgstr "Masowe usuwanie wszystkich wyszukanych publikacji"
 
 #: admin/themes/default/items/batch-delete-all.php:18
 #, php-format
 msgid "All %d items matching the search filters above will be deleted."
-msgstr ""
+msgstr "Wszystkie %d publikacje spełniające powyższe filtry wyszukiwania zostaną usunięte."
 
 #: admin/themes/default/items/batch-delete-all.php:20
 #, php-format
 msgid "All %d items will be deleted."
-msgstr ""
+msgstr "Wszystkie %d publikacje zostaną usunięte."
 
 #: admin/themes/default/items/batch-delete-all.php:25
 msgid "Deletions will be processed in the background item by item."
-msgstr ""
+msgstr "Usuwanie będzie przetwarzane w tle, rekord po rekordzie."
 
 #: admin/themes/default/items/batch-delete-all.php:36
 #: admin/themes/default/items/batch-delete.php:47
@@ -1188,22 +1263,22 @@ msgstr "Zaznaczone publikacje zostaną usunięte. "
 
 #: admin/themes/default/items/batch-edit-all.php:2
 msgid "Batch Edit All Searched Items"
-msgstr ""
+msgstr "Masowa edycja wszystkich wyszukanych publikacji"
 
 #: admin/themes/default/items/batch-edit-all.php:20
 #, php-format
 msgid ""
 "Changes will be applied to all %d items matching the search filters above."
-msgstr ""
+msgstr "Zmiany zostaną zastosowane do wszystkich %d publikacji spełniających powyższe filtry wyszukiwania."
 
 #: admin/themes/default/items/batch-edit-all.php:22
 #, php-format
 msgid "Changes will be applied to all %d items."
-msgstr ""
+msgstr "Zmiany zostaną zastosowane do wszystkich %d publikacji."
 
 #: admin/themes/default/items/batch-edit-all.php:27
 msgid "Changes will be processed in the background item by item."
-msgstr ""
+msgstr "Zmiany będą przetwarzane w tle, rekord po rekordzie."
 
 #: admin/themes/default/items/batch-edit-common.php:2
 msgid "Item Metadata"
@@ -1307,72 +1382,72 @@ msgid "Browse Items"
 msgstr "Przeglądaj publikacje"
 
 #: admin/themes/default/items/browse.php:19
-#: admin/themes/default/items/browse.php:156
+#: admin/themes/default/items/browse.php:158
 #: admin/themes/default/items/search.php:2
-#: application/libraries/globals.php:2460
-#: application/libraries/globals.php:2851
+#: application/libraries/globals.php:2555
+#: application/libraries/globals.php:2951
 #: application/views/scripts/items/search.php:2
 msgid "Search Items"
 msgstr "Szukaj publikacji"
 
 #: admin/themes/default/items/browse.php:25
-#: admin/themes/default/items/browse.php:140
+#: admin/themes/default/items/browse.php:142
 #, php-format
 msgid "Select all %s results"
-msgstr ""
+msgstr "Zaznacz wszystkie %s wyniki"
 
 #: admin/themes/default/items/browse.php:26
-#: admin/themes/default/items/browse.php:141
+#: admin/themes/default/items/browse.php:143
 msgid "items selected"
-msgstr ""
+msgstr "wybrane publikacje"
 
 #: admin/themes/default/items/browse.php:43
 msgid "Select all rows"
-msgstr ""
+msgstr "Zaznacz wszystkie wiersze"
 
 #: admin/themes/default/items/browse.php:64
 #, php-format
 msgid "Select item \"%s\""
-msgstr ""
+msgstr "Wybierz publikację „%s”"
 
-#: admin/themes/default/items/browse.php:119
+#: admin/themes/default/items/browse.php:121
 msgid "No Tags"
 msgstr "Brak etykiet"
 
-#: admin/themes/default/items/browse.php:167
+#: admin/themes/default/items/browse.php:169
 msgid "Details"
 msgstr "Szczegóły"
 
-#: admin/themes/default/items/browse.php:168
+#: admin/themes/default/items/browse.php:170
 msgid "Show Details"
 msgstr "Pokaż szczegóły"
 
-#: admin/themes/default/items/browse.php:169
+#: admin/themes/default/items/browse.php:171
 msgid "Hide Details"
 msgstr "Ukryj szczegóły"
 
-#: admin/themes/default/items/browse.php:178
+#: admin/themes/default/items/browse.php:180
 msgid "You have no items."
 msgstr "Nie ma publikacji."
 
-#: admin/themes/default/items/browse.php:180
+#: admin/themes/default/items/browse.php:182
 msgid "Get started by adding your first item."
 msgstr "Rozpocznij dodając pierwszą publikację."
 
-#: admin/themes/default/items/browse.php:185
+#: admin/themes/default/items/browse.php:187
 #, php-format
 msgid "The query searched 1 item and returned no results."
 msgid_plural "The query searched %s items and returned no results."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Zapytanie przeszukało 1 publikację i nie zwróciło żadnych wyników."
+msgstr[1] "Zapytanie przeszukało %s publikacji i nie zwróciło żadnych wyników."
+msgstr[2] "Zapytanie przeszukało %s publikacji i nie zwróciło żadnych wyników."
+msgstr[3] "Zapytanie przeszukało %s publikacji i nie zwróciło żadnych wyników."
 
-#: admin/themes/default/items/browse.php:186
+#: admin/themes/default/items/browse.php:188
 msgid "refine your search"
 msgstr "doprecyzuj wyszukiwanie"
 
-#: admin/themes/default/items/browse.php:186
+#: admin/themes/default/items/browse.php:188
 #, php-format
 msgid "Would you like to %s?"
 msgstr "Czy chcesz %s?"
@@ -1386,23 +1461,24 @@ msgstr "Modyfikuj publikację nr %s"
 msgid "Click and drag the files into the preferred display order."
 msgstr "Kliknij i przeciągnij pliki by ułożyć je w preferowanym porządku wyświetlania."
 
-#: admin/themes/default/items/files-form.php:13
+#: admin/themes/default/items/files-form.php:15
 msgid "Delete "
 msgstr "Usuń"
 
-#: admin/themes/default/items/files-form.php:22
+#: admin/themes/default/items/files-form.php:24
 msgid "Add New Files"
 msgstr "Dodaj nowe pliki"
 
-#: admin/themes/default/items/files-form.php:24
+#: admin/themes/default/items/files-form.php:26
 #, php-format
 msgid "The maximum file size is %s."
 msgstr "Maksymalny rozmiar pliku to %s. "
 
-#: admin/themes/default/items/files-form.php:27
+#: admin/themes/default/items/files-form.php:29
 msgid "Find a File"
 msgstr "Znajdź plik"
 
+#: admin/themes/default/items/files-form.php:30
 #: admin/themes/default/items/form.php:23
 msgid "Add Another File"
 msgstr "Dodaj kolejny plik"
@@ -1420,10 +1496,6 @@ msgstr "Filtruj"
 msgid "View All"
 msgstr "Wyświetl wszystkie"
 
-#: admin/themes/default/items/quick-filters.php:5
-msgid "Private"
-msgstr "Niewidoczne"
-
 #: admin/themes/default/items/search-form.php:14
 #: application/views/scripts/items/search-form.php:13
 msgid "Search for Keywords"
@@ -1437,10 +1509,11 @@ msgid "Narrow by Specific Fields"
 msgstr "Ogranicz do określonych pól"
 
 #: admin/themes/default/items/search-form.php:30
+#: application/views/helpers/ElementForm.php:91
 #: application/views/scripts/items/search-form.php:25
 #, php-format
 msgid "Number of rows in \"%s\":"
-msgstr ""
+msgstr "Liczba wierszy w \"%s\":"
 
 #: admin/themes/default/items/search-form.php:34
 #: application/views/scripts/items/search-form.php:29
@@ -1460,7 +1533,7 @@ msgstr "Terminy wyszukiwawcze"
 #: admin/themes/default/items/search-form.php:37
 #: application/views/scripts/items/search-form.php:32
 msgid "Search Joiner"
-msgstr ""
+msgstr "Łącznik wyszukiwania"
 
 #: admin/themes/default/items/search-form.php:38
 #: application/views/scripts/items/search-form.php:127
@@ -1471,29 +1544,29 @@ msgstr "Dodaj pole"
 #: application/views/scripts/items/search-form.php:52
 #, php-format
 msgid "Row %s"
-msgstr ""
+msgstr "Wiersz %s"
 
 #: admin/themes/default/items/search-form.php:54
 #: application/views/scripts/items/search-form.php:54
 msgid "Joiner"
-msgstr ""
+msgstr "Łącznik"
 
 #: admin/themes/default/items/search-form.php:64
 #: application/views/helpers/ItemSearchFilters.php:108
 #: application/views/scripts/items/search-form.php:64
 msgid "AND"
-msgstr ""
+msgstr "I"
 
 #: admin/themes/default/items/search-form.php:65
 #: application/views/helpers/ItemSearchFilters.php:106
 #: application/views/scripts/items/search-form.php:65
 msgid "OR"
-msgstr ""
+msgstr "LUB"
 
 #: admin/themes/default/items/search-form.php:71
 #: application/views/scripts/items/search-form.php:71
 msgid "Field"
-msgstr ""
+msgstr "Pole"
 
 #: admin/themes/default/items/search-form.php:98
 #: admin/themes/default/tags/browse.php:50
@@ -1513,7 +1586,7 @@ msgstr "zawiera dokładnie"
 
 #: admin/themes/default/items/search-form.php:101
 msgid "is not exactly"
-msgstr ""
+msgstr "nie jest dokładnie"
 
 #: admin/themes/default/items/search-form.php:102
 #: application/views/scripts/items/search-form.php:101
@@ -1528,25 +1601,25 @@ msgstr "nie jest pusty"
 #: admin/themes/default/items/search-form.php:104
 #: application/views/scripts/items/search-form.php:103
 msgid "starts with"
-msgstr ""
+msgstr "zaczyna się od"
 
 #: admin/themes/default/items/search-form.php:105
 #: application/views/scripts/items/search-form.php:104
 msgid "ends with"
-msgstr ""
+msgstr "kończy się na"
 
 #: admin/themes/default/items/search-form.php:106
 msgid "matches"
-msgstr ""
+msgstr "dopasowania"
 
 #: admin/themes/default/items/search-form.php:107
 msgid "does not match"
-msgstr ""
+msgstr "nie pasuje"
 
 #: admin/themes/default/items/search-form.php:113
 #: application/views/scripts/items/search-form.php:110
 msgid "Terms"
-msgstr ""
+msgstr "Warunki"
 
 #: admin/themes/default/items/search-form.php:126
 #: application/views/scripts/items/search-form.php:33
@@ -1661,7 +1734,7 @@ msgid "Browse Items by Tag"
 msgstr "Przeglądaj publikacje według etykiet"
 
 #: admin/themes/default/items/tags.php:9
-#: admin/themes/default/tags/browse.php:107
+#: admin/themes/default/tags/browse.php:103
 msgid "There are no tags to display. You must first tag some items."
 msgstr "Brak etykiet do wyświetlenia. Dodaj etykiety do publikacji."
 
@@ -1721,7 +1794,7 @@ msgid "Uninstall"
 msgstr "Odinstaluj"
 
 #: admin/themes/default/plugins/browse.php:150
-#: application/forms/Install.php:204
+#: application/forms/Install.php:209
 msgid "Install"
 msgstr "Zainstaluj"
 
@@ -1750,7 +1823,7 @@ msgstr "Czy na pewno chcesz odinstalować %s?"
 msgid ""
 "Warning: data associated with this plugin may be permanently deleted from "
 "the database."
-msgstr ""
+msgstr "Ostrzeżenie: dane powiązane z tą wtyczką mogą zostać trwale usunięte z bazy danych."
 
 #: admin/themes/default/plugins/confirm-uninstall.php:14
 msgid "Yes, I want to uninstall this plugin."
@@ -1761,7 +1834,7 @@ msgid "or"
 msgstr "lub"
 
 #: admin/themes/default/plugins/confirm-uninstall.php:19
-#: admin/themes/default/settings/edit-item-type-elements.php:51
+#: admin/themes/default/settings/edit-item-type-elements.php:59
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -1786,14 +1859,14 @@ msgstr "Włącz lub wyłącz API zaznaczając lub odznaczając pole poniżej."
 
 #: admin/themes/default/settings/edit-api.php:22
 msgid "Filter Element Texts"
-msgstr ""
+msgstr "Filtruj teksty elementów"
 
 #: admin/themes/default/settings/edit-api.php:26
 msgid ""
 "Filter element texts by checking the box below. When checked, the API will "
 "respect the display element and element text filters when outputting element"
 " text representations."
-msgstr ""
+msgstr "Filtruj teksty elementów, zaznaczając poniższe pole. Po zaznaczeniu API będzie uwzględniać filtry wyświetlania elementów oraz tekstów elementów podczas generowania reprezentacji tekstowych elementów."
 
 #: admin/themes/default/settings/edit-api.php:35
 msgid "Results per Page"
@@ -1801,7 +1874,7 @@ msgstr "Wyników na stronę."
 
 #: admin/themes/default/settings/edit-api.php:39
 msgid "Maximum number of API results displayed per page."
-msgstr ""
+msgstr "Maksymalna liczba wyników API wyświetlanych na stronie."
 
 #: admin/themes/default/settings/edit-api.php:45
 #, php-format
@@ -1811,7 +1884,7 @@ msgid ""
 "adding, editing, and deleting content, is protected and requires key "
 "authentication. Each key corresponds to, and has all permissions of, an "
 "existing Omeka user. You can create keys on each user's %sedit page%s."
-msgstr ""
+msgstr "Po włączeniu API aplikacje mogą wyświetlać, przeglądać, dodawać, edytować i usuwać zasoby Twojej strony. Przeglądanie chronionych treści oraz dodawanie, edytowanie i usuwanie treści jest zabezpieczone i wymaga uwierzytelnienia kluczem. Każdy klucz odpowiada istniejącemu użytkownikowi Omeka i posiada wszystkie jego uprawnienia. Możesz tworzyć klucze na %sstronie edycji%s każdego użytkownika."
 
 #: admin/themes/default/settings/edit-item-type-elements.php:12
 msgid "edit a specific item type"
@@ -1821,30 +1894,38 @@ msgstr "Edytuj określony typ przedmiotu"
 #, php-format
 msgid ""
 "Customize the element descriptions below. To re-order the elements, %s."
-msgstr ""
+msgstr "Dostosuj poniższe opisy elementów. Aby zmienić kolejność elementów, %s."
 
-#: admin/themes/default/settings/edit-item-type-elements.php:43
+#: admin/themes/default/settings/edit-item-type-elements.php:50
 msgid "Confirm Delete"
 msgstr "Potwierdź usunięcie"
 
-#: admin/themes/default/settings/edit-item-type-elements.php:44
+#: admin/themes/default/settings/edit-item-type-elements.php:51
 msgid ""
 "Are you sure you want to delete the selected item type elements from the "
 "database? You will lose all text related to the selected elements. This "
 "cannot be undone."
-msgstr ""
+msgstr "Czy na pewno chcesz usunąć wybrane elementy typu publikacji z bazy danych? Utracisz wszystkie teksty powiązane z wybranymi elementami. Operacji tej nie można cofnąć."
 
-#: admin/themes/default/settings/edit-item-type-elements.php:51
+#: admin/themes/default/settings/edit-item-type-elements.php:59
 msgid "Ok"
 msgstr "Ok"
 
+#: admin/themes/default/settings/edit-navigation-link.php:32
+msgid "Enable"
+msgstr "Włącz"
+
+#: admin/themes/default/settings/edit-navigation-link.php:36
+msgid "Show Options"
+msgstr "Pokaż opcje"
+
 #: admin/themes/default/settings/edit-search.php:10
 msgid "Search Query Type"
-msgstr ""
+msgstr "Typ zapytania wyszukiwania"
 
 #: admin/themes/default/settings/edit-search.php:13
 msgid "Select the default query type used for simple search in Omeka."
-msgstr ""
+msgstr "Wybierz domyślny typ zapytania używany do prostego wyszukiwania w Omeka."
 
 #: admin/themes/default/settings/edit-search.php:19
 msgid "Search Record Types"
@@ -1852,7 +1933,7 @@ msgstr "Wyszukaj rodzaje rekordu"
 
 #: admin/themes/default/settings/edit-search.php:23
 msgid "Customize which types of records will be searchable in Omeka."
-msgstr ""
+msgstr "Dostosuj, które typy rekordów będą przeszukiwalne w Omeka."
 
 #: admin/themes/default/settings/edit-search.php:34
 #: admin/themes/default/settings/edit-search.php:53
@@ -1870,7 +1951,7 @@ msgid ""
 " are saved, but there are circumstances when your records are not indexed; "
 "for instance, when updating from an earlier version of Omeka or after you "
 "customize which records will be searchable."
-msgstr ""
+msgstr "Indeksowanie oznacza zbieranie, analizowanie i przechowywanie danych w celu umożliwienia szybkiego i dokładnego wyszukiwania. Omeka automatycznie indeksuje poszczególne rekordy podczas ich zapisywania, jednak zdarzają się sytuacje, gdy rekordy nie są indeksowane; na przykład podczas aktualizacji z wcześniejszej wersji Omeka lub po dostosowaniu, które rekordy mają być przeszukiwalne."
 
 #: admin/themes/default/settings/edit-security.php:23
 msgid "Restore Default Extensions"
@@ -1904,7 +1985,7 @@ msgstr "Modyfikowanie etykiet"
 msgid ""
 "This number counts all records associated with a tag. Filtering \"Record "
 "types\" to \"Items\" will provide links to all items containing the tag."
-msgstr ""
+msgstr "Ta liczba zlicza wszystkie rekordy powiązane z tagiem. Filtrowanie „Rodzaje rekordów” na „Publikacje” zapewni linki do wszystkich publikacji zawierających ten tag."
 
 #: admin/themes/default/tags/browse.php:23
 msgid ""
@@ -1916,11 +1997,11 @@ msgstr "Aby edytować nazwę słowa kluczowego wybierz je, zacznij edytować i z
 msgid ""
 "To delete a tag, click the X. Deleting a tag will not delete the tagged "
 "records."
-msgstr ""
+msgstr "Aby usunąć tag, kliknij X. Usunięcie tagu nie spowoduje usunięcia oznaczonych rekordów."
 
 #: admin/themes/default/tags/browse.php:33
 msgid "Search tags"
-msgstr ""
+msgstr "Szukaj tagów"
 
 #: admin/themes/default/tags/browse.php:38
 #: admin/themes/default/tags/browse.php:39
@@ -1929,19 +2010,19 @@ msgstr "Rodzaje rekordu"
 
 #: admin/themes/default/tags/browse.php:40
 msgid "All"
-msgstr ""
+msgstr "Wszystkie"
 
 #: admin/themes/default/tags/browse.php:52
 msgid "Reset results"
-msgstr ""
+msgstr "Resetuj wyniki"
 
-#: admin/themes/default/tags/browse.php:69
+#: admin/themes/default/tags/browse.php:66
 msgid "Count"
-msgstr ""
+msgstr "Licznik"
 
-#: admin/themes/default/tags/browse.php:70
+#: admin/themes/default/tags/browse.php:67
 msgid "Date created"
-msgstr ""
+msgstr "Data utworzenia"
 
 #: admin/themes/default/themes/browse.php:18
 #: admin/themes/default/themes/browse.php:63
@@ -1969,7 +2050,7 @@ msgid ""
 "ons/themes/\" target=\"_blank\">Omeka Theme Directory</a>, or <a "
 "href=\"http://omeka.org/codex/Theme_Writing_Best_Practices\" "
 "target=\"_blank\">design your own</a>!"
-msgstr ""
+msgstr "Dodaj nowe motywy, pobierając je z <a href=\"http://omeka.org/add-ons/themes/\" target=\"_blank\">Katalogu motywów Omeka</a> lub <a href=\"http://omeka.org/codex/Theme_Writing_Best_Practices\" target=\"_blank\">stwórz własny</a>!"
 
 #: admin/themes/default/themes/browse.php:65
 msgid "Use this theme"
@@ -2042,7 +2123,7 @@ msgstr "Witaj %s. Twoja nazwa użytkownika to %s"
 msgid "Create a Password"
 msgstr "Utwórz hasło"
 
-#: admin/themes/default/users/activate.php:23 application/forms/Install.php:81
+#: admin/themes/default/users/activate.php:23 application/forms/Install.php:86
 #: application/forms/ResetPassword.php:44
 #: application/views/scripts/users/activate.php:20
 msgid "Re-type the Password"
@@ -2052,7 +2133,7 @@ msgstr "Wpisz ponownie hasło"
 msgid "Add New User"
 msgstr "Dodaj użytkownika"
 
-#: admin/themes/default/users/add.php:13
+#: admin/themes/default/users/add.php:12
 msgid "Add User"
 msgstr "Dodaj użytkownika"
 
@@ -2065,14 +2146,14 @@ msgstr "Modyfikuj użytkownika nr %s"
 
 #: admin/themes/default/users/api-keys.php:19
 msgid "New key label"
-msgstr ""
+msgstr "Nowa etykieta klucza"
 
 #: admin/themes/default/users/api-keys.php:23
 msgid ""
 "To create a new API key, enter a label for the key below. For example, "
 "describe for what purpose it will be used. This key will have all your "
 "permissions; treat it as you would your password."
-msgstr ""
+msgstr "Aby utworzyć nowy klucz API, wprowadź poniżej etykietę dla klucza. Na przykład opisz, do jakiego celu będzie używany. Ten klucz będzie miał wszystkie Twoje uprawnienia; traktuj go tak, jak swoje hasło."
 
 #: admin/themes/default/users/api-keys.php:33
 msgid "You have no API keys. Use the form above to create one."
@@ -2097,7 +2178,7 @@ msgstr "Ostatni dostęp."
 
 #: admin/themes/default/users/api-keys.php:46
 msgid "Rescind"
-msgstr ""
+msgstr "Cofnij"
 
 #: admin/themes/default/users/api-keys.php:67
 msgid "Update API Keys"
@@ -2110,7 +2191,7 @@ msgstr "Przeglądaj użytkowników"
 #: admin/themes/default/users/browse.php:16
 #: admin/themes/default/users/browse.php:38
 #: admin/themes/default/users/browse.php:51
-#: admin/themes/default/users/show.php:18 application/forms/Install.php:38
+#: admin/themes/default/users/show.php:17 application/forms/Install.php:43
 #: application/forms/Login.php:29 application/forms/User.php:29
 msgid "Username"
 msgstr "Nazwa użytkownika"
@@ -2118,7 +2199,7 @@ msgstr "Nazwa użytkownika"
 #: admin/themes/default/users/browse.php:19
 #: admin/themes/default/users/browse.php:40
 #: admin/themes/default/users/browse.php:53
-#: admin/themes/default/users/show.php:22 application/forms/Install.php:95
+#: admin/themes/default/users/show.php:21 application/forms/Install.php:100
 #: application/forms/RecoverPassword.php:27 application/forms/User.php:96
 #: application/views/scripts/users/forgot-password.php:14
 msgid "Email"
@@ -2129,15 +2210,14 @@ msgid "Add a User"
 msgstr "Dodaj użytkownika"
 
 #: admin/themes/default/users/browse.php:37
-#: application/views/scripts/search/search-form.php:10
 msgid "Options"
-msgstr ""
+msgstr "Opcje"
 
 #: admin/themes/default/users/browse.php:39
 #: admin/themes/default/users/browse.php:52
-#: admin/themes/default/users/show.php:20 application/forms/User.php:81
+#: admin/themes/default/users/show.php:19 application/forms/User.php:81
 msgid "Display Name"
-msgstr ""
+msgstr "Nazwa wyświetlana"
 
 #: admin/themes/default/users/browse.php:42
 msgid "Search users"
@@ -2151,11 +2231,11 @@ msgstr "Uprawnienia"
 msgid "inactive"
 msgstr "nieaktywny"
 
-#: admin/themes/default/users/change-password.php:20
+#: admin/themes/default/users/change-password.php:19
 msgid "Save Password"
 msgstr "Zapisz hasło"
 
-#: admin/themes/default/users/edit.php:23
+#: admin/themes/default/users/edit.php:22
 msgid "Resend Activation Email"
 msgstr "Wyślij ponownie e-mail aktywacyjny"
 
@@ -2189,7 +2269,7 @@ msgstr "Zaloguj"
 
 #: admin/themes/default/users/login.php:8
 msgid "Go to the public site"
-msgstr ""
+msgstr "Przejdź do strony głównej"
 
 #: admin/themes/default/users/login.php:17
 msgid "(Lost your password?)"
@@ -2200,7 +2280,7 @@ msgstr "(Zapomniałeś hasła?)"
 msgid "User #%s"
 msgstr "Użytkownik nr %s"
 
-#: admin/themes/default/users/show.php:15
+#: admin/themes/default/users/show.php:14
 msgid "Edit this User"
 msgstr "Modyfikuj użytkownika"
 
@@ -2225,11 +2305,11 @@ msgstr "Zaktualizowano ustawienia nawigacji."
 msgid ""
 "The navigation settings were not saved because of missing or invalid values."
 "  All changed values have been restored."
-msgstr ""
+msgstr "Ustawienia nawigacji nie zostały zapisane z powodu brakujących lub nieprawidłowych wartości. Wszystkie zmienione wartości zostały przywrócone."
 
 #: application/controllers/AppearanceController.php:95
 msgid "The navigation settings have been reset."
-msgstr ""
+msgstr "Ustawienia nawigacji zostały zresetowane."
 
 #: application/controllers/CollectionsController.php:59
 #, php-format
@@ -2267,7 +2347,7 @@ msgid ""
 "This will delete the collection \"%s\" and its associated metadata. This "
 "will not delete any items in this collection, but will delete the reference "
 "to this collection in each item."
-msgstr ""
+msgstr "To spowoduje usunięcie kolekcji „%s” oraz powiązanych z nią metadanych. Nie zostaną usunięte żadne publikacje z tej kolekcji, ale zostanie usunięte odniesienie do tej kolekcji w każdej publikacji."
 
 #: application/controllers/CollectionsController.php:93
 #, php-format
@@ -2275,7 +2355,7 @@ msgid ""
 "This will delete the collection #%s and its associated metadata. This will "
 "not delete any items in this collection, but will delete the reference to "
 "this collection in each item."
-msgstr ""
+msgstr "To spowoduje usunięcie kolekcji #%s oraz powiązanych z nią metadanych. Nie zostaną usunięte żadne publikacje z tej kolekcji, ale zostanie usunięte odniesienie do tej kolekcji w każdej publikacji."
 
 #: application/controllers/ElementSetsController.php:21
 msgid ""
@@ -2302,7 +2382,7 @@ msgstr "Znaleziono błędy w formularzu. Proszę spróbować ponownie."
 
 #: application/controllers/ElementSetsController.php:70
 msgid "The element set was successfully changed!"
-msgstr ""
+msgstr "Zestaw elementów został pomyślnie zmieniony!"
 
 #: application/controllers/ErrorController.php:63
 msgid "Page not found."
@@ -2323,22 +2403,22 @@ msgstr "Plik został usunięty."
 #: application/controllers/ItemTypesController.php:28
 #, php-format
 msgid "The item type \"%s\" was successfully added."
-msgstr ""
+msgstr "Typ publikacji „%s” został pomyślnie dodany."
 
 #: application/controllers/ItemTypesController.php:55
 #, php-format
 msgid "The item type \"%s\" was successfully updated."
-msgstr ""
+msgstr "Typ publikacji „%s” został pomyślnie zaktualizowany."
 
-#: application/controllers/ItemTypesController.php:150
+#: application/controllers/ItemTypesController.php:152
 #, php-format
 msgid ""
 "This will delete the \"%s\" item type but will not delete the elements "
 "assigned to the item type. Items that are assigned to this item type will "
 "lose all metadata that is specific to the item type."
-msgstr ""
+msgstr "To spowoduje usunięcie typu publikacji „%s”, ale nie usunie elementów przypisanych do tego typu publikacji. Publikacje przypisane do tego typu utracą wszystkie metadane specyficzne dla tego typu publikacji."
 
-#: application/controllers/ItemTypesController.php:158
+#: application/controllers/ItemTypesController.php:160
 #, php-format
 msgid ""
 "The item type \"%s\" was successfully added!  You may now add elements to "
@@ -2351,12 +2431,12 @@ msgid ""
 "The ImageMagick directory path has not been set. No derivative images will "
 "be created. If you would like Omeka to create derivative images, please set "
 "the path in Settings."
-msgstr ""
+msgstr "Ścieżka do katalogu ImageMagick nie została ustawiona. Nie zostaną utworzone żadne obrazy pochodne. Jeśli chcesz, aby Omeka tworzyła obrazy pochodne, ustaw ścieżkę w Ustawieniach."
 
 #: application/controllers/ItemsController.php:95
 #, php-format
 msgid "The item \"%s\" was successfully added!"
-msgstr ""
+msgstr "Publikacja „%s” została pomyślnie dodana!"
 
 #: application/controllers/ItemsController.php:97
 #, php-format
@@ -2366,46 +2446,46 @@ msgstr "Publikacja nr %s została "
 #: application/controllers/ItemsController.php:105
 #, php-format
 msgid "The item \"%s\" was successfully changed!"
-msgstr ""
+msgstr "Publikacja „%s” została pomyślnie zmieniona!"
 
 #: application/controllers/ItemsController.php:107
 #, php-format
 msgid "The item #%s was successfully changed!"
-msgstr ""
+msgstr "Publikacja #%s została pomyślnie zmieniona!"
 
 #: application/controllers/ItemsController.php:115
 #, php-format
 msgid "The item \"%s\" was successfully deleted!"
-msgstr ""
+msgstr "Publikacja \"%s\" została pomyślnie usunięta!"
 
 #: application/controllers/ItemsController.php:117
 #, php-format
 msgid "The item #%s was successfully deleted!"
-msgstr ""
+msgstr "Publikacja #%s została pomyślnie usunięta!"
 
 #: application/controllers/ItemsController.php:125
 #, php-format
 msgid ""
 "This will delete the item \"%s\" and its associated metadata. It will also "
 "delete all files and file metadata associated with this item."
-msgstr ""
+msgstr "To spowoduje usunięcie publikacji „%s” oraz powiązanych z nią metadanych. Zostaną również usunięte wszystkie pliki i metadane plików powiązane z tą publikacją."
 
 #: application/controllers/ItemsController.php:129
 #, php-format
 msgid ""
 "This will delete the item #%s and its associated metadata. It will also "
 "delete all files and file metadata associated with this item."
-msgstr ""
+msgstr "To usunie publikację #%s oraz jej powiązane metadane. Zostaną również usunięte wszystkie pliki oraz metadane plików powiązane z tą publikacją."
 
 #: application/controllers/ItemsController.php:235
 #: application/controllers/ItemsController.php:368
 #: application/controllers/ItemsController.php:434
 msgid "No item to batch edit."
-msgstr ""
+msgstr "Brak publikacji do masowej edycji."
 
 #: application/controllers/ItemsController.php:242
 msgid "The deletion of all items is forbidden."
-msgstr ""
+msgstr "Usuwanie wszystkich publikacji jest zabronione."
 
 #: application/controllers/ItemsController.php:259
 msgid "You must choose some items to batch edit."
@@ -2443,15 +2523,15 @@ msgstr "Publikacje zostały zmienione"
 
 #: application/controllers/ItemsController.php:426
 msgid "The items are checked and deleted one by one in the background."
-msgstr ""
+msgstr "Publikacje są sprawdzane i usuwane pojedynczo w tle."
 
 #: application/controllers/ItemsController.php:428
 msgid "The items are checked and changed one by one in the background."
-msgstr ""
+msgstr "Publikacje są sprawdzane i zmieniane pojedynczo w tle."
 
 #: application/controllers/ItemsController.php:430
 msgid "Check logs for success and errors."
-msgstr ""
+msgstr "Sprawdź logi pod kątem sukcesów i błędów."
 
 #: application/controllers/PluginsController.php:48
 #, php-format
@@ -2558,13 +2638,13 @@ msgstr "Zaktualizowano ustawienia bezpieczeństwa."
 msgid ""
 "You have changed which records are searchable in Omeka. Please re-index the "
 "records using the form below."
-msgstr ""
+msgstr "Zmieniłeś, które rekordy są przeszukiwalne w Omeka. Proszę ponownie zindeksować rekordy, korzystając z poniższego formularza."
 
 #: application/controllers/SettingsController.php:130
 msgid ""
 "Indexing records. This may take a while. You may continue administering your"
 " site."
-msgstr ""
+msgstr "Indeksowanie rekordów. To może potrwać chwilę. Możesz kontynuować zarządzanie swoją stroną."
 
 #: application/controllers/SettingsController.php:165
 msgid "The item type elements were successfully changed!"
@@ -2576,7 +2656,7 @@ msgstr "Zmiana konfiguracji API zakończona powodzeniem."
 
 #: application/controllers/SettingsController.php:215
 msgid "The ImageMagick directory path works."
-msgstr ""
+msgstr "Ścieżka do katalogu ImageMagick działa."
 
 #: application/controllers/SettingsController.php:216
 msgid "The ImageMagick directory path does not work."
@@ -2588,7 +2668,7 @@ msgstr "Podano niepoprawny tagType"
 
 #: application/controllers/TagsController.php:108
 msgid "Error occurred."
-msgstr ""
+msgstr "Wystąpił błąd."
 
 #: application/controllers/ThemesController.php:32
 msgid "Invalid form submission."
@@ -2611,16 +2691,24 @@ msgstr "Szablon został pomyślnie zmodyfikowany."
 msgid "The theme settings were successfully saved!"
 msgstr "Ustawienia szablonu zostały pomyślnie zapisane!"
 
-#: application/controllers/UpgradeController.php:53
+#: application/controllers/UpgradeController.php:51
 msgid "SQL error in migration: "
 msgstr "Błąd SQL podczas migracji: "
 
-#: application/controllers/UpgradeController.php:66
+#: application/controllers/UpgradeController.php:65
 #, php-format
 msgid ""
 "Omeka requires PHP version %1$s or higher, but this server is running PHP "
 "version %2$s. Please update the installed version of PHP and try again."
-msgstr ""
+msgstr "Omeka wymaga wersji PHP %1$s lub nowszej, ale na tym serwerze działa wersja PHP %2$s. Proszę zaktualizować zainstalowaną wersję PHP i spróbować ponownie."
+
+#: application/controllers/UpgradeController.php:72
+#, php-format
+msgid ""
+"Omeka requires MySQL version %1$s or higher, but this server is running "
+"MySQL version %2$s. Please update the installed version of MySQL and try "
+"again."
+msgstr "Omeka wymaga wersji MySQL %1$s lub nowszej, ale na tym serwerze działa wersja MySQL %2$s. Proszę zaktualizować zainstalowaną wersję MySQL i spróbować ponownie."
 
 #: application/controllers/UsersController.php:74
 msgid ""
@@ -2664,7 +2752,7 @@ msgstr "Teraz możesz zalogować się do Omeka."
 #: application/controllers/UsersController.php:237
 #: application/controllers/UsersController.php:288
 msgid "There was an invalid entry on the form. Please try again."
-msgstr ""
+msgstr "W formularzu wystąpił nieprawidłowy wpis. Proszę spróbuj ponownie."
 
 #: application/controllers/UsersController.php:179
 #, php-format
@@ -2712,7 +2800,7 @@ msgid ""
 "%s will be deleted from the system. Items, collections, and tags created by "
 "this user will remain in the system, but will no longer be associated with "
 "this user."
-msgstr ""
+msgstr "%s zostanie usunięty z systemu. Publikacje, kolekcje oraz tagi utworzone przez tego użytkownika pozostaną w systemie, ale nie będą już z nim powiązane."
 
 #: application/controllers/UsersController.php:388
 msgid "Welcome!"
@@ -2723,12 +2811,12 @@ msgstr "Witaj!"
 msgid ""
 "Your account for the %s repository has been created. Please click the "
 "following link to activate your account:"
-msgstr ""
+msgstr "Twoje konto dla repozytorium %s zostało utworzone. Kliknij poniższy link, aby aktywować konto:"
 
 #: application/controllers/UsersController.php:393
 #, php-format
 msgid "Activate your account with the %s repository"
-msgstr ""
+msgstr "Aktywuj swoje konto w repozytorium %s"
 
 #: application/controllers/UsersController.php:486
 msgid "Login information incorrect. Please try again."
@@ -2736,16 +2824,16 @@ msgstr "Nieprawidłowe dane logowania. Spróbuj ponownie."
 
 #: application/forms/AppearanceSettings.php:21
 msgid "Use Square Thumbnails"
-msgstr ""
+msgstr "Użyj kwadratowych miniatur"
 
 #: application/forms/AppearanceSettings.php:22
 msgid ""
 "Use square-cropped images by default wherever thumbnails appear in the "
 "public interface."
-msgstr ""
+msgstr "Domyślnie używaj kwadratowo przyciętych obrazów wszędzie tam, gdzie miniatury pojawiają się w interfejsie publicznym."
 
 #: application/forms/AppearanceSettings.php:27
-#: application/forms/Install.php:146
+#: application/forms/Install.php:151
 msgid "Fullsize Image Size"
 msgstr "Rozmiar obrazka"
 
@@ -2754,7 +2842,7 @@ msgid "Maximum fullsize image size constraint (in pixels)."
 msgstr "Maksymalny rozmiar obrazków (w pikselach)."
 
 #: application/forms/AppearanceSettings.php:34
-#: application/forms/Install.php:155
+#: application/forms/Install.php:160
 msgid "Thumbnail Size"
 msgstr "Rozmiar miniaturki"
 
@@ -2763,7 +2851,7 @@ msgid "Maximum thumbnail size constraint (in pixels)."
 msgstr "Maksymalny rozmiar miniaturek (w pikselach)."
 
 #: application/forms/AppearanceSettings.php:41
-#: application/forms/Install.php:164
+#: application/forms/Install.php:169
 msgid "Square Thumbnail Size"
 msgstr "Rozmiar kwadratowej miniaturki"
 
@@ -2779,7 +2867,7 @@ msgstr "Wyniki na stronie (admin)"
 msgid ""
 "Limit the number of results displayed per page in the administrative "
 "interface."
-msgstr ""
+msgstr "Ogranicz liczbę wyników wyświetlanych na stronie w interfejsie administracyjnym."
 
 #: application/forms/AppearanceSettings.php:55
 msgid "Results Per Page (public)"
@@ -2788,49 +2876,60 @@ msgstr "Wyniki na stronie (użytkownicy)"
 #: application/forms/AppearanceSettings.php:56
 msgid ""
 "Limit the number of results displayed per page in the public interface."
-msgstr ""
+msgstr "Ogranicz liczbę wyników wyświetlanych na stronie w interfejsie publicznym."
 
 #: application/forms/AppearanceSettings.php:62
-#: application/forms/Install.php:191
+#: application/forms/Install.php:196
 msgid "Show Empty Elements"
 msgstr "Pokaż puste atrybuty"
 
 #: application/forms/AppearanceSettings.php:63
 msgid "Include empty elements in show pages."
-msgstr ""
+msgstr "Uwzględnij puste elementy na stronach wyświetlania."
 
 #: application/forms/AppearanceSettings.php:68
 msgid "Show Element Set Headings"
-msgstr ""
+msgstr "Pokaż nagłówki zestawu elementów"
 
 #: application/forms/AppearanceSettings.php:69
 msgid "Include element set headings in show pages and in drop-down lists."
-msgstr ""
+msgstr "Uwzględnij nagłówki zestawów elementów na stronach wyświetlania oraz w listach rozwijanych."
 
 #: application/forms/AppearanceSettings.php:74
 msgid "Link to File Metadata"
-msgstr ""
+msgstr "Link do metadanych pliku"
 
 #: application/forms/AppearanceSettings.php:75
 msgid ""
 "Have item files link to the file metadata instead of the file directly."
-msgstr ""
+msgstr "Niech pliki publikacji odsyłają do metadanych pliku zamiast bezpośrednio do pliku."
 
-#: application/forms/AppearanceSettings.php:85
+#: application/forms/AppearanceSettings.php:81
+msgid "File Alt Text Element"
+msgstr "Element tekstu alternatywnego pliku"
+
+#: application/forms/AppearanceSettings.php:82
+msgid ""
+"Default file element to use in describing visual files to screen reader "
+"users via the image tag's alt attribute. This can be overridden using the "
+"file form's \"Alt Text\" field."
+msgstr "Domyślny element pliku używany do opisu plików wizualnych dla użytkowników czytników ekranu za pomocą atrybutu alt tagu obrazu. Można go zastąpić, korzystając z pola „Tekst alternatywny” w formularzu pliku."
+
+#: application/forms/AppearanceSettings.php:95
 msgid "Admin Theme"
-msgstr ""
+msgstr "Motyw administracyjny"
 
-#: application/forms/AppearanceSettings.php:99
+#: application/forms/AppearanceSettings.php:109
 msgid "Derivative Size Constraints"
-msgstr ""
+msgstr "Ograniczenia rozmiaru pochodnej"
 
-#: application/forms/AppearanceSettings.php:107
+#: application/forms/AppearanceSettings.php:117
 msgid "Display Settings"
 msgstr "Wyświetl ustawienia"
 
-#: application/forms/AppearanceSettings.php:115
+#: application/forms/AppearanceSettings.php:125
 msgid "Admin Themes"
-msgstr ""
+msgstr "Motywy administracyjne"
 
 #: application/forms/ChangePassword.php:25
 msgid "Current Password"
@@ -2866,27 +2965,27 @@ msgstr "Nowe hasło musi posiadać co najmniej %min% znaków."
 msgid "Repeat New Password"
 msgstr "Powtórz nowe hasło"
 
-#: application/forms/GeneralSettings.php:22 application/forms/Install.php:102
+#: application/forms/GeneralSettings.php:22 application/forms/Install.php:107
 msgid "Site Title"
 msgstr "Nazwa strony"
 
-#: application/forms/GeneralSettings.php:26 application/forms/Install.php:108
+#: application/forms/GeneralSettings.php:26 application/forms/Install.php:113
 msgid "Site Description"
 msgstr "Opis strony"
 
-#: application/forms/GeneralSettings.php:31 application/forms/Install.php:113
+#: application/forms/GeneralSettings.php:31 application/forms/Install.php:118
 msgid "Administrator Email"
 msgstr "E–mail administratora"
 
-#: application/forms/GeneralSettings.php:37 application/forms/Install.php:120
+#: application/forms/GeneralSettings.php:37 application/forms/Install.php:125
 msgid "Site Copyright Information"
 msgstr "Informacja o prawach autorskich"
 
-#: application/forms/GeneralSettings.php:41 application/forms/Install.php:125
+#: application/forms/GeneralSettings.php:41 application/forms/Install.php:130
 msgid "Site Author Information"
 msgstr "Informacja o autorze strony"
 
-#: application/forms/GeneralSettings.php:45 application/forms/Install.php:130
+#: application/forms/GeneralSettings.php:45 application/forms/Install.php:135
 msgid "Tag Delimiter"
 msgstr "Znak oddzielający etykiety"
 
@@ -2896,80 +2995,80 @@ msgid ""
 "setting. You run the risk of splitting tags that contain the old delimiter."
 msgstr "Etykiety będą oddzielane od siebie tym znakiem (lub ciągiem znaków). Uwaga! Zmiana tego znaku może spowodować niespodziewany efekt – gdy w etykietach nie zostanie uaktualniony znak, to zostaną one połączone razem."
 
-#: application/forms/GeneralSettings.php:59 application/forms/Install.php:199
+#: application/forms/GeneralSettings.php:59 application/forms/Install.php:204
 msgid "ImageMagick Directory Path"
-msgstr ""
+msgstr "Ścieżka katalogu ImageMagick"
 
 #: application/forms/GeneralSettings.php:69
 msgid "General Settings"
-msgstr ""
+msgstr "Ustawienia ogólne"
 
-#: application/forms/Install.php:39
+#: application/forms/Install.php:44
 msgid "must be 30 characters or fewer with no whitespace"
 msgstr "mniej niż 30 znaków bez spacji"
 
-#: application/forms/Install.php:47 application/forms/User.php:46
-#: application/models/User.php:188
+#: application/forms/Install.php:52 application/forms/User.php:46
+#: application/models/User.php:191
 #, php-format
 msgid ""
 "Whitespace is not allowed. Only these special characters may be used: %s"
 msgstr "Specje nie są dozwolone. Tylko te znaki specjalne mogą zostać użyte: %s"
 
-#: application/forms/Install.php:57 application/forms/Login.php:39
+#: application/forms/Install.php:62 application/forms/Login.php:39
 msgid "Password"
 msgstr "Hasło"
 
-#: application/forms/Install.php:58
+#: application/forms/Install.php:63
 msgid "must be at least 6 characters"
 msgstr "musi zawierać co najmniej 6 znaków"
 
-#: application/forms/Install.php:82
+#: application/forms/Install.php:87
 msgid "Confirm your password."
 msgstr "Potwierdź hasło."
 
-#: application/forms/Install.php:131
+#: application/forms/Install.php:136
 msgid "Separate tags using this character or string."
 msgstr "Etykiety będą odzielane od siebie tym znakiem (lub ciągiem znaków)."
 
-#: application/forms/Install.php:147
+#: application/forms/Install.php:152
 msgid "Maximum fullsize image size constraint (in pixels)"
 msgstr "Ograniczenie maksymalnej wielkości pełnowymiarowego obrazu (w pixelach)"
 
-#: application/forms/Install.php:156
+#: application/forms/Install.php:161
 msgid "Maximum thumbnail size constraint (in pixels)"
 msgstr "Ograniczenie maksymalnej wielkości miniatury (w pixelach)"
 
-#: application/forms/Install.php:165
+#: application/forms/Install.php:170
 msgid "Maximum square thumbnail size constraint (in pixels)"
-msgstr ""
+msgstr "Maksymalny rozmiar miniatury kwadratowej (w pikselach)"
 
-#: application/forms/Install.php:173
+#: application/forms/Install.php:178
 msgid "Items Per Page (admin)"
 msgstr "Publikacji na stronę (panel administratora)"
 
-#: application/forms/Install.php:174
+#: application/forms/Install.php:179
 msgid ""
 "Limit the number of items displayed per page in the administrative "
 "interface."
 msgstr "Ogranicz liczbę wyświetlanych na stronie publikacji w interfejsie administracyjnym. "
 
-#: application/forms/Install.php:182
+#: application/forms/Install.php:187
 msgid "Items Per Page (public)"
 msgstr "Publikacji na stronie"
 
-#: application/forms/Install.php:183
+#: application/forms/Install.php:188
 msgid "Limit the number of items displayed per page in the public interface."
 msgstr "Maksymalna liczba publikacji wyświetlanych na stronie."
 
-#: application/forms/Install.php:193
+#: application/forms/Install.php:198
 msgid "Check box to show metadata elements with no text."
 msgstr "Zaznacz to pole, aby wyświetlić elementy metadanych nie zawierające tekstu."
 
-#: application/forms/Install.php:211
+#: application/forms/Install.php:216
 msgid "Default Superuser Account"
 msgstr "Domyślne konto właściciela"
 
-#: application/forms/Install.php:221
+#: application/forms/Install.php:226
 msgid "Site Settings"
 msgstr "Ustawienia strony"
 
@@ -2998,34 +3097,34 @@ msgstr "Hasło nie może być puste."
 msgid "Remember Me?"
 msgstr "Zapamiętaj mnie"
 
-#: application/forms/Navigation.php:157
+#: application/forms/Navigation.php:111
 msgid "[Default]"
 msgstr "[Domyślne]"
 
-#: application/forms/Navigation.php:163
+#: application/forms/Navigation.php:117
 msgid "Select a Homepage"
 msgstr "Wybierz stronę domową"
 
-#: application/forms/Navigation.php:244
+#: application/forms/Navigation.php:198
 msgid "Cannot find parent navigation page."
 msgstr "Nie znaleziono nadrzędnej strony."
 
-#: application/forms/Navigation.php:324
+#: application/forms/Navigation.php:261
 msgid "All navigation links must have URIs."
-msgstr ""
+msgstr "Wszystkie linki nawigacyjne muszą mieć URI."
 
-#: application/forms/Navigation.php:337
+#: application/forms/Navigation.php:274
 msgid "All navigation links must have different URIs."
-msgstr ""
+msgstr "Wszystkie linki nawigacyjne muszą mieć różne URI."
 
-#: application/forms/Navigation.php:343
+#: application/forms/Navigation.php:280
 #, php-format
 msgid "Invalid URI for \"%s\" navigation link:  \"%s\""
-msgstr ""
+msgstr "Nieprawidłowy URI dla linku nawigacyjnego \"%s\": \"%s\""
 
-#: application/forms/Navigation.php:376
+#: application/forms/Navigation.php:313
 msgid "Navigation links that have undeleteable sublinks cannot be deleted."
-msgstr ""
+msgstr "Linki nawigacyjne, które mają podlinki nieusuwalne, nie mogą zostać usunięte."
 
 #: application/forms/RecoverPassword.php:36
 msgid "Email address is required."
@@ -3083,31 +3182,31 @@ msgstr "Lista dozwolonych typów MIME dla wgrywanych plików"
 
 #: application/forms/SecuritySettings.php:51
 msgid "reCAPTCHA Site Key"
-msgstr ""
+msgstr "Klucz witryny reCAPTCHA"
 
 #: application/forms/SecuritySettings.php:52
 #, php-format
 msgid ""
 "Enter site key from %s. Both this and the private key must be filled in to "
 "secure public forms. Keys must be for reCAPTCHA v2."
-msgstr ""
+msgstr "Wprowadź klucz witryny z %s. Zarówno ten, jak i klucz prywatny muszą być wypełnione, aby zabezpieczyć publiczne formularze. Klucze muszą być przeznaczone dla reCAPTCHA v2."
 
 #: application/forms/SecuritySettings.php:59
 msgid "reCAPTCHA Secret Key"
-msgstr ""
+msgstr "Sekretny klucz reCAPTCHA"
 
 #: application/forms/SecuritySettings.php:60
 #, php-format
 msgid ""
 "Enter secret key from %s. Both this and the public key must be filled in to "
 "secure public forms. Keys must be for reCAPTCHA v2."
-msgstr ""
+msgstr "Wprowadź klucz tajny z %s. Zarówno ten, jak i klucz publiczny muszą być wypełnione, aby zabezpieczyć publiczne formularze. Klucze muszą być zgodne z reCAPTCHA v2."
 
 #: application/forms/SecuritySettings.php:67
 msgid ""
 "Check this field if you would like to filter HTML elements or attributes "
 "from form input."
-msgstr ""
+msgstr "Zaznacz to pole, jeśli chcesz filtrować elementy lub atrybuty HTML z danych wprowadzanych w formularzu."
 
 #: application/forms/SecuritySettings.php:68
 msgid "Enable HTML Filtering"
@@ -3127,7 +3226,7 @@ msgstr "Dozwolone atrybuty HTML"
 
 #: application/forms/SecuritySettings.php:82
 msgid "List of allowed HTML attributes in form input"
-msgstr ""
+msgstr "Lista dozwolonych atrybutów HTML w polu formularza"
 
 #: application/forms/SecuritySettings.php:97
 msgid "File Validation"
@@ -3165,7 +3264,7 @@ msgstr "Nazwa użytkownika jest już zajęta."
 msgid "Name as it should be displayed on the site"
 msgstr "Imię wyświetlane na stronie."
 
-#: application/forms/User.php:88 application/models/User.php:168
+#: application/forms/User.php:88 application/models/User.php:171
 msgid "Real Name is required."
 msgstr "Prawdziwe imię jest wymagane."
 
@@ -3184,8 +3283,8 @@ msgstr "Podany adres e–mail jest już wykorzystywany."
 #: application/forms/User.php:130
 msgid ""
 "Roles describe the permissions a user has. See <a "
-"href='http://omeka.org/codex/User_Roles' target='_blank'>documentation</a> "
-"for details."
+"href='https://omeka.org/classic/docs/Admin/Users/' "
+"target='_blank'>documentation</a> for details."
 msgstr ""
 
 #: application/forms/User.php:137
@@ -3195,7 +3294,7 @@ msgstr "Nieaktywni użytkownicy nie mogą się logować na stronie."
 #: application/forms/User.php:139
 #, php-format
 msgid "Activation has been pending since %s."
-msgstr ""
+msgstr "Aktywacja oczekuje od %s."
 
 #: application/forms/User.php:142
 msgid "Active?"
@@ -3204,48 +3303,48 @@ msgstr "Aktywny?"
 #: application/libraries/Omeka/Job/Process/Dispatcher.php:114
 #, php-format
 msgid "The configured PHP path (%s) is invalid."
-msgstr ""
+msgstr "Skonfigurowana ścieżka PHP (%s) jest nieprawidłowa."
 
 #: application/libraries/Omeka/Job/Process/Dispatcher.php:124
 #, php-format
 msgid "The configured PHP path (%s) does not point to a PHP-CLI binary."
-msgstr ""
+msgstr "Skonfigurowana ścieżka PHP (%s) nie wskazuje na plik wykonywalny PHP-CLI."
 
 #: application/libraries/Omeka/Job/Process/Dispatcher.php:126
 #, php-format
 msgid ""
 "The configured PHP path (%s) points to a PHP-CLI binary with an invalid "
 "version (%s)"
-msgstr ""
+msgstr "Skonfigurowana ścieżka PHP (%s) wskazuje na binarkę PHP-CLI z nieprawidłową wersją (%s)"
 
 #: application/libraries/Omeka/Navigation.php:213
 msgid "The page must be normalized and have a valid uid."
-msgstr ""
+msgstr "Strona musi być znormalizowana i posiadać prawidłowy identyfikator uid."
 
 #: application/libraries/Omeka/Navigation.php:225
 msgid ""
 "The parent container must either be the navigation object or a descendant "
 "subpage of the navigation object."
-msgstr ""
+msgstr "Kontener nadrzędny musi być obiektem nawigacji lub podrzędną podstroną tego obiektu nawigacji."
 
 #: application/libraries/Omeka/Navigation/Page/Uri.php:135
 #, php-format
 msgid "Invalid URI for Omeka_Navigation_Page_Uri object: %s"
-msgstr ""
+msgstr "Nieprawidłowy URI dla obiektu Omeka_Navigation_Page_Uri: %s"
 
 #: application/libraries/Omeka/Plugin/Ini.php:63
 #, php-format
 msgid "Path to plugin.ini for \"%s\" is not correct."
 msgstr "Ścieżka do plugin.ini dla \"%s\" jest nieprawidłowa."
 
-#: application/libraries/Omeka/Plugin/Installer.php:76
+#: application/libraries/Omeka/Plugin/Installer.php:78
 #, php-format
 msgid "The \"%s\" plugin must be installed and have newer files to upgrade it."
-msgstr ""
+msgstr "Wtyczka \"%s\" musi być zainstalowana i posiadać nowsze pliki, aby ją zaktualizować."
 
-#: application/libraries/Omeka/Plugin/Installer.php:112
+#: application/libraries/Omeka/Plugin/Installer.php:122
 msgid "Plugin must have a valid directory name before it can be installed."
-msgstr ""
+msgstr "Wtyczka musi mieć prawidłową nazwę katalogu, aby mogła zostać zainstalowana."
 
 #: application/libraries/Omeka/Record/AbstractRecord.php:352
 #, php-format
@@ -3254,97 +3353,101 @@ msgstr "'%s' jest niepoprawną wartością specjalną."
 
 #: application/libraries/Omeka/Record/Iterator.php:51
 msgid "An invalid value was detected during record iteration."
-msgstr ""
+msgstr "Wykryto nieprawidłową wartość podczas iteracji rekordu."
 
-#: application/libraries/globals.php:410
+#: application/libraries/globals.php:419
 msgid "File"
 msgstr "Plik"
 
-#: application/libraries/globals.php:468
+#: application/libraries/globals.php:477
 msgid "Keyword"
 msgstr "Słowo kluczowe"
 
-#: application/libraries/globals.php:469
+#: application/libraries/globals.php:478
 msgid "Boolean"
 msgstr "Boolean"
 
-#: application/libraries/globals.php:470
+#: application/libraries/globals.php:479
 msgid "Exact match"
 msgstr "Dokładne dopasowanie"
 
-#: application/libraries/globals.php:1275
-#: application/libraries/globals.php:1296
+#: application/libraries/globals.php:1295
+#: application/libraries/globals.php:1316
 #, php-format
 msgid "Could not find file %s!"
 msgstr "Nie można znaleźć pliku %s!"
 
-#: application/libraries/globals.php:1312
+#: application/libraries/globals.php:1332
 msgid "No featured collections are available."
 msgstr "Brak polecanych kolekcji"
 
-#: application/libraries/globals.php:1618
+#: application/libraries/globals.php:1638
 msgid "Select Below "
 msgstr "Zaznacz poniżej"
 
-#: application/libraries/globals.php:1661
+#: application/libraries/globals.php:1681
 msgid "Omeka RSS Feed"
 msgstr "Kanał RSS Omeka"
 
-#: application/libraries/globals.php:1662
+#: application/libraries/globals.php:1682
 msgid "Omeka Atom Feed"
 msgstr "Kanał Atom Omeka"
 
-#: application/libraries/globals.php:1981
+#: application/libraries/globals.php:2001
 msgid "Sort ascending"
-msgstr ""
+msgstr "Sortuj rosnąco"
 
-#: application/libraries/globals.php:1991
+#: application/libraries/globals.php:2011
 msgid "Sorting descending"
-msgstr ""
+msgstr "Sortowanie malejąco"
 
-#: application/libraries/globals.php:1995
+#: application/libraries/globals.php:2015
 msgid "Sorting ascending"
-msgstr ""
+msgstr "Sortowanie rosnące"
 
-#: application/libraries/globals.php:2355
+#: application/libraries/globals.php:2376
 msgid "No recent items available."
 msgstr "Brak ostatnio dodanych publikacji."
 
-#: application/libraries/globals.php:2381
+#: application/libraries/globals.php:2476
 msgid "No featured items are available."
 msgstr "Brak polecanych publikacji."
 
-#: application/libraries/globals.php:2442
+#: application/libraries/globals.php:2537
 msgid "View"
 msgstr "Zobacz"
 
-#: application/libraries/globals.php:2504
+#: application/libraries/globals.php:2599
 #: application/models/Table/Collection.php:87
 #: application/views/helpers/ItemSearchFilters.php:49
 msgid "No Collection"
 msgstr "Brak kolekcji"
 
-#: application/libraries/globals.php:2623
+#: application/libraries/globals.php:2718
 msgid "RSS"
 msgstr "RSS"
 
-#: application/libraries/globals.php:2640
+#: application/libraries/globals.php:2735
 msgid "Next Item &rarr;"
 msgstr "Następna &rarr;"
 
-#: application/libraries/globals.php:2660
+#: application/libraries/globals.php:2755
 msgid "&larr; Previous Item"
 msgstr "&larr; Poprzednia"
 
-#: application/libraries/globals.php:2841
+#: application/libraries/globals.php:2896
+msgid "Pagination"
+msgstr "Paginacja"
+
+#: application/libraries/globals.php:2941
 msgid "Browse All"
 msgstr "Przeglądaj wszystkie"
 
-#: application/libraries/globals.php:2846
+#: application/libraries/globals.php:2946
 msgid "Browse by Tag"
 msgstr "Według etykiet"
 
-#: application/libraries/globals.php:3126
+#: application/libraries/globals.php:3226
 msgid "No tags are available."
 msgstr "Brak dostępnych etykiet."
 
@@ -3367,7 +3470,7 @@ msgstr "Nieprawidłowy zestaw atrybutów."
 #: application/models/Element.php:184
 #, php-format
 msgid "An element named \"%s\" already exists for the \"%s\" element set."
-msgstr ""
+msgstr "Element o nazwie „%s” już istnieje w zestawie elementów „%s”."
 
 #: application/models/Element.php:215
 #, php-format
@@ -3394,14 +3497,14 @@ msgstr "Wszystkie części tekstu muszą posiadać typy rekordów."
 msgid "Invalid element ID."
 msgstr "Nieprawidłowe ID elementu."
 
-#: application/models/File.php:237
+#: application/models/File.php:268
 msgid "Cannot get the local path for a stored file."
 msgstr "Nie można uzyskać lokalnej ścieżki dla przechowywanego pliku."
 
-#: application/models/File.php:456
+#: application/models/File.php:487
 #, php-format
 msgid "\"%s\" is not a valid file derivative."
-msgstr ""
+msgstr "\"%s\" nie jest prawidłowym pochodnym plikiem."
 
 #: application/models/Item.php:333
 msgid ""
@@ -3495,66 +3598,66 @@ msgstr "Niepoprawny parametr. Funkcja hasElement wymaga albo obiektu elementu, a
 
 #: application/models/Job/ItemBatchEditAll.php:40
 msgid "Batch Edit All Items: No item matches the specified filters."
-msgstr ""
+msgstr "Masowa edycja wszystkich publikacji: Żaden element nie spełnia określonych filtrów."
 
 #: application/models/Job/ItemBatchEditAll.php:47
 #, php-format
 msgid "Batch Edit: Starting processing 1 item."
 msgid_plural "Batch Edit: Starting processing %d items."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Edycja zbiorcza: Rozpoczęto przetwarzanie 1 publikacji."
+msgstr[1] "Edycja zbiorcza: Rozpoczęto przetwarzanie %d publikacji."
+msgstr[2] "Edycja zbiorcza: Rozpoczęto przetwarzanie %d publikacji."
+msgstr[3] "Edycja zbiorcza: Rozpoczęto przetwarzanie %d publikacji."
 
 #: application/models/Job/ItemBatchEditAll.php:66
 #, php-format
 msgid ""
 "Batch Edit: A total of %d errors occurred during the batch process of %d "
 "items."
-msgstr ""
+msgstr "Edycja zbiorcza: Podczas przetwarzania zbiorczego %d publikacji wystąpiło łącznie %d błędów."
 
 #: application/models/Job/ItemBatchEditAll.php:73
 #, php-format
 msgid "Batch Edit: The item has been processed successfully."
 msgid_plural "Batch Edit: All %d items have been processed successfully."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Edycja zbiorcza: 1 publikacja została pomyślnie przetworzona."
+msgstr[1] "Edycja zbiorcza: %d publikacji zostało pomyślnie przetworzonych."
+msgstr[2] "Edycja zbiorcza: %d publikacji zostało pomyślnie przetworzonych."
+msgstr[3] "Edycja zbiorcza: %d publikacji zostało pomyślnie przetworzonych."
 
 #: application/models/Job/ItemBatchEditAll.php:90
 msgid "Item does not exist: it may have been deleted before processing."
-msgstr ""
+msgstr "Publikacja nie istnieje: mogła zostać usunięta przed przetworzeniem."
 
 #: application/models/Job/ItemBatchEditAll.php:105
 msgid "User is not allowed to delete this item."
-msgstr ""
+msgstr "Użytkownik nie ma uprawnień do usunięcia tej publikacji."
 
 #: application/models/Job/ItemBatchEditAll.php:112
 msgid "User is not allowed to edit this item."
-msgstr ""
+msgstr "Użytkownik nie ma uprawnień do edycji tej publikacji."
 
 #: application/models/Job/ItemBatchEditAll.php:118
 msgid "User is not allowed to tag this item."
-msgstr ""
+msgstr "Użytkownik nie ma uprawnień do oznaczania tej publikacji."
 
 #: application/models/Job/ItemBatchEditAll.php:141
 msgid "The item was successfully deleted."
-msgstr ""
+msgstr "Publikacja została pomyślnie usunięta."
 
 #: application/models/Job/ItemBatchEditAll.php:153
 #, php-format
 msgid "An error occured when the item was updated: %s"
-msgstr ""
+msgstr "Wystąpił błąd podczas aktualizacji publikacji: %s"
 
 #: application/models/Job/ItemBatchEditAll.php:158
 msgid "The item was successfully batch-edited."
-msgstr ""
+msgstr "Publikacje zostały pomyślnie zbiorczo edytowane."
 
 #: application/models/Job/ItemBatchEditAll.php:176
 #, php-format
 msgid "Batch Edit Item #%d [%d/%d]: %s"
-msgstr ""
+msgstr "Edycja zbiorcza publikacji #%d [%d/%d]: %s"
 
 #: application/models/Mixin/ElementText.php:292
 #, php-format
@@ -3604,24 +3707,24 @@ msgstr "Etykieta musi mieć nazwę."
 msgid "That name is already taken for this tag."
 msgstr "Etykieta o takiej nazwie już istnieje."
 
-#: application/models/User.php:109
+#: application/models/User.php:112
 msgid "User may not change permissions to super-user"
 msgstr "Właściciel może być tylko jeden"
 
-#: application/models/User.php:112
+#: application/models/User.php:115
 msgid "User may not change roles."
 msgstr "Użytkownik nie może zmienić uprawnień."
 
-#: application/models/User.php:181 application/models/User.php:229
+#: application/models/User.php:184 application/models/User.php:247
 msgid "The user must be assigned a role."
 msgstr "Użytkownik musi posiadać uprawnienia."
 
-#: application/models/User.php:186
+#: application/models/User.php:189
 #, php-format
 msgid "The username \"%1$s\" must be between %2$s and %3$s characters."
 msgstr "Nazwa użytkownika „%1$s” musi zawierać od %2$s do %3$s znaków."
 
-#: application/models/User.php:190
+#: application/models/User.php:193
 #, php-format
 msgid "'%s' is already in use. Please choose another username."
 msgstr "Nazwa „%s” jest już zajęta. Wybierz inną."
@@ -3632,11 +3735,11 @@ msgstr "Nie można utworzyć aktywacji użytkownika dla nie istniejącego użytk
 
 #: application/tests/suite/Omeka/Db/Migration/_files/migrations/20080717013526_foobar.php:18
 msgid "This migration should have been run previously (should not run again)."
-msgstr ""
+msgstr "Ta migracja powinna była zostać wykonana wcześniej (nie należy jej uruchamiać ponownie)."
 
 #: application/tests/suite/Omeka/Db/Migration/_files/migrations/50000101120000_notRunYet.php:18
 msgid "This migration should not be run."
-msgstr ""
+msgstr "Ta migracja nie powinna być uruchamiana."
 
 #: application/tests/suite/Omeka/NavigationTest.php:753
 #: application/tests/suite/Omeka/NavigationTest.php:818
@@ -3656,6 +3759,7 @@ msgstr "Edycja kolekcji"
 #: application/tests/suite/Omeka/NavigationTest.php:820
 #: application/tests/suite/Omeka/NavigationTest.php:863
 #: application/tests/suite/Omeka/NavigationTest.php:955
+#: application/views/scripts/common/admin-bar.php:1
 #: install/views/scripts/layout.phtml:6 install/views/scripts/layout.phtml:21
 msgid "Omeka"
 msgstr "Omeka"
@@ -3737,7 +3841,7 @@ msgstr "Strona 6"
 msgid "[no text]"
 msgstr "[brak]"
 
-#: application/views/helpers/ElementForm.php:273
+#: application/views/helpers/ElementForm.php:276
 msgid "Add Input"
 msgstr "Dodaj pole"
 
@@ -3748,29 +3852,29 @@ msgstr "Użyj HTML"
 #: application/views/helpers/GetCurrentRecord.php:27
 #, php-format
 msgid "A current %s variable has not been set to this view."
-msgstr ""
+msgstr "Aktualna zmienna %s nie została ustawiona dla tego widoku."
 
 #: application/views/helpers/GetLoopRecords.php:30
 #, php-format
 msgid "A loop %s variable has not been set to this view."
-msgstr ""
+msgstr "Zmiennej pętli %s nie ustawiono dla tego widoku."
 
 #: application/views/helpers/Loop.php:27
 msgid "An array of records is not available for the loop."
-msgstr ""
+msgstr "Tablica rekordów nie jest dostępna dla pętli."
 
 #: application/views/helpers/MaxFileSize.php:44
 #, php-format
 msgid "%s MB"
-msgstr ""
+msgstr "%s MB"
 
 #: application/views/helpers/RecordUrl.php:34
 msgid "Invalid record passed while getting record URL."
-msgstr ""
+msgstr "Nieprawidłowy rekord podczas pobierania URL rekordu."
 
 #: application/views/helpers/RecordUrl.php:44
 msgid "Invalid action passed while getting record URL."
-msgstr ""
+msgstr "Nieprawidłowa akcja podczas pobierania URL rekordu."
 
 #: application/views/helpers/RecordUrl.php:75
 msgid "Invalid return value while getting record URL."
@@ -3788,16 +3892,16 @@ msgstr "Zobacz publikacje w %s"
 
 #: application/views/scripts/collections/show.php:13
 msgid "Collection Items"
-msgstr ""
+msgstr "Publikacje kolekcji"
 
 #: application/views/scripts/collections/show.php:33
 #, php-format
 msgid "View item"
 msgid_plural "View all %s items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Zobacz publikację"
+msgstr[1] "Zobacz %s publikacji"
+msgstr[2] "Zobacz %s publikacji"
+msgstr[3] "Zobacz %s publikacji"
 
 #: application/views/scripts/collections/show.php:35
 msgid "There are currently no items within this collection."
@@ -3807,17 +3911,13 @@ msgstr "W tej kolekcji nie ma na razie żadnych publikacji."
 msgid "Proudly powered by <a href=\"http://omeka.org\">Omeka</a>."
 msgstr "Stworzone z dumą przez <a href=\"http://omeka.org\">Omeka</a>."
 
-#: application/views/scripts/common/pagination_control.php:5
-msgid "Pagination"
-msgstr "Paginacja"
-
 #: application/views/scripts/common/pagination_control.php:11
 msgid "Previous Page"
 msgstr "Poprzednia strona"
 
 #: application/views/scripts/common/pagination_control.php:36
 msgid "Page"
-msgstr ""
+msgstr "Strona"
 
 #: application/views/scripts/common/pagination_control.php:42
 #, php-format
@@ -3870,7 +3970,7 @@ msgid ""
 "Omeka Classic User Manual page on <a "
 "href=\"http://omeka.org/classic/docs/Troubleshooting/Retrieving_Error_Messages/\">retrieving"
 " error messages</a>."
-msgstr ""
+msgstr "Aby dowiedzieć się, jak zobaczyć bardziej szczegółowe informacje o tym błędzie, zobacz stronę podręcznika użytkownika Omeka Classic dotyczącą <a href=\"http://omeka.org/classic/docs/Troubleshooting/Retrieving_Error_Messages/\">pobierania komunikatów o błędach</a>."
 
 #: application/views/scripts/index.php:10
 msgid "Featured Item"
@@ -3892,6 +3992,10 @@ msgstr "Pliki"
 msgid "Citation"
 msgstr "Cytat"
 
+#: application/views/scripts/items/show.php:47
+msgid "Item pagination"
+msgstr ""
+
 #: application/views/scripts/search/search-filters.php:3
 msgid "Query:"
 msgstr "Zapytanie:"
@@ -3907,7 +4011,11 @@ msgstr "Rodzaje rekordu:"
 #: application/views/scripts/search/search-form.php:4
 #: application/views/scripts/search/search-form.php:5
 msgid "Query"
-msgstr ""
+msgstr "Zapytanie"
+
+#: application/views/scripts/search/search-form.php:10
+msgid "Search options"
+msgstr "Opcje wyszukiwania"
 
 #: application/views/scripts/search/search-form.php:15
 msgid "Search using this query type:"

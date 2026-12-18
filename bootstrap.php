@@ -7,8 +7,14 @@
  * @package Omeka
  */
 
+if (getenv('OMEKA_REPORT_DEPRECATED') === '1') {
+    error_reporting(E_ALL);
+} else {
+    error_reporting(E_ALL & ~E_DEPRECATED);
+}
+
 // Define the current version of Omeka.
-define('OMEKA_VERSION', '3.1.2');
+define('OMEKA_VERSION', '3.2.2');
 
 // Define the application environment.
 if (!defined('APPLICATION_ENV')) {

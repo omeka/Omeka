@@ -27,8 +27,6 @@
     width: 100%;
     background-color: #fff;
     border: 1px solid $lightgrayborder;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
     box-sizing: border-box;
     display: block;
     margin: $spacing-m 0;
@@ -53,13 +51,47 @@
     a.button, 
 	input[type=submit], 
 	button {
-		margin-bottom: $spacing-m;
+		margin: $spacing-m 0;
 		width: 100%;
 	}
 	
 	.button:last-child {
 		margin-bottom: $spacing-l !important;
 	}
+}
+
+#section-nav ul {
+    margin-top: -$spacing-m;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0;
+    gap: $spacing-l;
+
+    a {
+        color: $blue;
+    }
+
+    .active {
+        font-weight: bold;
+    }
+}
+
+#section-nav ul {
+    margin-top: -$spacing-m;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0;
+    gap: $spacing-l;
+
+    a {
+        color: $blue;
+    }
+
+    .active {
+        font-weight: bold;
+    }
 }
 
 .admin-thumb.panel img {
@@ -71,7 +103,7 @@
 .recent-row {
     border-bottom: 1px solid #e7e7e7;
     overflow: auto;
-    margin: 12px 0;
+    margin: 12px 0 0;
     
     p {
         margin: 0 0 $spacing-m 0;

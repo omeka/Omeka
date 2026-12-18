@@ -1,15 +1,17 @@
-.pagination {
+.pagination-nav {
     clear: right;
     float: right;
-    margin: 0 0 $spacing-l 14px;
+    margin: 0 0 $spacing-l auto;
     padding: 0;
 
     @include screen-xs {
-        float: none;
-        margin: 0 0 $spacing-m;
-        overflow: hidden;
+        margin: 0 0 $spacing-m auto;
     }
 }
+
+    ul.pagination {
+        margin: 0;
+    }
 
     .pagination li {
         height: 38px;
@@ -26,16 +28,11 @@
         }
 
         .pagination li a {
-            -webkit-border-radius: 3;
-		    -moz-border-radius: 3;
 		    border-radius: 3px;
 		    
-		    -webkit-box-sizing: border-box;
-		    -moz-box-sizing: border-box;
 		    box-sizing: border-box;
 		    cursor: pointer;
 		    display: inline-block;
-		    -webkit-appearance: none;
 		    
 		    background: $lightgray;
 		    border: 1px solid $darkgrayborder;
@@ -51,18 +48,16 @@
 		    text-align: center;
 		    text-decoration: none;
 		    white-space: normal;
-		    transition: 0.5s all;
+		    transition-duration: 0.5s;
+            transition-property: border-color, background, outline;
 		    
 		    &:hover,
 		    &:focus {
 			    border-color: rgba($black, 0.65);
 			    background: darken($lightgray, 5%);
-			    outline: none;
 		    }
 		    
 		    &:disabled {
-		        -moz-box-shadow: none !important;
-		        -webkit-box-shadow: none !important;
 		        box-shadow: none !important;
 		        cursor: default;
 		        opacity: .35;
@@ -82,22 +77,22 @@
             font-family: "Font Awesome 5 Free";
             font-weight: 900;
             position: absolute;
-            left: 0;
             padding: 9px 0;
             top: 0;
-            height: 38px;
-            width: 38px;
+            right: 0;
+            bottom: 0;
+            left: 0;
             text-align: center;
         }
 
         .pagination_next a:after {
             text-indent: 0;
-            content: "\f105";
+            content: "\f105" / "";
         }
 
         .pagination_previous a:after {
             text-indent: -3px;
-            content: "\f104";
+            content: "\f104" / "";
         }
 
         .pagination_next { margin: 0 0 0 $spacing-m; }
@@ -107,8 +102,6 @@
     .pagination .page-input input[type=text] {
         width: 40px;
         height: 38x;
-        -webkit-box-sizing: border-box;
-        -moz-box-sizing: border-box;
         box-sizing: border-box;
         margin: 0 $spacing-s;
         padding: 0;
