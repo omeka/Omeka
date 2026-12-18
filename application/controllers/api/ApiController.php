@@ -1,14 +1,14 @@
 <?php
 /**
  * Omeka
- * 
+ *
  * @copyright Copyright 2007-2012 Roy Rosenzweig Center for History and New Media
  * @license http://www.gnu.org/licenses/gpl-3.0.txt GNU GPLv3
  */
 
 /**
  * The default controller for API resources.
- * 
+ *
  * @package Omeka\Controller
  */
 class ApiController extends Omeka_Controller_AbstractActionController
@@ -32,6 +32,11 @@ class ApiController extends Omeka_Controller_AbstractActionController
         $resource = $request->getParam('api_resource');
         $page = $request->getQuery('page', 1);
 
+        $indexAclResource = $request->getParam('index_acl_resource');
+        if ($indexAclResource) {
+            $this->_validateUser($indexAclResource, 'index');
+        }
+
         $this->_validateRecordType($recordType);
 
         // Determine the results per page.
@@ -51,7 +56,7 @@ class ApiController extends Omeka_Controller_AbstractActionController
         $this->_setLinkHeader($perPage, $page, $totalResults, $resource);
 
         // Build the data array.
-        $data = array();
+        $data = [];
         $recordAdapter = $this->_getRecordAdapter($recordType);
         foreach ($records as $record) {
             $data[] = $this->_getRepresentation($recordAdapter, $record, $resource);
@@ -197,7 +202,7 @@ class ApiController extends Omeka_Controller_AbstractActionController
 
     /**
      * Validate a record type.
-     * 
+     *
      * @param string $recordType
      */
     protected function _validateRecordType($recordType)
@@ -218,33 +223,33 @@ class ApiController extends Omeka_Controller_AbstractActionController
 
     /**
      * Validate a user against a privilege.
-     * 
-     * For GET requests, assume that records without an ACL resource do not 
-     * require a permission check. Note that for POST, PUT, and DELETE, all 
+     *
+     * For GET requests, assume that records without an ACL resource do not
+     * require a permission check. Note that for POST, PUT, and DELETE, all
      * records must define an ACL resource.
-     * 
-     * @param Omeka_Record_AbstractRecord $record
+     *
+     * @param Omeka_Record_AbstractRecord|string $record
      * @param string $privilege
      */
-    protected function _validateUser(Omeka_Record_AbstractRecord $record, $privilege)
+    protected function _validateUser($record, $privilege)
     {
+        if ($record instanceof Omeka_Record_AbstractRecord) {
+            if (!($record instanceof Zend_Acl_Resource_Interface) && in_array($this->getRequest()->getMethod(), ['POST', 'PUT', 'DELETE'])) {
+                $recordType = get_class($record);
+                throw new Omeka_Controller_Exception_Api(sprintf('Invalid record. Record "%s" must define an ACL resource.', $recordType), 500);
+            }
+        }
         $bootstrap = Zend_Registry::get('bootstrap');
         $currentUser = $bootstrap->getResource('CurrentUser');
         $acl = $bootstrap->getResource('Acl');
-
-        if ($record instanceof Zend_Acl_Resource_Interface) {
-            if (!$acl->isAllowed($currentUser, $record, $privilege)) {
-                throw new Omeka_Controller_Exception_Api('Permission denied.', 403);
-            }
-        } elseif (in_array($this->getRequest()->getMethod(), array('POST', 'PUT', 'DELETE'))) {
-            $recordType = get_class($record);
-            throw new Omeka_Controller_Exception_Api("Invalid record. Record \"$recordType\" must define an ACL resource.", 500);
+        if (!$acl->isAllowed($currentUser, $record, $privilege)) {
+            throw new Omeka_Controller_Exception_Api('Permission denied.', 403);
         }
     }
 
     /**
      * Get the adapter for a record type.
-     * 
+     *
      * @param string $recordType
      * @return Omeka_Record_Api_AbstractRecordAdapter
      */
@@ -256,7 +261,7 @@ class ApiController extends Omeka_Controller_AbstractActionController
 
     /**
      * Set the Link header for pagination.
-     * 
+     *
      * @param int $perPage
      * @param int $page
      * @param int $totalResults
@@ -271,10 +276,10 @@ class ApiController extends Omeka_Controller_AbstractActionController
         }
 
         // Calculate the first, last, prev, and next page numbers.
-        $linkPages = array(
+        $linkPages = [
             'first' => 1,
             'last' => ceil($totalResults / $perPage),
-        );
+        ];
         if (1 < $page) {
             $linkPages['prev'] = $page - 1;
         }
@@ -283,9 +288,9 @@ class ApiController extends Omeka_Controller_AbstractActionController
         }
 
         // Build the Link value.
-        $linkValues = array();
+        $linkValues = [];
         foreach ($linkPages as $rel => $page) {
-            $linkQuery = array_merge($linkGet, array('page' => $page, 'per_page' => $perPage));
+            $linkQuery = array_merge($linkGet, ['page' => $page, 'per_page' => $perPage]);
             $linkValues[] = "<" . absolute_url("api/$resource", $linkQuery) . ">; rel=\"$rel\"";
         }
 
@@ -294,7 +299,7 @@ class ApiController extends Omeka_Controller_AbstractActionController
 
     /**
      * Get the representation of a record.
-     * 
+     *
      * @param Omeka_Record_AbstractRecord $record
      * @param string $resource
      */
@@ -303,8 +308,8 @@ class ApiController extends Omeka_Controller_AbstractActionController
         Omeka_Record_AbstractRecord $record,
         $resource
     ) {
-        $extend = array();
-        $extendTemp = apply_filters("api_extend_$resource", array(), array('record' => $record));
+        $extend = [];
+        $extendTemp = apply_filters("api_extend_$resource", [], ['record' => $record]);
         $apiResources = $this->getFrontController()->getParam('api_resources');
 
         // Validate each extended resource. Each must be registered as an API

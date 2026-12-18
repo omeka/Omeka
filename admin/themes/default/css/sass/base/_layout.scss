@@ -11,6 +11,9 @@ hr {
 }
 
 .container {
+	max-width: 100%;
+	overflow-x: hidden;
+
 	@include screen-xl {
 		width: 1240px;
 	}
@@ -123,10 +126,20 @@ hr {
 }
 
 .section-title { 
-	width: 50%; 
-	
+	width: 70%;
+	padding-right: $spacing-l;
+
+    @include screen-md {
+	    width: 60%;
+	}
+
+	@include screen-sm {
+		width: 50%;
+	}
+
 	@include screen-xs {
-		width: 100%;   
+		width: 100%;
+		padding-right: 0;
 		margin-top: 80px;
 	}
 }
@@ -190,8 +203,6 @@ dd {
 
 .exhibit .image,
 .collection .image {
-    -webkit-box-shadow: -6px -6px rgba(0, 0, 0, 0.1);
-    -moz-box-shadow: -6px -6px rgba(0, 0, 0, 0.1);
     box-shadow: -6px -6px rgba(0, 0, 0, 0.1);
     margin: 6px 10px 0 6px;
 }
@@ -199,9 +210,12 @@ dd {
 .collection .image img,
 .exhibit .image img {
     width: 48px;
-    -webkit-box-shadow: -3px -3px rgba(0, 0, 0, 0.2);
-    -moz-box-shadow: -3px -3px rgba(0, 0, 0, 0.2);
     box-shadow: -3px -3px rgba(0, 0, 0, 0.2);
+}
+
+.collection .record-info .title img {
+	width: 48px;
+    box-shadow: -3px -3px rgba(0, 0, 0, 0.2), -6px -6px rgba(0, 0, 0, 0.1);
 }
 
 
@@ -225,6 +239,6 @@ dd {
 
 	&:before {
 		font-family: "Font Awesome 5 Free";
-		content: "\f00d";	
+		content: "\f00d" / "";	
 	}
 }

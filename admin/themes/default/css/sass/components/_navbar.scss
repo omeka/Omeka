@@ -6,7 +6,7 @@ header {
     box-sizing: border-box;
     position: fixed;
     padding:  8px 1em;
-    z-index: 9999;
+    z-index: 99;
     
     background-color: #333333;
     color: #FFFFFF;
@@ -24,7 +24,7 @@ header {
 	.site-title a:focus,
 	button:focus {
 		position: relative;
-		z-index: 9999;
+		z-index: 99;
 	}
 
     a:link,
@@ -32,7 +32,7 @@ header {
     	color: #CCCCCC;
     	padding-bottom: 11px;
 		border-bottom: 2px solid transparent;
-		transition: 0.5s all;
+		transition: 0.5s color;
 		text-decoration: none;
 	}
 	a:hover, 
@@ -67,13 +67,14 @@ header {
 			left: 0;
 			overflow: auto;
 			background: #333333;
-			transition: 0.5s all;
+			transition-duration: 0.5s;
+			transition-property: height, overflow-x, display, z-index;
 			
 			&.in {
 				height: 260px;
 				overflow-x: hidden;
 				display: block;
-				z-index: 10000;
+				z-index: 99;
 			}
 			
 			li {
@@ -105,12 +106,18 @@ header {
 	
 	@include screen-xs {
 		float: none;
-		padding: $spacing-s $spacing-l;
+		padding: $spacing-s 0 $spacing-s $spacing-l;
+		display: inline-block;
+		max-width: calc(100% - 6rem);
 	}
 }
 
-@include screen-xs {
-	#site-title a {
+
+#site-title a {
+	padding-bottom: 0;
+
+	@include screen-xs {
+		display: inline-flex;
 		font-size: 16px;
 	}
 }
@@ -123,7 +130,7 @@ header {
 	}
 }
 
-#user-nav {
+#global-nav #user-nav {
     float: left;
 	margin-left: $spacing-l;
     
@@ -171,18 +178,16 @@ header {
     color: white;
 	appearance: initial;
     cursor: pointer;
-    text-indent: -9999px;
 	background: transparent;
 	border: 0;
 	margin: (-1 * $spacing-s) 0 0 auto;
     
     &:after {
-        content: "\f141";
+        content: "\f141" / "";
 	    font-family: "Font Awesome 5 Free";
 		font-weight: 900;
 	    font-size: 21px;
 	    display: block;
-	    text-indent: 0;
 	    text-align: center;
 	}
 

@@ -48,28 +48,6 @@
     margin: 0 0 20px 0;
 }
 
-.items.browse a.item-thumbnail {
-    float: left;
-    margin: 0 10px 0 0;
-    width: 20%;
-}
-
-@media screen and (max-width: 480px) {
-    .items.browse a.item-thumbnail {
-        width: auto;
-    }
-}
-.items.browse .item-thumbnail img {
-    display: block;
-    border: 1px solid $lightgrayborder;
-    width: 100%;
-    margin: 0;
-    float: left;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-}
-
 .table-actions {
     clear: left;
     float: left;
@@ -92,32 +70,6 @@
         float: left;
         height: 25px;
     }
-
-.browse .edit {
-    @include screen-xs {
-        @include button;
-        @include small;
-        @include blue;
-        margin-bottom: 0;
-    }
-}
-
-.browse .delete-confirm {
-    @include screen-xs {
-        @include button;
-        @include small;
-        @include red;
-        margin-bottom: 0;
-    }
-}
-
-.browse .details-link {
-    @include screen-xs {
-        @include button;
-        @include small;
-        margin-bottom: 0;
-    }
-}
 
 .browse .details .description {
     width: 100%;
@@ -152,8 +104,6 @@
     border: 1px solid #D8D8D8;
     width: 100%;
     padding: 5px;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
     box-sizing: border-box;
     text-align: right;
 }
@@ -209,8 +159,6 @@
 
 .admin-thumb {
     width: 100px;
-    -webkit-box-shadow: 0 0 3px rgba(0,0,0,.15);
-    -moz-box-shadow: 0 0 3px rgba(0,0,0,.15);
     box-shadow: 0 0 3px rgba(0,0,0,.15);
 }
 
@@ -220,7 +168,8 @@
 
 .element {
     clear: both;
-    margin: 0 0 16px 0;
+    margin: 0 0 10px 0;
+    display: flow-root;
 }
 
     .element h3 {
@@ -228,23 +177,27 @@
         line-height: 16px;
     }
 
-    .element .element-text:after {
-        content: "";
-        display: block;
-        width: 100%;
-        height: 1px;
-        background-color: #DBDBDB;
-        margin: 20px 0;
+    .element .element-text {
+        margin-bottom: 5px;
     }
 
     .element .element-text:last-of-type:after {
         height: 0px;
         margin-bottom: 0;
     }
+    
+    @include screen-ltxl {
+      .element .element-text{
+        margin-left: 10px; } 
+    }
 
 .element-text p {
     word-wrap: break-word;
     margin: 0 0 1em 0;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
 }
 
 .item-file {
@@ -284,7 +237,15 @@
 
 .public-featured .label { font-weight: bold; }
 
-.items.show .pagination { width: 100% }
+.items.show .pagination { 
+    width: 100%;
+    padding: 0;
+    margin: 0 0 $spacing-l;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $spacing-m;
+}
 
 #next-item { float: right;}
 
@@ -293,8 +254,6 @@
 ================================================== */
 
 #item-list {
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
     box-sizing: border-box;
     margin-bottom: 20px;
 }
@@ -319,11 +278,7 @@
 /* Edit Item
 ================================================== */
 
-#all-tags-list {
-    padding: 0;
-}
-
-.tag-list li.tag-removed {
+.tag-list .tag-group.tag-removed {
     color: #B00D00;
     background: #F9E8E7;
     border: 1px solid rgba(#B00D00, 0.25);
@@ -332,26 +287,21 @@
     &:focus {
         border-color: rgba(#B00D00, 0.65);
         background: darken(#F9E8E7, 5%);
-        outline: none;
     }
     
-    .undo-remove-tag a:after {
+    .undo-remove-tag .icon:after {
 	    background-color: #B00D00;
 	    color: white;  
 	}
 }
 
-.undo-remove-tag {
-    display: none;
-    text-indent: -9999px;
-}
-
-.tag-list li.tag-removed .remove-tag {
+.tag-list .tag-group .undo-remove-tag,
+.tag-list .tag-group.tag-removed .remove-tag {
     display: none;
 }
 
-.tag-removed .undo-remove-tag {
-    display: inline;
+.tag-list .tag-removed .undo-remove-tag {
+    display: inline-block;
 }
 
 .controls {
@@ -393,76 +343,37 @@
 	margin-bottom: 20px;
 }
 
-
-#section-nav, 
-#section-nav ul {
+#section-tabs {
     list-style-type: none;
-    margin: 0;
-    padding: 0;
+    margin: -$spacing-l 0 0;
+    padding: $spacing-m 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-s;
 
-    li { 
-	    display: inline-block; 
-	    
-	    &:first-child a { 
-		    padding: 10px 16px;
-		}
-
-        &.active:first-child a,
-        &.current:first-child a,
-        &:first-child a.active {
-            padding: 10px 16px;
-        }
-    }
-
-    a {
+    button {
         display: inline-block;
-        padding: 10px 16px;
-        margin: 0 0 0 5px;
-		background: rgba($lightgray, 0.8);
-		border-top: 1px solid darken($lightgray, 10%);
-        border-left: 1px solid darken($lightgray, 10%);
-        border-right: 1px solid darken($lightgray, 10%);
+        padding: $spacing-s $spacing-m;
+        border-radius: $spacing-l;
+        margin: 0;
+		background: $lightgrayborder;
         text-decoration: none;
-        box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        
+        font-weight: normal;
+
         &:hover {
 	        background: rgba(255,255,255,1);
         }
-        
-        @include screen-xs {
-	        margin: 0 10px 10px 0;
-	        border: 1px solid #ddd;
-	        
-	        &:hover {
-		       border: 1px solid #bbb; 
-	        }
-	    }
     }
 
-    .active a,
-    .current a,
-    a.active {
+    .active button,
+    .current button,
+    button.active {
         background-color: white;
         color: $black !important;
-        border-top: 1px solid #eee;
-        border-left: 1px solid #eee;
-        border-right: 1px solid #eee;
-        position: relative;
-		z-index: 999;
 		box-shadow: none;
-        
-        @include screen-xs {
-	        border: 1px solid #ddd;
-	    }
+        border: 1px solid $darkgrayborder;
+        font-weight: bold;
     }
-}
-
-#file-list img {
-    max-height: 24px;
-    width: auto;
-    float: left;
-    margin: -3px 10px 0 0;
-    border: 1px solid $darkgrayborder;
 }
 
 /* Edit Item Types
@@ -476,7 +387,7 @@
 	min-width: 150px;
 }
 
-.delete-element {
+.delete-drawer {
     clear: both;
     display: block;
 }
@@ -501,10 +412,3 @@
     margin-top: 10px;
     padding: 9px 0 10px;
 }
-
-/* Edit Item Type Metadata
-================================================== */
-
-.item-type-metadata .drawer-toggle { display: none; }
-
-.item-type-metadata .sortable-item { cursor: default; }

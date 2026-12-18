@@ -41,11 +41,7 @@ input[type=search],
 input[type=password] { 
     height: 36px;
     border: 1px solid $darkgrayborder;
-    -webkit-border-radius: 0;
-    -moz-box-radius: 0;
     border-radius: 0;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
     box-sizing: border-box;
     color: #666666;
     line-height: $spacing-l;
@@ -69,8 +65,9 @@ input[type=text].small {
         font-weight: bold;
         float: left;
         line-height: 1.5em;
-        margin: 0 0 $spacing-m 0;
+        margin: 0;
         width: 100%;
+        line-break: loose;
     }
 
     select {
@@ -81,6 +78,7 @@ input[type=text].small {
 }
 
 label {
+    select,
     input[type=checkbox],
     input[type=radio],
     input[type=text] {
@@ -150,8 +148,6 @@ label {
     input[type=password],
     textarea {
         width: 100%;
-        -webkit-box-sizing: border-box;
-        -moz-box-sizing: border-box;
         box-sizing: border-box;
     }
 
@@ -161,6 +157,10 @@ label {
         margin-bottom: $spacing-m;
     }
 
+    .drawer button {
+        margin-bottom: 0;
+    }
+
     label {
         @include screen-sm {
             margin-bottom: 0; 
@@ -168,22 +168,26 @@ label {
     }
 }
 
-.required:after {
-    content: "*";
+.required-label {
+    background-color: #eee;
+    border-radius: 2px;
+    display: block;
+    width: fit-content;
+    padding: 0 .25rem;
+    font-weight: normal;
+    font-size: 12px;
+    margin: 3px 0;
 }
 
 textarea {
     width: 100%;
     border: 1px solid $darkgrayborder;
     overflow: auto;
-    -webkit-border-radius: 0;
-    -moz-border-radius: 0;
     border-radius: 0;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
     box-sizing: border-box;
     color: #666666;
     padding: $spacing-s $spacing-m;
+    resize: vertical;
 }
 
 input[type="checkbox"] {
@@ -198,7 +202,6 @@ input[type="checkbox"] {
 
 .quick-filter,
 select {
-    -webkit-appearance: none;
     appearance: none;
     padding: $spacing-m 36px $spacing-m 9px;
     border: 1px solid $darkgrayborder;

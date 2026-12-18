@@ -6,6 +6,28 @@
  */
 class Omeka_View_Helper_LightGallery extends Zend_View_Helper_Abstract
 {
+    protected static $_callbacks = [
+        'image/bmp' => 'Omeka_View_Helper_LightGallery::image',
+        'image/gif' => 'Omeka_View_Helper_LightGallery::image',
+        'image/jpeg' => 'Omeka_View_Helper_LightGallery::image',
+        'image/png' => 'Omeka_View_Helper_LightGallery::image',
+        'image/svg+xml' => 'Omeka_View_Helper_LightGallery::image',
+        'image/jp2' => 'Omeka_View_Helper_LightGallery::derivativeImage',
+        'image/tiff' => 'Omeka_View_Helper_LightGallery::derivativeImage',
+        'audio/mp3' => 'Omeka_View_Helper_LightGallery::video',
+        'audio/mpeg' => 'Omeka_View_Helper_LightGallery::video',
+        'audio/mpeg3' => 'Omeka_View_Helper_LightGallery::video',
+        'audio/aac' => 'Omeka_View_Helper_LightGallery::video',
+        'audio/mp4' => 'Omeka_View_Helper_LightGallery::video',
+        'audio/ogg' => 'Omeka_View_Helper_LightGallery::video',
+        'video/mp4' => 'Omeka_View_Helper_LightGallery::video',
+        'video/x-m4v' => 'Omeka_View_Helper_LightGallery::video',
+        'video/ogg' => 'Omeka_View_Helper_LightGallery::video',
+        'video/webm' => 'Omeka_View_Helper_LightGallery::video',
+        'video/quicktime' => 'Omeka_View_Helper_LightGallery::video',
+        'application/pdf' => 'Omeka_View_Helper_LightGallery::pdf',
+    ];
+
     /**
      * Render a gallery of files using lightGallery
      *
@@ -17,13 +39,17 @@ class Omeka_View_Helper_LightGallery extends Zend_View_Helper_Abstract
     public function lightGallery($files)
     {
         $sortedFiles = $this->_prepareFiles($files);
-        $html = '';
-        $html .= '<div id="itemfiles" class="lightgallery">';
+        $callbacks = self::getCallbacks();
+
+        if (!$sortedFiles['gallery']) {
+            return '';
+        }
+
+        $html = '<div id="omeka-lightgallery" class="lightgallery">';
         $captionOption = get_theme_option('lightgallery_caption');
 
         foreach ($sortedFiles['gallery'] as $galleryEntry) {
             $file = $galleryEntry['file'];
-            $source = $file->getWebPath();
             switch ($captionOption) {
                 case 'title':
                     $caption = metadata($file, 'rich_title', ['no_escape' => true]);
@@ -38,50 +64,15 @@ class Omeka_View_Helper_LightGallery extends Zend_View_Helper_Abstract
 
             $attributes = [
                 'data-thumb' => record_image_url($file, 'thumbnail'),
-                'data-download-url' => $source,
+                'data-download-url' => $file->getWebPath(),
+                'title' => $file->getAltText(),
             ];
             if (strlen((string) $caption)) {
                 $attributes['data-sub-html'] = $caption;
             };
 
-            $mediaType = ($file->mime_type == 'video/quicktime') ? 'video/mp4' : $file->mime_type;
-            if (strpos($mediaType, 'video') !== false || (strpos($mediaType, 'audio') !== false)) {
-                $videoSrcObject = [
-                    'source' => [
-                        [
-                            'src' => $source,
-                            'type' => $mediaType,
-                        ]
-                    ],
-                    'attributes' => [
-                        'preload' => false,
-                        'playsinline' => true,
-                        'controls' => true,
-                    ],
-                ];
-                if (isset($galleryEntry['tracks'])) {
-                    foreach ($galleryEntry['tracks'] as $track) {
-                        $label = metadata($track, 'display_title');
-                        $srclang = metadata($track, ['Dublin Core', 'Language'], ['no_escape' => true]);
-                        $type = metadata($track, ['Dublin Core', 'Type'], ['no_escape' => true]);
-                        $videoSrcObject['tracks'][] = [
-                            'src' => $track->getWebPath(),
-                            'label' => $label,
-                            'srclang' => $srclang !== null ? $srclang : '',
-                            'kind' => $type !== null ? $type : 'captions',
-                        ];
-                    }
-                }
-
-                $attributes['data-video'] = json_encode($videoSrcObject);
-            } else if ($mediaType == 'application/pdf') {
-                $attributes['data-iframe'] = 'true';
-                $attributes['data-src'] = $source;
-            } else {
-                $attributes['data-src'] = $source;
-            }
-            $html .= '<div ' . tag_attributes($attributes) . '>';
-            $html .= '</div>';
+            $fileAttrs = call_user_func($callbacks[$file->mime_type], $file);
+            $html .= '<div ' . tag_attributes($fileAttrs + $attributes) . '></div>';
         }
         $html .= '</div>';
         return $html;
@@ -116,14 +107,14 @@ class Omeka_View_Helper_LightGallery extends Zend_View_Helper_Abstract
 
     protected function _prepareFiles($files)
     {
+        $callbacks = self::getCallbacks();
         $sortedFiles = ['gallery' => [], 'other' => []];
-        $whitelist = ['image/bmp', 'image/gif', 'image/jpeg', 'image/png', 'image/svg+xml', 'audio/mp3', 'audio/mpeg', 'audio/mpeg3', 'audio/aac', 'audio/mp4', 'audio/ogg', 'video/mp4', 'video/x-m4v', 'video/ogg', 'video/webm', 'video/quicktime', 'application/pdf'];
         $html5videos = [];
 
         $index = 0;
         foreach ($files as $file) {
             $mediaType = $file->mime_type;
-            if (in_array($mediaType, $whitelist)) {
+            if (array_key_exists($mediaType, $callbacks)) {
                 $sortedFiles['gallery'][$index]['file'] = $file;
                 if (strpos($mediaType,'video') !== false) {
                     $html5videos[$index] = pathinfo($file->original_filename, PATHINFO_FILENAME);
@@ -146,5 +137,61 @@ class Omeka_View_Helper_LightGallery extends Zend_View_Helper_Abstract
         }
 
         return $sortedFiles;
+    }
+
+    protected static function image($file)
+    {
+        return ['data-src' => $file->getWebPath()];
+    }
+
+    protected static function derivativeImage($file)
+    {
+        return ['data-src' => record_image_url($file, 'fullsize')];
+    }
+
+    protected static function video($file)
+    {
+        $mediaType = ($file->mime_type == 'video/quicktime') ? 'video/mp4' : $file->mime_type;
+        $videoSrcObject = [
+            'source' => [
+                [
+                    'src' => $file->getWebPath(),
+                    'type' => $mediaType,
+                ]
+            ],
+            'attributes' => [
+                'preload' => false,
+                'playsinline' => true,
+                'controls' => true,
+            ],
+        ];
+        if (isset($galleryEntry['tracks'])) {
+            foreach ($galleryEntry['tracks'] as $track) {
+                $label = metadata($track, 'display_title');
+                $srclang = metadata($track, ['Dublin Core', 'Language'], ['no_escape' => true]);
+                $type = metadata($track, ['Dublin Core', 'Type'], ['no_escape' => true]);
+                $videoSrcObject['tracks'][] = [
+                    'src' => $track->getWebPath(),
+                    'label' => $label,
+                    'srclang' => $srclang !== null ? $srclang : '',
+                    'kind' => $type !== null ? $type : 'captions',
+                ];
+            }
+        }
+        return ['data-video' => json_encode($videoSrcObject)];
+    }
+
+    protected static function pdf($file)
+    {
+        return [
+            'data-iframe' => 'true',
+            'data-iframe-title' => $file->getAltText(),
+            'data-src' => $file->getWebPath(),
+        ];
+    }
+
+    protected static function getCallbacks()
+    {
+        return apply_filters('light_gallery_callbacks', self::$_callbacks);
     }
 }

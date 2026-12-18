@@ -58,9 +58,9 @@ class Omeka_Controller_Plugin_Ssl extends Zend_Controller_Plugin_Abstract
     private function _isLoginRequest($request)
     {
         // Logins should be protected in all configurations.
-        if (!in_array($this->_sslConfig, array(
+        if (!in_array($this->_sslConfig, [
             self::LOGINS, self::SESSIONS, self::ALWAYS
-        ))) {
+        ])) {
             return false;
         }
 
@@ -81,7 +81,7 @@ class Omeka_Controller_Plugin_Ssl extends Zend_Controller_Plugin_Abstract
             return false;
         }
 
-        return (boolean) $this->_auth->getStorage()->read();
+        return (bool) $this->_auth->getStorage()->read();
     }
 
     private function _isSslRequest($request)

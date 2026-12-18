@@ -6,10 +6,10 @@ $pageTitle = __('Browse Tags');
 $pageTitle .= ' ' . __('(%s total)', $total_results);
 
 if ($canEdit) {
-    queue_js_file(array('tags', 'vendor/jquery-editable-poshytip.min'));
+    queue_js_file(['tags', 'vendor/jquery-editable-poshytip']);
 }
 
-echo head(array('title'=>$pageTitle,'bodyclass'=>'tags browse-tags'));
+echo head(['title'=>$pageTitle,'bodyclass'=>'tags browse-tags']);
 echo flash();
 
 ?>
@@ -18,9 +18,11 @@ echo flash();
 <section class="three columns alpha">
     <h2><?php echo __('Editing Tags'); ?></h2>
 
+    <img class="tag-desc" src="<?php echo img('tag-desc.png'); ?>" alt='<?php echo __('Example of editable tag, labeled "1" for the associated record count, "2" for editable name, and "3" for delete action.'); ?>'>
+
     <ol>
         <li><?php echo __('This number counts all records associated with a tag. Filtering "Record Types" will provide links to all records of that type containing the tag.'); ?></li>
-        <li><?php echo __('To edit the tag name, click the name and begin editing, and hit "enter" to save. To cancel an edit, click the ESC key or click away from the tag.'); ?></li>
+        <li><span id="edit-instructions"><?php echo __('To edit the tag name, click the name and begin editing, and hit "enter" to save. To cancel an edit, click the ESC key or click away from the tag.'); ?></span></li>
         <li><?php echo __('To delete a tag, click the X. Deleting a tag will not delete the tagged records.'); ?></li>
     </ol>
 </section>
@@ -39,7 +41,7 @@ echo flash();
         <option><?php echo __('Record Types'); ?></option>
         <option value="<?php echo $this->url(); ?>"><?php echo __('All'); ?></option>
         <?php foreach($record_types as $record_type): ?>
-        <option value="<?php echo url('tags', array('type' => $record_type)); ?>"><?php echo __($record_type); ?></option>
+        <option value="<?php echo url('tags', ['type' => $record_type]); ?>"><?php echo __($record_type); ?></option>
         <?php endforeach; ?>
         </select>
 </form>
@@ -56,19 +58,16 @@ echo flash();
 
 <?php if ($total_results): ?>
 
-    <?php
-        $paginationLinks = pagination_links();
-        echo $paginationLinks;
-    ?>
+    <?php echo pagination_links(); ?>
 
     <section>
         <div id="tags-nav">
             <?php
-            $sortOptions = array(
-                __('Name') => array('sort_field' => 'name', 'sort_dir'=> ($sort['sort_field'] == 'name' && $sort['sort_dir'] == 'a') ? 'd' : 'a'),
-                __('Count') => array('sort_field' => 'count', 'sort_dir' => ($sort['sort_field'] == 'count' && $sort['sort_dir'] == 'd') ? 'a' : 'd'),
-                __('Date created') => array('sort_field' => 'time', 'sort_dir' => ($sort['sort_field'] == 'time' && $sort['sort_dir'] == 'a') ? 'd' : 'a')
-            );
+            $sortOptions = [
+                __('Name') => ['sort_field' => 'name', 'sort_dir'=> ($sort['sort_field'] == 'name' && $sort['sort_dir'] == 'a') ? 'd' : 'a'],
+                __('Count') => ['sort_field' => 'count', 'sort_dir' => ($sort['sort_field'] == 'count' && $sort['sort_dir'] == 'd') ? 'a' : 'd'],
+                __('Date created') => ['sort_field' => 'time', 'sort_dir' => ($sort['sort_field'] == 'time' && $sort['sort_dir'] == 'a') ? 'd' : 'a']
+            ];
 
             foreach ($sortOptions as $label => $sortParams) {
                 $uri = html_escape(current_url($sortParams + $params));
@@ -82,27 +81,31 @@ echo flash();
             }
             ?>
         </div>
+        <?php if ($canEdit): ?>
+        <?php endif; ?>
         <ul class="tag-list">
         <?php foreach ($tags as $tag): ?>
+            <?php $tagId = $tag->id; ?>
             <li>
-            <?php if($browse_for != 'All'):?>
-                <?php echo link_to(strtolower(Inflector::pluralize($browse_for)), 'browse', $tag['tagCount'], array('class' => 'count'), array('tags' => $tag->name)); ?>
-            <?php else: ?>
-                <span class="count"><?php echo $tag['tagCount']; ?></span>
-            <?php endif; ?>
-            <?php if ($canEdit): ?>
-                <span class="tag edit-tag" data-pk="<?php echo $tag->id; ?>"><?php echo html_escape($tag->name); ?></span>
-            <?php else: ?>
-                <span class="tag"><?php echo html_escape($tag->name); ?></span>
-            <?php endif; ?>
-            <?php if ($canDelete): ?>
-                <span class="delete-tag"><?php echo link_to($tag, 'delete-confirm', 'delete', array('class' => 'delete-confirm')); ?></span>
-            <?php endif; ?>
+                <div role="group" aria-labelledby="tag-<?php echo $tagId; ?>-name" class="tag-group">
+                <?php if($browse_for != 'All'):?>
+                    <?php echo link_to(strtolower(Inflector::pluralize($browse_for)), 'browse', $tag['tagCount'], array('class' => 'count'), array('tags' => $tag->name)); ?>
+                <?php else: ?>
+                    <div class="count" id="count-<?php echo $tagId; ?>"><span class="sr-only"><?php echo __('Tagged records:'); ?></span> <?php echo $tag['tagCount']; ?></div>
+                <?php endif; ?>
+                <?php if ($canEdit): ?>
+                    <button type="button" aria-describedby="count-<?php echo $tagId; ?> edit-instructions" class="tag edit-tag" id="tag-<?php echo $tagId; ?>-name" data-pk="<?php echo $tagId; ?>"><?php echo html_escape($tag->name); ?></button>
+                <?php else: ?>
+                    <span class="tag" id="tag-<?php echo $tagId; ?>-name"><?php echo html_escape($tag->name); ?></span>
+                <?php endif; ?>
+                <?php if ($canDelete): ?>
+                    <button type="button" class="delete-tag delete-confirm button" data-action-url="<?php echo html_escape(record_url($tag, 'delete-confirm', 'delete', ['class' => 'delete-confirm'])); ?>" aria-label="<?php echo __('Delete'); ?>" title="<?php echo __('Delete'); ?>"><span class="icon"></span></button>
+                <?php endif; ?>
+                </div>
             </li>
         <?php endforeach; ?>
         </ul>
-        <?php fire_plugin_hook('admin_tags_browse', array('tags' => $tags, 'view' => $this)); ?>
-    <?php echo $paginationLinks; ?>
+        <?php fire_plugin_hook('admin_tags_browse', ['tags' => $tags, 'view' => $this]); ?>
 <?php else: ?>
     <p><?php echo __('There are no tags to display. You must first tag some items.'); ?></p>
 <?php endif; ?>

@@ -1,29 +1,36 @@
 <?php
 queue_js_file('items-browse');
-$pageTitle = __('Browse Items') . ' ' . __('(%s total)', $total_results);
+$itemSearchFilters = item_search_filters();
+if ($itemSearchFilters == '') {
+    $pageTitle = __('Browse Items') . ' ' . __('(%s total)', $total_results);
+} else {
+    $pageTitle = __('Browse Items') . ' ' . __('(filtered results: %s total)', $total_results);
+}
 echo head(
-    array(
+    [
         'title' => $pageTitle,
         'bodyclass' => 'items browse'
-    )
+    ]
 );
 echo flash();
-echo item_search_filters();
+echo $itemSearchFilters;
 ?>
-
 <?php if ($total_results): ?>
-    <?php echo pagination_links(); ?>
-    <?php if (is_allowed('Items', 'add')): ?>
-    <a href="<?php echo html_escape(url('items/add')); ?>" class="add full-width-mobile button green"><?php echo __('Add an Item'); ?></a>
-    <?php endif; ?>
-    <?php echo link_to_item_search(__('Search Items'), array('class' => 'blue full-width-mobile advanced-search-link button')); ?>
-    <?php echo common('quick-filters', array(), 'items'); ?>
+
+    <div class="results-header">
+        <?php if (is_allowed('Items', 'add')): ?>
+        <a href="<?php echo html_escape(url('items/add')); ?>" class="add full-width-mobile button green"><?php echo __('Add an Item'); ?></a>
+        <?php endif; ?>
+        <?php echo link_to_item_search(__('Search Items'), ['class' => 'blue full-width-mobile advanced-search-link button']); ?>
+        <?php echo common('quick-filters', [], 'items'); ?>
+        <?php echo pagination_links(['attributes' => ['aria-label' => __('Pagination')]]); ?>
+    </div>
 
     <form action="<?php echo html_escape(url('items/batch-edit')); ?>" method="post" accept-charset="utf-8">
         <div class="table-actions batch-edit-option">
             <?php if (is_allowed('Items', 'edit') || is_allowed('Items', 'delete')): ?>
                 <button class="small button batch-all-toggle" type="button" data-records-count="<?php echo $total_results; ?>"><?php echo __('Select all %s results', $total_results); ?></button>
-                <div class="selected"><span class="count">0</span> <?php echo __('items selected'); ?></div>
+                <div class="selected" aria-live="polite" aria-atomic="true"><?php echo __('Items selected:'); ?> <span class="count">0</span></div>
                 <input type="hidden" name="batch-all" value="1" id="batch-all" disabled>
                 <?php echo $this->formHidden('params', json_encode(Zend_Controller_Front::getInstance()->getRequest()->getParams())); ?>
                 <?php if (is_allowed('Items', 'edit')): ?>
@@ -35,8 +42,10 @@ echo item_search_filters();
             <?php endif; ?>
         </div>
 
+        <div id="details-sr-alerts" class="sr-only" aria-live="polite" aria-atomic="true" data-show-details-success="<?php echo __('All item details have been expanded.'); ?>" data-hide-details-success="<?php echo __('All item details have been hidden.'); ?>">
+        </div>
         <div class="table-responsive">
-            <table id="items">
+            <table id="items" aria-label="<?php echo __('Items'); ?>">
             <thead>
                 <tr>
                     <?php if (is_allowed('Items', 'edit')): ?>
@@ -47,7 +56,7 @@ echo item_search_filters();
                     $browseHeadings[__('Creator')] = 'Dublin Core,Creator';
                     $browseHeadings[__('Type')] = null;
                     $browseHeadings[__('Date Added')] = 'added';
-                    echo browse_sort_links($browseHeadings, array('link_tag' => 'th scope="col"', 'list_tag' => ''));
+                    echo browse_sort_links($browseHeadings, ['link_tag' => 'th scope="col"', 'list_tag' => '']);
                     ?>
                 </tr>
             </thead>
@@ -62,71 +71,73 @@ echo item_search_filters();
                         <input type="checkbox" name="items[]" value="<?php echo $id; ?>"
                             aria-label="<?php echo html_escape(
                                 __('Select item "%s"',
-                                    metadata('item', 'display_title', array('no_escape' => true))
+                                    metadata('item', 'display_title', ['no_escape' => true])
                                 )
                             ); ?>"
                         >
                     </td>
                     <?php endif; ?>
 
-                    <td class="item-info">
-
-                        <?php if (metadata('item', 'has files')): ?>
-                        <?php echo link_to_item(item_image('square_thumbnail', array(), 0, $item), array('class' => 'item-thumbnail'), 'show', $item); ?>
-                        <?php endif; ?>
-
-                        <span class="title">
-                            <?php echo link_to_item(); ?>
-                            <?php if ($item->featured): ?>
-                            <div class="featured-icon">
-                                <span class="featured" aria-hidden="true" title="<?php echo __('Featured'); ?>"></span>
-                                <span class="sr-only icon-label"><?php echo __('Featured'); ?></span>
+                    <td class="record-info">
+                        <?php 
+                        $itemTitle = metadata($item, 'rich_title', ['no_escape' => true]); 
+                        if (metadata('item', 'has files')) {
+                            $itemTitle = item_image('square_thumbnail', ['class' => 'item-thumbnail'], 0, $item) . $itemTitle; 
+                        }
+                        $itemFeatured = $item->featured;
+                        $itemPrivate = !$item->public;
+                        ?>
+                        <span class="title"><?php echo link_to_item($itemTitle); ?></span>
+                        <div class="item-meta">
+                            <?php if ($itemFeatured || $itemPrivate): ?>
+                            <div class="labels">
+                                <?php if ($itemFeatured): ?>
+                                <span class="featured label"><?php echo __('Featured'); ?></span>
+                                <?php endif; ?>
+                                <?php if ($itemPrivate): ?>
+                                <span class="private label"><?php echo __('Private'); ?></span>
+                                <?php endif; ?>
                             </div>
                             <?php endif; ?>
-                            <?php if(!$item->public): ?>
-                                <span class="private"><?php echo __('(Private)'); ?></span>
-                            <?php endif; ?>
-                            </span>
-                        <ul class="action-links group">
-                            <?php if (is_allowed($item, 'edit')): ?>
-                            <li>
-                                <span class="spacer" aria-hidden="true"></span>
-                                <?php echo link_to_item(__('Edit'), array('class' => 'edit'), 'edit'); ?>
-                            </li>
-                            <?php endif; ?>
+                            <ul class="action-links group">
+                                <?php if (is_allowed($item, 'edit')): ?>
+                                <li>
+                                    <?php echo link_to_item(__('Edit'), ['class' => 'edit'], 'edit'); ?>
+                                </li>
+                                <?php endif; ?>
 
-                            <?php if (is_allowed($item, 'delete')): ?>
-                            <li>
-                                <span class="spacer" aria-hidden="true"></span>
-                                <?php echo link_to_item(__('Delete'), array('class' => 'delete-confirm'), 'delete-confirm'); ?>
-                            </li>
-                            <?php endif; ?>
-                        </ul>
+                                <?php if (is_allowed($item, 'delete')): ?>
+                                <li>
+                                    <?php echo link_to_item(__('Delete'), ['class' => 'delete-confirm'], 'delete-confirm'); ?>
+                                </li>
+                                <?php endif; ?>
+                            </ul>
 
-                        <?php fire_plugin_hook('admin_items_browse_simple_each', array('item' => $item, 'view' => $this)); ?>
-
-                        <div class="details">
-                            <?php $itemDescription = snippet_by_word_count(metadata('item', array('Dublin Core', 'Description')), 40); ?>
-                            <?php if ($itemDescription !== ''): ?>
-                                <p class="description"><?php echo $itemDescription; ?></p>
-                            <?php endif; ?>
-                            <p>
-                                <strong><?php echo __('Collection'); ?>:</strong>
-                                <?php echo link_to_collection_for_item(); ?>
-                            </p>
-                            <p>
-                                <strong><?php echo __('Tags'); ?>:</strong>
-                                <?php if ($tags = tag_string('items')) echo $tags; else echo __('No Tags'); ?>
-                            </p>
-                            <?php fire_plugin_hook('admin_items_browse_detailed_each', array('item' => $item, 'view' => $this)); ?>
+                            <button type="button" class="details-link" aria-expanded="false"><?php echo __('Details'); ?></button>
+                            <div class="details" id="item-<?php echo $item->id; ?>-details">
+                                <?php $itemDescription = snippet_by_word_count(metadata('item', ['Dublin Core', 'Description']), 40); ?>
+                                <?php if ($itemDescription !== ''): ?>
+                                    <p class="description"><?php echo $itemDescription; ?></p>
+                                <?php endif; ?>
+                                <p>
+                                    <strong><?php echo __('Collection'); ?>:</strong>
+                                    <?php echo link_to_collection_for_item(); ?>
+                                </p>
+                                <p>
+                                    <strong><?php echo __('Tags'); ?>:</strong>
+                                    <?php if ($tags = tag_string('items')) echo $tags; else echo __('No Tags'); ?>
+                                </p>
+                                <?php fire_plugin_hook('admin_items_browse_detailed_each', ['item' => $item, 'view' => $this]); ?>
+                            </div>
                         </div>
+                        <?php fire_plugin_hook('admin_items_browse_simple_each', ['item' => $item, 'view' => $this]); ?>
                     </td>
-                    <td><?php echo strip_formatting(metadata('item', array('Dublin Core', 'Creator'))); ?></td>
+                    <td><?php echo strip_formatting(metadata('item', ['Dublin Core', 'Creator'])); ?></td>
                     <td>
                         <?php
                         echo ($typeName = metadata('item', 'Item Type Name'))
                             ? $typeName
-                            : metadata('item', array('Dublin Core', 'Type'), array('snippet' => 35));
+                            : metadata('item', ['Dublin Core', 'Type'], ['snippet' => 35]);
                         ?>
                     </td>
                     <td><?php echo format_date(metadata('item', 'added')); ?></td>
@@ -138,7 +149,7 @@ echo item_search_filters();
         <div class="table-actions batch-edit-option">
             <?php if (is_allowed('Items', 'edit') || is_allowed('Items', 'delete')): ?>
                 <button class="batch-all-toggle small button" type="button" data-records-count="<?php echo $total_results; ?>"><?php echo __('Select all %s results', $total_results); ?></button>
-                <div class="selected"><span class="count">0</span> <?php echo __('items selected'); ?></div>
+                <div class="selected"><?php echo __('Items selected:'); ?> <span class="count">0</span></div>
                 <?php if (is_allowed('Items', 'edit')): ?>
                 <input type="submit" class="edit-items small batch-action button" name="submit-batch-edit" value="<?php echo __('Edit'); ?>" />
                 <?php endif; ?>
@@ -149,12 +160,14 @@ echo item_search_filters();
         </div>
     </form>
 
-    <?php echo pagination_links(); ?>
-    <?php if (is_allowed('Items', 'add')): ?>
-    <a href="<?php echo html_escape(url('items/add')); ?>" class="add full-width-mobile button green"><?php echo __('Add an Item'); ?></a>
-    <?php endif; ?>
-    <?php echo link_to_item_search(__('Search Items'), array('class' => 'blue full-width-mobile advanced-search-link button')); ?>
-    <?php echo common('quick-filters', array(), 'items'); ?>
+    <div class="results-footer">
+        <?php if (is_allowed('Items', 'add')): ?>
+        <a href="<?php echo html_escape(url('items/add')); ?>" class="add full-width-mobile button green"><?php echo __('Add an Item'); ?></a>
+        <?php endif; ?>
+        <?php echo link_to_item_search(__('Search Items'), ['class' => 'blue full-width-mobile advanced-search-link button']); ?>
+        <?php echo common('quick-filters', [], 'items'); ?>
+        <?php echo pagination_links(['attributes' => ['aria-label' => __('Pagination')]]); ?>
+    </div>
 
 
     <div id="outputs">
@@ -164,9 +177,8 @@ echo item_search_filters();
 
     <script type="text/javascript">
     Omeka.addReadyCallback(Omeka.ItemsBrowse.setupDetails, [
-        <?php echo js_escape(__('Details')); ?>,
-        <?php echo js_escape(__('Show Details')); ?>,
-        <?php echo js_escape(__('Hide Details')); ?>
+        <?php echo js_escape(__('Show All Details')); ?>,
+        <?php echo js_escape(__('Hide All Details')); ?>
     ]);
     Omeka.addReadyCallback(Omeka.ItemsBrowse.setupBatchEdit);
     Omeka.addReadyCallback(Omeka.quickFilter);
@@ -188,6 +200,6 @@ echo item_search_filters();
     <?php endif; ?>
 <?php endif; ?>
 
-<?php fire_plugin_hook('admin_items_browse', array('items' => $items, 'view' => $this)); ?>
+<?php fire_plugin_hook('admin_items_browse', ['items' => $items, 'view' => $this]); ?>
 
 <?php echo foot(); ?>

@@ -39,7 +39,7 @@ class UsersActivations extends Omeka_Record_AbstractRecord
      *
      * @var array
      */
-    protected $_related = array('User' => 'getUser');
+    protected $_related = ['User' => 'getUser'];
 
     /**
      * Get a new UsersActivations for a User.
@@ -64,9 +64,8 @@ class UsersActivations extends Omeka_Record_AbstractRecord
      */
     protected function beforeSave($args)
     {
-        $timestamp = microtime(true);
-        $this->added = date('Y-m-d H:i:s', (int) $timestamp);
-        $this->url = sha1($timestamp);
+        $this->added = date('Y-m-d H:i:s', time());
+        $this->url = bin2hex(random_bytes(20));
     }
 
     /**
