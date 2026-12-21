@@ -24,10 +24,13 @@ class Helpers_GetRecordsTest extends Omeka_Test_TestCase
         // Link a mock collections table to a mock database.
         $this->db = $this->getMock('Omeka_Db', [], [], '', false);
         $this->collectionTable = $this->getMock('Table_Collection', [], [], '', false);
+        $this->tagTable = $this->getMock('Table_Tag', [], [], '', false);
         $this->db->expects($this->any())
                  ->method('getTable')
-                 ->with('Collection')
-                 ->will($this->returnValue($this->collectionTable));
+                 ->willReturnMap([
+                     ['Collection', $this->collectionTable],
+                     ['Tag', $this->tagTable]
+                 ]);
 
         $bootstrap = new Omeka_Test_Bootstrap;
         $bootstrap->getContainer()->db = $this->db;
