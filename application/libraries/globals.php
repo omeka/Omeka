@@ -2732,7 +2732,7 @@ function link_to_items_rss($text = null, $params = [])
 function link_to_next_item_show($text = null, $props = [])
 {
     if (!$text) {
-        $text = __("Next Item &rarr;");
+        $text = __("Next Item");
     }
     $item = get_current_record('item');
     if ($next = $item->next()) {
@@ -2752,7 +2752,7 @@ function link_to_next_item_show($text = null, $props = [])
 function link_to_previous_item_show($text = null, $props = [])
 {
     if (!$text) {
-        $text = __('&larr; Previous Item');
+        $text = __('Previous Item');
     }
     $item = get_current_record('item');
     if ($previous = $item->previous()) {
