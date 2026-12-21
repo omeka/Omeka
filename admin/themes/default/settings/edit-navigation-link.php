@@ -54,12 +54,16 @@
     </div>
     <?php if (isset($page) && $page->hasChildren()): ?>
         <ul class="nav-list-item-children">
+        <?php $parentPageCount = $pageCount; ?>
+        <?php $childPageCount = 0; ?>
         <?php foreach ($page as $childPage): ?>
-            <?php $pageCount += 10; ?>
-            <?php echo $this->partial('settings/edit-navigation-link.php', [
-                'page' => $childPage,
-                'pageCount' => $pageCount
-            ]);
+            <?php 
+                $childPageCount++;
+                $pageCount = $parentPageCount . $childPageCount;
+                echo $this->partial('settings/edit-navigation-link.php', [
+                    'page' => $childPage,
+                    'pageCount' => $pageCount
+                ]);
             ?>
         <?php endforeach; ?>
         </ul>
