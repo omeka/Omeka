@@ -29,6 +29,18 @@ class Omeka_Form extends Zend_Form
     protected $_autoApplyOmekaStyles = true;
 
     /**
+     * Elements whose 'required' attribute was added by
+     * applyOmekaStyles(), keyed by object hash. Tracked so a later
+     * render can recompute the attribute when the element is no
+     * longer required, without removing a 'required' attribute that
+     * was set explicitly. The element itself is the value so its
+     * hash cannot be reused by a different element while tracked.
+     *
+     * @var array
+     */
+    protected $_autoRequiredElements = [];
+
+    /**
      * Set up Omeka-specific form elements and decorators.
      */
     public function init()
@@ -133,7 +145,7 @@ class Omeka_Form extends Zend_Form
             // the box must be checked, which is stricter than the server
             // check (an unchecked box submits '0', which passes). Its
             // label keeps the visible required suffix instead.
-            if ($element->isRequired()
+            $wantsRequiredAttrib = $element->isRequired()
                 && !$element instanceof Zend_Form_Element_Checkbox
                 && !$element instanceof Zend_Form_Element_Hidden
                 && !$element instanceof Zend_Form_Element_Hash
@@ -144,9 +156,25 @@ class Omeka_Form extends Zend_Form
                 && !$element instanceof Zend_Form_Element_Image
                 && !$element instanceof Zend_Form_Element_MultiCheckbox
                 && !$element instanceof Zend_Form_Element_Captcha
-                && !in_array($element->getAttrib('type'), ['hidden', 'submit', 'button', 'reset', 'image', 'checkbox'], true)
-            ) {
-                $element->setAttrib('required', 'required');
+                && !in_array($element->getAttrib('type'), ['hidden', 'submit', 'button', 'reset', 'image', 'checkbox'], true);
+            $elementHash = spl_object_hash($element);
+            if ($wantsRequiredAttrib) {
+                if (null === $element->getAttrib('required')) {
+                    $element->setAttrib('required', 'required');
+                    $this->_autoRequiredElements[$elementHash] = $element;
+                }
+                // An attribute that was already there is either explicit
+                // or one added here on an earlier render; either way it
+                // stays, and explicit ones stay untracked.
+            } elseif (isset($this->_autoRequiredElements[$elementHash])) {
+                // This form added the attribute on an earlier render and
+                // the element no longer qualifies (for example after
+                // setRequired(false)), so take it back off. If the value
+                // has been changed since, it is explicit now: keep it.
+                if ('required' === $element->getAttrib('required')) {
+                    $element->setAttrib('required', null);
+                }
+                unset($this->_autoRequiredElements[$elementHash]);
             }
         }
         foreach ($this->getDisplayGroups() as $group) {
