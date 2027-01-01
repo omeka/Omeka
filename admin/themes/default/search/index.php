@@ -35,8 +35,18 @@ $searchRecordTypes = get_search_record_types();
 </table>
 <?php echo pagination_links(['attributes' => ['aria-label' => __('Pagination')]]); ?>
 <?php else: ?>
-<div id="no-results" role="status">
+<div id="no-results">
     <p><?php echo __('Your query returned no results.');?></p>
 </div>
+<div id="no-results-status" class="sr-only" role="status"></div>
+<script type="text/javascript">
+    // The status region starts empty and is filled after the page
+    // loads: a live region that arrives already populated in a
+    // server-rendered page is not reliably announced.
+    Omeka.addReadyCallback(function () {
+        document.getElementById('no-results-status').textContent =
+            <?php echo js_escape(__('Your query returned no results.')); ?>;
+    });
+</script>
 <?php endif; ?>
 <?php echo foot(); ?>
