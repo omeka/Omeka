@@ -194,7 +194,7 @@ echo $itemSearchFilters;
         <?php endif; ?>
     <?php else: ?>
         <p>
-            <?php echo __(plural('The query searched 1 item and returned no results.', 'The query searched %s items and returned no results.', $total_items), $total_items); ?>
+            <span role="status"><?php echo __(plural('The query searched 1 item and returned no results.', 'The query searched %s items and returned no results.', $total_items), $total_items); ?></span>
             <?php echo __('Would you like to %s?', link_to_item_search(__('refine your search'))); ?>
         </p>
     <?php endif; ?>

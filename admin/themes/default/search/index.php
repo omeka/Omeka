@@ -35,7 +35,7 @@ $searchRecordTypes = get_search_record_types();
 </table>
 <?php echo pagination_links(['attributes' => ['aria-label' => __('Pagination')]]); ?>
 <?php else: ?>
-<div id="no-results">
+<div id="no-results" role="status">
     <p><?php echo __('Your query returned no results.');?></p>
 </div>
 <?php endif; ?>
