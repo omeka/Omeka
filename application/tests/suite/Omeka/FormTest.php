@@ -118,6 +118,44 @@ class Omeka_FormTest extends Omeka_Test_AppTestCase
         $this->assertStringNotContainsString('aria-hidden', $html);
     }
 
+    public function testAutoRequiredAttributeRemovedOnRerenderWhenNoLongerRequired()
+    {
+        $form = $this->_formWith('text', 'title');
+        $html = $this->_render($form);
+        $this->assertStringContainsString('required="required"', $html);
+        $this->assertStringContainsString(
+            '<span class="required-label" aria-hidden="true">', $html);
+
+        $form->getElement('title')->setRequired(false);
+        $html = $this->_render($form);
+        $this->assertStringNotContainsString('required="required"', $html);
+        $this->assertStringNotContainsString('required-label', $html);
+        $this->assertNull($form->getElement('title')->getAttrib('required'));
+
+        // And it comes back if the element is required again.
+        $form->getElement('title')->setRequired(true);
+        $html = $this->_render($form);
+        $this->assertStringContainsString('required="required"', $html);
+    }
+
+    public function testExplicitRequiredAttributeKeptOnRerenderWhenNoLongerRequired()
+    {
+        // A required attribute set explicitly was not added by
+        // applyOmekaStyles(), so re-rendering after setRequired(false)
+        // must not remove it.
+        $form = $this->_formWith('text', 'title', [
+            'attribs' => ['required' => 'required'],
+        ]);
+        $html = $this->_render($form);
+        $this->assertStringContainsString('required="required"', $html);
+
+        $form->getElement('title')->setRequired(false);
+        $html = $this->_render($form);
+        $this->assertStringContainsString('required="required"', $html);
+        $this->assertSame(
+            'required', $form->getElement('title')->getAttrib('required'));
+    }
+
     public function testSuffixHiddenWhenAriaRequiredSetManually()
     {
         $form = $this->_formWith('text', 'title', [
