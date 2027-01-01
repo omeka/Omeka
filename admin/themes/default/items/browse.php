@@ -197,6 +197,16 @@ echo $itemSearchFilters;
             <?php echo __(plural('The query searched 1 item and returned no results.', 'The query searched %s items and returned no results.', $total_items), $total_items); ?>
             <?php echo __('Would you like to %s?', link_to_item_search(__('refine your search'))); ?>
         </p>
+        <div id="no-results-status" class="sr-only" role="status"></div>
+        <script type="text/javascript">
+            // The status region starts empty and is filled after the
+            // page loads: a live region that arrives already populated
+            // in a server-rendered page is not reliably announced.
+            Omeka.addReadyCallback(function () {
+                document.getElementById('no-results-status').textContent =
+                    <?php echo js_escape(__(plural('The query searched 1 item and returned no results.', 'The query searched %s items and returned no results.', $total_items), $total_items)); ?>;
+            });
+        </script>
     <?php endif; ?>
 <?php endif; ?>
 
