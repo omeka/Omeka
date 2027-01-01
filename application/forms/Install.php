@@ -26,7 +26,7 @@ class Omeka_Form_Install extends Omeka_Form
 
         $this->setMethod('post');
 
-        $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label">%s</span>', __('required field'))];
+        $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label" aria-hidden="true">%s</span>', __('required field'))];
         $defaultLabel = new Omeka_Form_Decorator_RawAffixLabel($defaultLabelOptions);
 
         $serverUrlHelper = new Zend_View_Helper_ServerUrl;

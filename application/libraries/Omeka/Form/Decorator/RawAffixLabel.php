@@ -68,6 +68,15 @@ class Omeka_Form_Decorator_RawAffixLabel extends Zend_Form_Decorator_Label
 
         if (!empty($label)) {
             if ($element->isRequired()) {
+                // Multi-checkbox and captcha elements don't get a
+                // required attribute (see Omeka_Form::applyOmekaStyles),
+                // so keep the required suffix available to assistive
+                // technology for them.
+                if ($element instanceof Zend_Form_Element_MultiCheckbox
+                    || $element instanceof Zend_Form_Element_Captcha
+                ) {
+                    $reqSuffix = str_replace(' aria-hidden="true"', '', $reqSuffix);
+                }
                 $label = $reqPrefix . $label . $reqSuffix;
             } else {
                 $label = $optPrefix . $label . $optSuffix;

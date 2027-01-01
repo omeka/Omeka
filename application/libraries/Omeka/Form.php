@@ -80,7 +80,7 @@ class Omeka_Form extends Zend_Form
         // <input type="submit" />
         // </div>
 
-        $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label">%s</span>', __('required field'))];
+        $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label" aria-hidden="true">%s</span>', __('required field'))];
         $defaultLabel = new Omeka_Form_Decorator_RawAffixLabel($defaultLabelOptions);
         $defaultFieldTagOptions = ['tag' => 'div', 'class' => 'field'];
         $defaultFieldTag = new Omeka_Form_Decorator_HtmlTagAria($defaultFieldTagOptions);
@@ -128,6 +128,20 @@ class Omeka_Form extends Zend_Form
             }
             if ($element->getDescription()) {
                 $element->setAttrib('aria-describedby', $element->getName() . '-description');
+            }
+            if ($element->isRequired()
+                && !$element instanceof Zend_Form_Element_Hidden
+                && !$element instanceof Zend_Form_Element_Hash
+                && !$element instanceof Omeka_Form_Element_SessionCsrfToken
+                && !$element instanceof Zend_Form_Element_Submit
+                && !$element instanceof Zend_Form_Element_Button
+                && !$element instanceof Zend_Form_Element_Reset
+                && !$element instanceof Zend_Form_Element_Image
+                && !$element instanceof Zend_Form_Element_MultiCheckbox
+                && !$element instanceof Zend_Form_Element_Captcha
+                && !in_array($element->getAttrib('type'), ['hidden', 'submit', 'button', 'reset', 'image'], true)
+            ) {
+                $element->setAttrib('required', 'required');
             }
         }
         foreach ($this->getDisplayGroups() as $group) {
