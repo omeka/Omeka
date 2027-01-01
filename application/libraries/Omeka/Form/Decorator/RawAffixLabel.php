@@ -68,15 +68,7 @@ class Omeka_Form_Decorator_RawAffixLabel extends Zend_Form_Decorator_Label
 
         if (!empty($label)) {
             if ($element->isRequired()) {
-                // Multi-checkbox and captcha elements don't get a
-                // required attribute (see Omeka_Form::applyOmekaStyles),
-                // so keep the required suffix available to assistive
-                // technology for them.
-                if ($element instanceof Zend_Form_Element_MultiCheckbox
-                    || $element instanceof Zend_Form_Element_Captcha
-                ) {
-                    $reqSuffix = str_replace(' aria-hidden="true"', '', $reqSuffix);
-                }
+                $reqSuffix = $this->_adjustRequiredSuffix($reqSuffix, $element);
                 $label = $reqPrefix . $label . $reqSuffix;
             } else {
                 $label = $optPrefix . $label . $optSuffix;
@@ -84,6 +76,49 @@ class Omeka_Form_Decorator_RawAffixLabel extends Zend_Form_Decorator_Label
         }
 
         return $label;
+    }
+
+    /**
+     * Hide the required suffix from assistive technology only when the
+     * element itself carries the required state.
+     *
+     * Omeka_Form::applyOmekaStyles() adds the required attribute, but it
+     * does not run on every path: a form can opt out of Omeka styles, a
+     * plugin can use its own decorators, and some element types (single
+     * and multi checkbox, captcha) never get the attribute. Hiding the
+     * suffix in those cases would remove the only required indication,
+     * so the suffix is hidden only when required or aria-required is
+     * actually present on the element, and unhidden otherwise.
+     *
+     * @param string $reqSuffix
+     * @param Zend_Form_Element $element
+     * @return string
+     */
+    protected function _adjustRequiredSuffix($reqSuffix, $element)
+    {
+        $required = $element->getAttrib('required');
+        $ariaRequired = $element->getAttrib('aria-required');
+        $hasRequiredSemantics = (null !== $required && false !== $required)
+            || true === $ariaRequired || 'true' === $ariaRequired;
+
+        if ($hasRequiredSemantics) {
+            if (false === strpos($reqSuffix, 'aria-hidden')) {
+                $reqSuffix = preg_replace(
+                    '/^(\s*<[a-zA-Z][^>]*?)(\/?>)/',
+                    '$1 aria-hidden="true"$2',
+                    $reqSuffix,
+                    1
+                );
+            }
+        } else {
+            $reqSuffix = str_replace(
+                [' aria-hidden="true"', " aria-hidden='true'"],
+                '',
+                $reqSuffix
+            );
+        }
+
+        return $reqSuffix;
     }
 
     /**

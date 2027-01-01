@@ -80,7 +80,7 @@ class Omeka_Form extends Zend_Form
         // <input type="submit" />
         // </div>
 
-        $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label" aria-hidden="true">%s</span>', __('required field'))];
+        $defaultLabelOptions = ['placement' => 'prepend', 'tag' => 'div', 'tagClass' => 'two columns alpha', 'requiredSuffix' => sprintf('<span class="required-label">%s</span>', __('required field'))];
         $defaultLabel = new Omeka_Form_Decorator_RawAffixLabel($defaultLabelOptions);
         $defaultFieldTagOptions = ['tag' => 'div', 'class' => 'field'];
         $defaultFieldTag = new Omeka_Form_Decorator_HtmlTagAria($defaultFieldTagOptions);
@@ -129,7 +129,12 @@ class Omeka_Form extends Zend_Form
             if ($element->getDescription()) {
                 $element->setAttrib('aria-describedby', $element->getName() . '-description');
             }
+            // A single checkbox is left out: native required there means
+            // the box must be checked, which is stricter than the server
+            // check (an unchecked box submits '0', which passes). Its
+            // label keeps the visible required suffix instead.
             if ($element->isRequired()
+                && !$element instanceof Zend_Form_Element_Checkbox
                 && !$element instanceof Zend_Form_Element_Hidden
                 && !$element instanceof Zend_Form_Element_Hash
                 && !$element instanceof Omeka_Form_Element_SessionCsrfToken
@@ -139,7 +144,7 @@ class Omeka_Form extends Zend_Form
                 && !$element instanceof Zend_Form_Element_Image
                 && !$element instanceof Zend_Form_Element_MultiCheckbox
                 && !$element instanceof Zend_Form_Element_Captcha
-                && !in_array($element->getAttrib('type'), ['hidden', 'submit', 'button', 'reset', 'image'], true)
+                && !in_array($element->getAttrib('type'), ['hidden', 'submit', 'button', 'reset', 'image', 'checkbox'], true)
             ) {
                 $element->setAttrib('required', 'required');
             }
